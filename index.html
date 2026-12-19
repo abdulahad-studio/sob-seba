@@ -194,7 +194,8 @@
   .warn b{color:var(--red)}
 
   /* report / feedback */
-  .report-btn{font-size:13px;font-weight:600;color:var(--red);padding:4px 8px;border-radius:999px;min-height:36px}
+  .card-report-row{margin-top:12px}
+  .report-btn{font-size:15px;font-weight:700;color:var(--red);background:var(--red-soft);border:1.5px solid var(--red);padding:9px 18px;border-radius:999px;min-height:44px}
   .report-btn:active{background:var(--red-soft)}
   .sheet-report{width:100%;margin-top:16px;border:1.5px solid var(--red);color:var(--red);
     background:var(--red-soft);font-weight:700;padding:13px 18px;border-radius:15px;font-size:16px}
@@ -236,127 +237,164 @@
   .r-note{color:var(--muted);font-size:13.5px;margin-top:12px}
   .r-copied{display:none;color:var(--green);font-weight:700;margin-top:10px}
   .r-copied.show{display:block}
+
+  /* language switch */
+  .lang-switch{display:inline-flex;border:1.5px solid var(--line);background:var(--card);
+    border-radius:999px;padding:3px;gap:2px;flex:none}
+  .lang-switch button{padding:7px 16px;border-radius:999px;font-weight:700;font-size:15px;
+    min-height:38px;color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--green);color:#fff}
+  @media(max-width:560px){
+    .lang-switch{order:2;margin-left:auto}
+    .credit{order:3}
+  }
+
+  /* prominent report strip in hero */
+  .hero-report{position:relative;z-index:1;margin-top:16px;display:flex;flex-wrap:wrap;
+    align-items:center;gap:10px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:12px 14px}
+  .hero-report span{flex:1;min-width:210px;color:#fff;font-size:15.5px;line-height:1.45}
+  .hero-report button{background:#fff;color:var(--red);font-weight:700;font-size:16px;
+    padding:11px 20px;border-radius:12px;min-height:46px;flex:none}
+  @media (prefers-color-scheme: dark){ .hero-report button{color:#b3122a} }
+
+  .lang-note{margin-top:14px;background:var(--green-soft);border-radius:14px;
+    padding:11px 16px;font-size:14.5px}
+  .feedback-btn{width:100%;padding:15px 24px;font-size:17px;min-height:52px}
+  @media(min-width:640px){ .feedback-btn{width:auto;min-width:340px} }
+  footer .footer-report{border:1.5px solid var(--red);background:var(--red-soft);
+    border-radius:999px;padding:9px 20px;font-size:15.5px;min-height:44px}
+  .sheet-report{font-size:17px;padding:15px 18px;min-height:52px}
 </style>
 </head>
 <body>
 
 <header class="top wrap">
   <div class="top-row">
-    <div class="brand"><span class="dot"><i></i></span> সব সেবা</div>
-    <span class="demo-badge">ডেমো</span>
-    <div class="credit">তৈরি করেছেন <b>Abdul Ahad</b></div>
+    <div class="brand"><span class="dot"><i></i></span> <span data-i18n="brand">সব সেবা</span></div>
+    <span class="demo-badge" data-i18n="demoBadge">ডেমো</span>
+    <div class="credit" data-i18n-html="creditHtml">তৈরি করেছেন <b>Abdul Ahad</b></div>
+    <div class="lang-switch" role="group" aria-label="ভাষা / Language">
+      <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="hero">
-    <h1>বাংলাদেশের সব দরকারি ওয়েবসাইট,<br>এক ঠিকানায়</h1>
-    <p>সরকারি সেবা একাই ১,০০০-এর বেশি — মন্ত্রণালয় ও অধিদপ্তর, ৬৪ জেলা, ৪৯৫ উপজেলা, আদালত ও পৌরসভা — প্রতিটার বাংলা ব্যাখ্যাসহ। প্রযুক্তি ও AI টুলও ১,০০০-এর বেশি — ছবি, ভিডিও, গান, ডিজাইন, কোডিংসহ সব কাজের টুল। সঙ্গে চাকরি, ফ্রিল্যান্সিং, শিক্ষা, ব্যাংকসহ আরো অনেক কিছু। খুঁজুন বাংলায়, যান সরাসরি আসল অফিসিয়াল সাইটে।</p>
+    <h1 data-i18n-html="heroTitleHtml">বাংলাদেশের সব দরকারি ওয়েবসাইট,<br>এক ঠিকানায়</h1>
+    <p data-i18n="heroText">সরকারি সেবা একাই ১,০০০-এর বেশি — মন্ত্রণালয় ও অধিদপ্তর, ৬৪ জেলা, ৪৯৫ উপজেলা, আদালত ও পৌরসভা — প্রতিটার বাংলা ব্যাখ্যাসহ। প্রযুক্তি ও AI টুলও ১,০০০-এর বেশি — ছবি, ভিডিও, গান, ডিজাইন, কোডিংসহ সব কাজের টুল। সঙ্গে চাকরি, ফ্রিল্যান্সিং, শিক্ষা, ব্যাংকসহ আরো অনেক কিছু। খুঁজুন বাংলায়, যান সরাসরি আসল অফিসিয়াল সাইটে।</p>
     <div class="searchbox" id="searchbox">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#006a4e" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" autocomplete="off" placeholder="কী খুঁজছেন? যেমন: পাসপোর্ট, ছবি বানানো, ChatGPT" aria-label="সেবা খুঁজুন">
-      <button class="clear" id="clearQ" aria-label="সার্চ মুছুন">✕</button>
+      <input id="q" type="search" autocomplete="off" placeholder="কী খুঁজছেন? যেমন: পাসপোর্ট, ছবি বানানো, ChatGPT" aria-label="সেবা খুঁজুন" data-i18n-ph="searchPh" data-i18n-aria="searchAria">
+      <button class="clear" id="clearQ" aria-label="সার্চ মুছুন" data-i18n-aria="clearAria">✕</button>
     </div>
     <div class="chips">
-      <span>বেশি খোঁজা হয়:</span>
-      <button class="chip" data-chip="পাসপোর্ট">পাসপোর্ট</button>
-      <button class="chip" data-chip="NID">NID সংশোধন</button>
-      <button class="chip" data-chip="চাকরি">সরকারি চাকরি</button>
-      <button class="chip" data-chip="রেজাল্ট">রেজাল্ট</button>
-      <button class="chip" data-chip="ফ্রিল্যান্সিং">ফ্রিল্যান্সিং</button>
-      <button class="chip" data-chip="বিকাশ">বিকাশ</button>
-      <button class="chip" data-chip="দারাজ">দারাজ</button>
-      <button class="chip" data-chip="হজ">হজ</button>
-      <button class="chip" data-chip="রক্ত">রক্ত</button>
-      <button class="chip" data-chip="ট্রেন">ট্রেনের টিকিট</button>
-      <button class="chip" data-chip="ছাগলনাইয়া">ছাগলনাইয়া উপজেলা</button>
-      <button class="chip" data-chip="মন্ত্রণালয়">মন্ত্রণালয়</button>
-      <button class="chip" data-chip="ছবি বানানো">AI ছবি বানানো</button>
-      <button class="chip" data-chip="গান বানানো">AI গান বানানো</button>
-      <button class="chip" data-chip="ভিডিও বানানো">AI ভিডিও</button>
+      <span data-i18n="chipsLabel">বেশি খোঁজা হয়:</span>
+      <button class="chip" data-chip="পাসপোর্ট" data-i18n="chipPassport">পাসপোর্ট</button>
+      <button class="chip" data-chip="NID" data-i18n="chipNid">NID সংশোধন</button>
+      <button class="chip" data-chip="চাকরি" data-i18n="chipJobs">সরকারি চাকরি</button>
+      <button class="chip" data-chip="রেজাল্ট" data-i18n="chipResults">রেজাল্ট</button>
+      <button class="chip" data-chip="ফ্রিল্যান্সিং" data-i18n="chipFreelance">ফ্রিল্যান্সিং</button>
+      <button class="chip" data-chip="বিকাশ" data-i18n="chipBkash">বিকাশ</button>
+      <button class="chip" data-chip="দারাজ" data-i18n="chipDaraz">দারাজ</button>
+      <button class="chip" data-chip="হজ" data-i18n="chipHajj">হজ</button>
+      <button class="chip" data-chip="রক্ত" data-i18n="chipBlood">রক্ত</button>
+      <button class="chip" data-chip="ট্রেন" data-i18n="chipTrain">ট্রেনের টিকিট</button>
+      <button class="chip" data-chip="ছাগলনাইয়া" data-i18n="chipChhagalnaiya">ছাগলনাইয়া উপজেলা</button>
+      <button class="chip" data-chip="মন্ত্রণালয়" data-i18n="chipMinistry">মন্ত্রণালয়</button>
+      <button class="chip" data-chip="ছবি বানানো" data-i18n="chipAiImage">AI ছবি বানানো</button>
+      <button class="chip" data-chip="গান বানানো" data-i18n="chipAiSong">AI গান বানানো</button>
+      <button class="chip" data-chip="ভিডিও বানানো" data-i18n="chipAiVideo">AI ভিডিও</button>
     </div>
     <div class="hero-stats" id="heroStats"></div>
+    <div class="hero-report">
+      <span data-i18n="heroReportText">কোনো ওয়েবসাইট নকল মনে হলে বা কাজ না করলে জানান — যাচাই করে ঠিক করে দেব।</span>
+      <button type="button" data-report-general data-i18n="reportBtn">⚠️ সমস্যা জানান / Report</button>
+    </div>
   </div>
+  <p class="lang-note" id="langNote" data-i18n="langNote" hidden></p>
 
-  <section aria-label="সেক্টর">
+  <section aria-label="সেক্টর" data-i18n-aria="sectorAria">
     <div class="sec-head">
-      <h2>সেক্টর বেছে নিন</h2>
-      <span class="sub">একটা সেক্টরে চাপ দিলে শুধু সেই সেবাগুলো দেখাবে</span>
+      <h2 data-i18n="sectorTitle">সেক্টর বেছে নিন</h2>
+      <span class="sub" data-i18n="sectorSub">একটা সেক্টরে চাপ দিলে শুধু সেই সেবাগুলো দেখাবে</span>
     </div>
     <div class="tiles" id="tiles"></div>
   </section>
 
-  <section id="topSection" aria-label="সবচেয়ে দরকারি">
+  <section id="topSection" aria-label="সবচেয়ে দরকারি" data-i18n-aria="topAria">
     <div class="sec-head">
-      <h2>সবচেয়ে দরকারি</h2>
-      <span class="sub">প্রতিদিন সবচেয়ে বেশি কাজে লাগে যেগুলো</span>
+      <h2 data-i18n="topTitle">সবচেয়ে দরকারি</h2>
+      <span class="sub" data-i18n="topSub">প্রতিদিন সবচেয়ে বেশি কাজে লাগে যেগুলো</span>
     </div>
     <div class="cards" id="topCards"></div>
   </section>
 
-  <section id="listSection" aria-label="সেবার তালিকা">
+  <section id="listSection" aria-label="সেবার তালিকা" data-i18n-aria="listAria">
     <div class="sec-head">
       <h2 id="listTitle">সব সেবা</h2>
       <span class="sub" id="listSub"></span>
       <span class="spacer"></span>
-      <button class="fav-toggle" id="favToggle" aria-pressed="false">★ আমার পছন্দ</button>
+      <button class="fav-toggle" id="favToggle" aria-pressed="false" data-i18n="favToggle">★ আমার পছন্দ</button>
     </div>
-    <div class="subchips" id="subChips" role="group" aria-label="ভাগ অনুযায়ী দেখুন"></div>
+    <div class="subchips" id="subChips" role="group" aria-label="ভাগ অনুযায়ী দেখুন" data-i18n-aria="subChipsAria"></div>
     <div class="cards" id="cards"></div>
     <div class="empty" id="empty" hidden>
-      <div style="font-size:19px;color:var(--ink);font-weight:700">কিছু পাওয়া যায়নি</div>
-      <p style="margin:6px 0 0">অন্য শব্দে খুঁজে দেখুন — যেমন “পাসপোর্ট”, “passport”, “চাকরি”, “টাকা”।</p>
-      <button id="resetBtn">সব সেবা দেখুন</button>
+      <div style="font-size:19px;color:var(--ink);font-weight:700" data-i18n="emptyTitle">কিছু পাওয়া যায়নি</div>
+      <p style="margin:6px 0 0" data-i18n="emptyText">অন্য শব্দে খুঁজে দেখুন — যেমন “পাসপোর্ট”, “passport”, “চাকরি”, “টাকা”।</p>
+      <button id="resetBtn" data-i18n="resetBtn">সব সেবা দেখুন</button>
     </div>
     <button class="more-btn" id="moreBtn" hidden>আরো দেখুন</button>
-    <p class="sub" style="color:var(--muted);font-size:13.5px;margin-top:12px">★ পছন্দের তালিকা এই পেজ খোলা থাকা পর্যন্তই থাকে।</p>
+    <p class="sub" style="color:var(--muted);font-size:13.5px;margin-top:12px"><span data-i18n="favNote">★ পছন্দের তালিকা এই পেজ খোলা থাকা পর্যন্তই থাকে।</span></p>
   </section>
 
-  <section aria-label="জরুরি নম্বর">
+  <section aria-label="জরুরি নম্বর" data-i18n-aria="emgAria">
     <div class="sec-head">
-      <h2>জরুরি নম্বর</h2>
-      <span class="sub">চাপ দিলেই কল যাবে</span>
+      <h2 data-i18n="emgTitle">জরুরি নম্বর</h2>
+      <span class="sub" data-i18n="emgSub">চাপ দিলেই কল যাবে</span>
     </div>
     <div class="emg-grid" id="emgGrid"></div>
   </section>
 
-  <section aria-label="ভুয়া সাইট চেনার উপায়">
-    <div class="sec-head"><h2>ভুয়া সাইট চেনার উপায়</h2></div>
+  <section aria-label="ভুয়া সাইট চেনার উপায়" data-i18n-aria="tipsAria">
+    <div class="sec-head"><h2 data-i18n="tipsTitle">ভুয়া সাইট চেনার উপায়</h2></div>
     <div class="tips">
-      <div class="tip"><b>ঠিকানা মিলিয়ে দেখুন</b><p>সরকারি সাইটের ঠিকানা সাধারণত <b>.gov.bd</b> দিয়ে শেষ হয়। বানানে এক অক্ষর এদিক-ওদিক হলেই সেটা ভুয়া হতে পারে।</p></div>
-      <div class="tip"><b>OTP বা PIN কাউকে দেবেন না</b><p>ব্যাংক, বিকাশ বা সরকারি অফিস কখনো ফোনে OTP, PIN বা পাসওয়ার্ড চায় না। চাইলে সে প্রতারক।</p></div>
-      <div class="tip"><b>আগে টাকা চাইলে থামুন</b><p>চাকরি, ভিসা বা পাসপোর্ট “তাড়াতাড়ি করে দেওয়ার” নামে ব্যক্তিগত নম্বরে টাকা চাইলে দেবেন না। ফি শুধু অফিসিয়াল পদ্ধতিতে দিন।</p></div>
-      <div class="tip"><b>বিজ্ঞাপন দেখে ঢুকবেন না</b><p>Google-এ সবার উপরে থাকা বিজ্ঞাপন ভুয়া সাইটেরও হতে পারে। এখানকার লিংক বা নিজে ঠিকানা লিখে ঢোকাই নিরাপদ।</p></div>
+      <div class="tip"><b data-i18n="tip1Title">ঠিকানা মিলিয়ে দেখুন</b><p data-i18n-html="tip1Html">সরকারি সাইটের ঠিকানা সাধারণত <b>.gov.bd</b> দিয়ে শেষ হয়। বানানে এক অক্ষর এদিক-ওদিক হলেই সেটা ভুয়া হতে পারে।</p></div>
+      <div class="tip"><b data-i18n="tip2Title">OTP বা PIN কাউকে দেবেন না</b><p data-i18n="tip2Text">ব্যাংক, বিকাশ বা সরকারি অফিস কখনো ফোনে OTP, PIN বা পাসওয়ার্ড চায় না। চাইলে সে প্রতারক।</p></div>
+      <div class="tip"><b data-i18n="tip3Title">আগে টাকা চাইলে থামুন</b><p data-i18n="tip3Text">চাকরি, ভিসা বা পাসপোর্ট “তাড়াতাড়ি করে দেওয়ার” নামে ব্যক্তিগত নম্বরে টাকা চাইলে দেবেন না। ফি শুধু অফিসিয়াল পদ্ধতিতে দিন।</p></div>
+      <div class="tip"><b data-i18n="tip4Title">বিজ্ঞাপন দেখে ঢুকবেন না</b><p data-i18n="tip4Text">Google-এ সবার উপরে থাকা বিজ্ঞাপন ভুয়া সাইটেরও হতে পারে। এখানকার লিংক বা নিজে ঠিকানা লিখে ঢোকাই নিরাপদ।</p></div>
     </div>
   </section>
 
-  <section aria-label="সমস্যা জানান">
+  <section aria-label="সমস্যা জানান" data-i18n-aria="feedbackAria">
     <div class="feedback-card">
-      <h2>কোনো ওয়েবসাইটে সমস্যা পেয়েছেন?</h2>
-      <p>কোনো সাইট নকল মনে হলে, কাজ না করলে বা ভুল তথ্য/লিংক থাকলে আমাকে জানান। প্রতিটি সেবার কার্ডে ও বিস্তারিত পেজে “⚠️ সমস্যা জানান” বোতাম আছে — অথবা এখান থেকে সরাসরি জানান।</p>
-      <p class="promise">আপনার রিপোর্ট পেয়ে যাচাই করে ভুল/নকল হলে সরিয়ে দেব, আসলটা পেলে যোগ করে দেব। — Abdul Ahad</p>
-      <button class="feedback-btn" data-report-general>⚠️ সমস্যা / মতামত জানান</button>
+      <h2 data-i18n="feedbackTitle">কোনো ওয়েবসাইটে সমস্যা পেয়েছেন?</h2>
+      <p data-i18n="feedbackText">কোনো সাইট নকল মনে হলে, কাজ না করলে বা ভুল তথ্য/লিংক থাকলে আমাকে জানান। প্রতিটি সেবার কার্ডে ও বিস্তারিত পেজে “⚠️ সমস্যা জানান” বোতাম আছে — অথবা এখান থেকে সরাসরি জানান।</p>
+      <p class="promise" data-i18n-html="promiseHtml">আপনার রিপোর্ট পেয়ে যাচাই করে ভুল/নকল হলে সরিয়ে দেব, আসলটা পেলে যোগ করে দেব। — Abdul Ahad</p>
+      <button class="feedback-btn" data-report-general data-i18n="feedbackBtn">⚠️ সমস্যা / মতামত জানান</button>
     </div>
   </section>
 
   <footer>
-    <div class="fcredit">তৈরি করেছেন <b>Abdul Ahad</b> <span class="demo-badge">ডেমো সংস্করণ</span></div>
-    <p>“সব সেবা” একটি স্বাধীন ডিরেক্টরি — এটি সরকারি ওয়েবসাইট নয়। এখানে কোনো আবেদন নেওয়া হয় না, কোনো টাকাও নেওয়া হয় না। আবেদন, ফি আর কাগজপত্রের সব কাজ শুধু সংশ্লিষ্ট অফিসিয়াল সাইটেই করুন; ফি ও নিয়ম বদলাতে পারে, তাই আবেদনের আগে অফিসিয়াল সাইটে যাচাই করে নিন।</p>
-    <p><button class="footer-report" data-report-general>⚠️ সমস্যা / মতামত জানান</button></p>
+    <div class="fcredit"><span data-i18n-html="creditHtml">তৈরি করেছেন <b>Abdul Ahad</b></span> <span class="demo-badge" data-i18n="demoVersion">ডেমো সংস্করণ</span></div>
+    <p data-i18n="footerText">“সব সেবা” একটি স্বাধীন ডিরেক্টরি — এটি সরকারি ওয়েবসাইট নয়। এখানে কোনো আবেদন নেওয়া হয় না, কোনো টাকাও নেওয়া হয় না। আবেদন, ফি আর কাগজপত্রের সব কাজ শুধু সংশ্লিষ্ট অফিসিয়াল সাইটেই করুন; ফি ও নিয়ম বদলাতে পারে, তাই আবেদনের আগে অফিসিয়াল সাইটে যাচাই করে নিন।</p>
+    <p><button class="footer-report" data-report-general data-i18n="feedbackBtn">⚠️ সমস্যা / মতামত জানান</button></p>
   </footer>
 </main>
 
 <div class="backdrop" id="backdrop"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="grab"></div>
-  <button class="close" id="sheetClose" aria-label="বন্ধ করুন">✕</button>
+  <button class="close" id="sheetClose" aria-label="বন্ধ করুন" data-i18n-aria="closeAria">✕</button>
   <div id="sheetBody"></div>
 </div>
 
 <div class="backdrop" id="reportBackdrop"></div>
 <div class="sheet" id="reportSheet" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
   <div class="grab"></div>
-  <button class="close" id="reportClose" aria-label="বন্ধ করুন">✕</button>
+  <button class="close" id="reportClose" aria-label="বন্ধ করুন" data-i18n-aria="closeAria">✕</button>
   <h3 id="reportTitle">সমস্যা জানান</h3>
   <p class="sdesc" id="reportIntro">এই ওয়েবসাইটটা নিয়ে সমস্যা থাকলে জানান — লগইন বা ব্যক্তিগত তথ্য লাগবে না।</p>
   <div class="report-site" id="reportSiteBox">
@@ -364,32 +402,32 @@
     <div class="rurl" id="reportSiteUrl"></div>
   </div>
   <div id="reportGeneralFields" hidden>
-    <label class="rlabel" for="reportNameInput">কোন ওয়েবসাইট সম্পর্কে? <span class="opt">(ঐচ্ছিক)</span></label>
-    <input class="rinput" id="reportNameInput" type="text" placeholder="ওয়েবসাইটের নাম">
-    <label class="rlabel" for="reportUrlInput">ওয়েবসাইটের লিংক <span class="opt">(ঐচ্ছিক)</span></label>
-    <input class="rinput" id="reportUrlInput" type="url" inputmode="url" placeholder="যেমন: example.gov.bd" dir="ltr" style="text-align:left">
+    <label class="rlabel" for="reportNameInput" data-i18n-html="reportNameLabelHtml">কোন ওয়েবসাইট সম্পর্কে? <span class="opt">(ঐচ্ছিক)</span></label>
+    <input class="rinput" id="reportNameInput" type="text" placeholder="ওয়েবসাইটের নাম" data-i18n-ph="reportNamePh">
+    <label class="rlabel" for="reportUrlInput" data-i18n-html="reportUrlLabelHtml">ওয়েবসাইটের লিংক <span class="opt">(ঐচ্ছিক)</span></label>
+    <input class="rinput" id="reportUrlInput" type="url" inputmode="url" placeholder="যেমন: example.gov.bd" data-i18n-ph="reportUrlPh" dir="ltr" style="text-align:left">
   </div>
-  <span class="rlabel" id="reasonLabel">সমস্যাটা কী ধরনের?</span>
+  <span class="rlabel" id="reasonLabel" data-i18n="reasonLabel">সমস্যাটা কী ধরনের?</span>
   <div class="reason-chips" id="reasonChips" role="group" aria-labelledby="reasonLabel">
-    <button class="reason-chip" data-reason="নকল/ভুয়া মনে হচ্ছে" aria-pressed="false">নকল/ভুয়া মনে হচ্ছে</button>
-    <button class="reason-chip" data-reason="ওয়েবসাইট কাজ করছে না" aria-pressed="false">ওয়েবসাইট কাজ করছে না</button>
-    <button class="reason-chip" data-reason="ভুল তথ্য/লিংক" aria-pressed="false">ভুল তথ্য/লিংক</button>
-    <button class="reason-chip" data-reason="আসল ওয়েবসাইট অন্য এটা" aria-pressed="false">আসল ওয়েবসাইট অন্য এটা</button>
-    <button class="reason-chip" data-reason="অন্য সমস্যা" aria-pressed="false">অন্য সমস্যা</button>
-    <button class="reason-chip" data-reason="মতামত/পরামর্শ" id="reasonFeedback" aria-pressed="false" hidden>মতামত/পরামর্শ</button>
+    <button class="reason-chip" data-reason="fake" data-i18n="reasonFake" aria-pressed="false">নকল/ভুয়া মনে হচ্ছে</button>
+    <button class="reason-chip" data-reason="broken" data-i18n="reasonBroken" aria-pressed="false">ওয়েবসাইট কাজ করছে না</button>
+    <button class="reason-chip" data-reason="wrong" data-i18n="reasonWrong" aria-pressed="false">ভুল তথ্য/লিংক</button>
+    <button class="reason-chip" data-reason="real" data-i18n="reasonReal" aria-pressed="false">আসল ওয়েবসাইট অন্য এটা</button>
+    <button class="reason-chip" data-reason="other" data-i18n="reasonOther" aria-pressed="false">অন্য সমস্যা</button>
+    <button class="reason-chip" data-reason="feedback" data-i18n="reasonFeedback" id="reasonFeedback" aria-pressed="false" hidden>মতামত/পরামর্শ</button>
   </div>
-  <div class="rhint" id="reasonHint">আগে একটি কারণ বেছে নিন।</div>
-  <label class="rlabel" for="reportNote">আপনি কী জানেন লিখুন <span class="opt">(ঐচ্ছিক)</span></label>
-  <textarea class="rtext" id="reportNote" placeholder="যেমন: এই সাইটে ঢুকলে অন্য পেজ আসে, বা আসল সাইটটা আমি জানি..."></textarea>
-  <label class="rlabel" for="reportRealUrl">আসল/সঠিক লিংক জানা থাকলে দিন <span class="opt">(ঐচ্ছিক)</span></label>
-  <input class="rinput" id="reportRealUrl" type="url" inputmode="url" placeholder="যেমন: example.gov.bd" dir="ltr" style="text-align:left">
-  <div class="rpromise">আপনার রিপোর্ট পেয়ে যাচাই করে ভুল/নকল হলে সরিয়ে দেব, আসলটা পেলে যোগ করে দেব। — <b>Abdul Ahad</b></div>
+  <div class="rhint" id="reasonHint" data-i18n="reasonHint">আগে একটি কারণ বেছে নিন।</div>
+  <label class="rlabel" for="reportNote" data-i18n-html="reportNoteLabelHtml">আপনি কী জানেন লিখুন <span class="opt">(ঐচ্ছিক)</span></label>
+  <textarea class="rtext" id="reportNote" placeholder="যেমন: এই সাইটে ঢুকলে অন্য পেজ আসে, বা আসল সাইটটা আমি জানি..." data-i18n-ph="reportNotePh"></textarea>
+  <label class="rlabel" for="reportRealUrl" data-i18n-html="reportRealLabelHtml">আসল/সঠিক লিংক জানা থাকলে দিন <span class="opt">(ঐচ্ছিক)</span></label>
+  <input class="rinput" id="reportRealUrl" type="url" inputmode="url" placeholder="যেমন: example.gov.bd" data-i18n-ph="reportUrlPh" dir="ltr" style="text-align:left">
+  <div class="rpromise" data-i18n-html="promiseHtml">আপনার রিপোর্ট পেয়ে যাচাই করে ভুল/নকল হলে সরিয়ে দেব, আসলটা পেলে যোগ করে দেব। — <b>Abdul Ahad</b></div>
   <div class="r-actions">
-    <a class="r-send" id="reportSend" href="#">✉️ ইমেইলে পাঠান</a>
-    <button class="r-copy" id="reportCopy" type="button">রিপোর্ট কপি করুন</button>
+    <a class="r-send" id="reportSend" href="#" data-i18n="reportSend">✉️ ইমেইলে পাঠান</a>
+    <button class="r-copy" id="reportCopy" type="button" data-i18n="reportCopy">রিপোর্ট কপি করুন</button>
   </div>
-  <div class="r-copied" id="reportCopied" role="status">✓ কপি হয়েছে — এখন Messenger বা WhatsApp-এ পেস্ট করে পাঠাতে পারবেন।</div>
-  <p class="r-note">“ইমেইলে পাঠান” চাপলে আপনার ইমেইল অ্যাপ খুলবে, রিপোর্টটা তৈরি থাকবে — সেখানে Send চাপলেই আমার কাছে পৌঁছাবে। ইমেইল ব্যবহার না করলে “রিপোর্ট কপি করুন” চেপে Messenger/WhatsApp-এ পেস্ট করে পাঠান।</p>
+  <div class="r-copied" id="reportCopied" role="status" data-i18n="reportCopied">✓ কপি হয়েছে — এখন Messenger বা WhatsApp-এ পেস্ট করে পাঠাতে পারবেন।</div>
+  <p class="r-note" data-i18n="reportNoteText">“ইমেইলে পাঠান” চাপলে আপনার ইমেইল অ্যাপ খুলবে, রিপোর্টটা তৈরি থাকবে — সেখানে Send চাপলেই আমার কাছে পৌঁছাবে। ইমেইল ব্যবহার না করলে “রিপোর্ট কপি করুন” চেপে Messenger/WhatsApp-এ পেস্ট করে পাঠান।</p>
 </div>
 
 <script>
@@ -1106,6 +1144,213 @@ function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
 
+/* ---------- language (বাংলা / English) ---------- */
+var LANG = "bn";
+var SECTOR_NAME_EN = {
+  gov:"Government Services", job:"Jobs", freelance:"Freelancing & Income",
+  edu:"Education", bank:"Banking & Money", health:"Health",
+  tech:"Technology & AI", business:"Business", probashi:"Expatriate Services",
+  agri:"Agriculture", transport:"Transport & Travel", shop:"Shopping",
+  news:"News & Media", sports:"Sports", islamic:"Islamic & Religious",
+  weather:"Weather & Disaster", emergency:"Emergency"
+};
+var SUBCAT_NAME_EN = {
+  ministry:"Ministries & Divisions", directorate:"Directorates & Agencies",
+  district:"Divisions & Districts", upazila:"Upazilas",
+  city:"City Corporations & Municipalities", court:"Courts & Law",
+  eservice:"E-Services", chat:"AI Chat & Assistants", image:"Image Creation",
+  video:"Video Creation", audio:"Audio & Music", writing:"Writing",
+  design:"Design", coding:"Coding & Websites", marketing:"Marketing & SEO",
+  social:"Social Media", productivity:"Office & Productivity",
+  education:"Education & Learning", business:"Business & Accounting",
+  data:"Data & Automation", utilities:"Free Tools (Converters/Utilities)"
+};
+var PRICE_NAME_EN = {"ফ্রি":"Free","ফ্রিমিয়াম":"Freemium","পেইড":"Paid"};
+var REASON_STR = {fake:"reasonFake",broken:"reasonBroken",wrong:"reasonWrong",
+  real:"reasonReal",other:"reasonOther",feedback:"reasonFeedback"};
+var STRINGS = {
+bn:{
+  docTitle:"সব সেবা — ডেমো", brand:"সব সেবা", demoBadge:"ডেমো", demoVersion:"ডেমো সংস্করণ",
+  creditHtml:"তৈরি করেছেন <b>Abdul Ahad</b>",
+  heroTitleHtml:"বাংলাদেশের সব দরকারি ওয়েবসাইট,<br>এক ঠিকানায়",
+  heroText:"সরকারি সেবা একাই ১,০০০-এর বেশি — মন্ত্রণালয় ও অধিদপ্তর, ৬৪ জেলা, ৪৯৫ উপজেলা, আদালত ও পৌরসভা — প্রতিটার বাংলা ব্যাখ্যাসহ। প্রযুক্তি ও AI টুলও ১,০০০-এর বেশি — ছবি, ভিডিও, গান, ডিজাইন, কোডিংসহ সব কাজের টুল। সঙ্গে চাকরি, ফ্রিল্যান্সিং, শিক্ষা, ব্যাংকসহ আরো অনেক কিছু। খুঁজুন বাংলায়, যান সরাসরি আসল অফিসিয়াল সাইটে।",
+  searchPh:"কী খুঁজছেন? যেমন: পাসপোর্ট, ছবি বানানো, ChatGPT", searchAria:"সেবা খুঁজুন", clearAria:"সার্চ মুছুন",
+  chipsLabel:"বেশি খোঁজা হয়:", chipPassport:"পাসপোর্ট", chipNid:"NID সংশোধন", chipJobs:"সরকারি চাকরি",
+  chipResults:"রেজাল্ট", chipFreelance:"ফ্রিল্যান্সিং", chipBkash:"বিকাশ", chipDaraz:"দারাজ",
+  chipHajj:"হজ", chipBlood:"রক্ত", chipTrain:"ট্রেনের টিকিট", chipChhagalnaiya:"ছাগলনাইয়া উপজেলা",
+  chipMinistry:"মন্ত্রণালয়", chipAiImage:"AI ছবি বানানো", chipAiSong:"AI গান বানানো", chipAiVideo:"AI ভিডিও",
+  heroStatsHtml:"<b>{total}টি সেবা</b> · <b>{sectors}টি সেক্টর</b> · প্রতিটির আসল অফিসিয়াল ঠিকানা ও বাংলা ব্যাখ্যা",
+  heroReportText:"কোনো ওয়েবসাইট নকল মনে হলে বা কাজ না করলে জানান — যাচাই করে ঠিক করে দেব।",
+  reportBtn:"⚠️ সমস্যা জানান / Report", langNote:"",
+  sectorAria:"সেক্টর", sectorTitle:"সেক্টর বেছে নিন", sectorSub:"একটা সেক্টরে চাপ দিলে শুধু সেই সেবাগুলো দেখাবে",
+  topAria:"সবচেয়ে দরকারি", topTitle:"সবচেয়ে দরকারি", topSub:"প্রতিদিন সবচেয়ে বেশি কাজে লাগে যেগুলো",
+  listAria:"সেবার তালিকা", favToggle:"★ আমার পছন্দ", subChipsAria:"ভাগ অনুযায়ী দেখুন",
+  emptyTitle:"কিছু পাওয়া যায়নি", emptyText:"অন্য শব্দে খুঁজে দেখুন — যেমন “পাসপোর্ট”, “passport”, “চাকরি”, “টাকা”।",
+  resetBtn:"সব সেবা দেখুন", favNote:"★ পছন্দের তালিকা এই পেজ খোলা থাকা পর্যন্তই থাকে।",
+  emgAria:"জরুরি নম্বর", emgTitle:"জরুরি নম্বর", emgSub:"চাপ দিলেই কল যাবে",
+  tipsAria:"ভুয়া সাইট চেনার উপায়", tipsTitle:"ভুয়া সাইট চেনার উপায়",
+  tip1Title:"ঠিকানা মিলিয়ে দেখুন",
+  tip1Html:"সরকারি সাইটের ঠিকানা সাধারণত <b>.gov.bd</b> দিয়ে শেষ হয়। বানানে এক অক্ষর এদিক-ওদিক হলেই সেটা ভুয়া হতে পারে।",
+  tip2Title:"OTP বা PIN কাউকে দেবেন না",
+  tip2Text:"ব্যাংক, বিকাশ বা সরকারি অফিস কখনো ফোনে OTP, PIN বা পাসওয়ার্ড চায় না। চাইলে সে প্রতারক।",
+  tip3Title:"আগে টাকা চাইলে থামুন",
+  tip3Text:"চাকরি, ভিসা বা পাসপোর্ট “তাড়াতাড়ি করে দেওয়ার” নামে ব্যক্তিগত নম্বরে টাকা চাইলে দেবেন না। ফি শুধু অফিসিয়াল পদ্ধতিতে দিন।",
+  tip4Title:"বিজ্ঞাপন দেখে ঢুকবেন না",
+  tip4Text:"Google-এ সবার উপরে থাকা বিজ্ঞাপন ভুয়া সাইটেরও হতে পারে। এখানকার লিংক বা নিজে ঠিকানা লিখে ঢোকাই নিরাপদ।",
+  feedbackAria:"সমস্যা জানান", feedbackTitle:"কোনো ওয়েবসাইটে সমস্যা পেয়েছেন?",
+  feedbackText:"কোনো সাইট নকল মনে হলে, কাজ না করলে বা ভুল তথ্য/লিংক থাকলে আমাকে জানান। প্রতিটি সেবার কার্ডে ও বিস্তারিত পেজে “⚠️ সমস্যা জানান” বোতাম আছে — অথবা এখান থেকে সরাসরি জানান।",
+  promiseHtml:"আপনার রিপোর্ট পেয়ে যাচাই করে ভুল/নকল হলে সরিয়ে দেব, আসলটা পেলে যোগ করে দেব। — <b>Abdul Ahad</b>",
+  feedbackBtn:"⚠️ সমস্যা / মতামত জানান",
+  footerText:"“সব সেবা” একটি স্বাধীন ডিরেক্টরি — এটি সরকারি ওয়েবসাইট নয়। এখানে কোনো আবেদন নেওয়া হয় না, কোনো টাকাও নেওয়া হয় না। আবেদন, ফি আর কাগজপত্রের সব কাজ শুধু সংশ্লিষ্ট অফিসিয়াল সাইটেই করুন; ফি ও নিয়ম বদলাতে পারে, তাই আবেদনের আগে অফিসিয়াল সাইটে যাচাই করে নিন।",
+  closeAria:"বন্ধ করুন",
+  reportNameLabelHtml:'কোন ওয়েবসাইট সম্পর্কে? <span class="opt">(ঐচ্ছিক)</span>', reportNamePh:"ওয়েবসাইটের নাম",
+  reportUrlLabelHtml:'ওয়েবসাইটের লিংক <span class="opt">(ঐচ্ছিক)</span>', reportUrlPh:"যেমন: example.gov.bd",
+  reasonLabel:"সমস্যাটা কী ধরনের?", reasonFake:"নকল/ভুয়া মনে হচ্ছে", reasonBroken:"ওয়েবসাইট কাজ করছে না",
+  reasonWrong:"ভুল তথ্য/লিংক", reasonReal:"আসল ওয়েবসাইট অন্য এটা", reasonOther:"অন্য সমস্যা",
+  reasonFeedback:"মতামত/পরামর্শ", reasonHint:"আগে একটি কারণ বেছে নিন।",
+  reportNoteLabelHtml:'আপনি কী জানেন লিখুন <span class="opt">(ঐচ্ছিক)</span>',
+  reportNotePh:"যেমন: এই সাইটে ঢুকলে অন্য পেজ আসে, বা আসল সাইটটা আমি জানি...",
+  reportRealLabelHtml:'আসল/সঠিক লিংক জানা থাকলে দিন <span class="opt">(ঐচ্ছিক)</span>',
+  reportSend:"✉️ ইমেইলে পাঠান", reportCopy:"রিপোর্ট কপি করুন",
+  reportCopied:"✓ কপি হয়েছে — এখন Messenger বা WhatsApp-এ পেস্ট করে পাঠাতে পারবেন।",
+  reportNoteText:"“ইমেইলে পাঠান” চাপলে আপনার ইমেইল অ্যাপ খুলবে, রিপোর্টটা তৈরি থাকবে — সেখানে Send চাপলেই আমার কাছে পৌঁছাবে। ইমেইল ব্যবহার না করলে “রিপোর্ট কপি করুন” চেপে Messenger/WhatsApp-এ পেস্ট করে পাঠান।",
+  tileCount:"{n}টি সেবা", allGov:"সব সরকারি", allTools:"সব টুল",
+  listAll:"সব সেবা", listFav:"আমার পছন্দ", searchResults:"“{q}” — খোঁজার ফল",
+  found:"{n}টি সেবা পাওয়া গেছে", moreBtn:"আরো দেখুন ({n}টি বাকি)",
+  cardDetailsAria:"{name} — বিস্তারিত দেখুন", reportAria:"সমস্যা জানান — {name}",
+  starAddAria:"পছন্দের তালিকায় যোগ করুন — {name}", starRemoveAria:"পছন্দের তালিকা থেকে সরান — {name}",
+  govTag:"সরকারি সাইট (.gov.bd)", callCta:"☎ কল করুন: {n}", visitCta:"অফিসিয়াল সাইটে যান ↗",
+  favIn:"★ পছন্দে আছে", favAdd:"☆ পছন্দে রাখুন", guideTitle:"কীভাবে ব্যবহার করবেন",
+  docsTitle:"যা যা লাগতে পারে", feeLabel:"ফি", warnLabel:"সতর্কতা",
+  feeFree:"এটি ফ্রি টুল — তবু শর্ত বদলাতে পারে, অফিসিয়াল সাইটে দেখে নিন।",
+  feeFreemium:"ফ্রি সুবিধা আছে; বেশি সুবিধার জন্য পেইড প্ল্যান লাগতে পারে — দাম অফিসিয়াল সাইটে দেখুন।",
+  feePaid:"এটি পেইড টুল — দাম ও ট্রায়াল অফিসিয়াল সাইটে দেখুন।",
+  feeDefault:"ফি অফিসিয়াল সাইটে দেখুন — আবেদন/কেনার আগে সেখানেই যাচাই করুন।",
+  warnGov:"ঠিকানা {domain} — .gov.bd দিয়ে শেষ হচ্ছে কিনা দেখুন। একই নামে ভুয়া সাইট থাকতে পারে; বিজ্ঞাপন দেখে টাকা দেবেন না।",
+  warnDefault:"ঠিকানার বানান হুবহু {domain} কিনা মিলিয়ে দেখুন। OTP, PIN বা পাসওয়ার্ড কখনো কারো সঙ্গে শেয়ার করবেন না।",
+  sheetReportBtn:"⚠️ এই ওয়েবসাইটে সমস্যা জানান",
+  reportTitleSpecific:"সমস্যা জানান", reportTitleGeneral:"সমস্যা / মতামত জানান",
+  reportIntroSpecific:"এই ওয়েবসাইটটা নিয়ে সমস্যা থাকলে জানান — লগইন বা ব্যক্তিগত তথ্য লাগবে না।",
+  reportIntroGeneral:"কোনো ওয়েবসাইট নকল মনে হলে, কাজ না করলে, ভুল তথ্য থাকলে — বা যেকোনো মতামত থাকলে জানান। লগইন বা ব্যক্তিগত তথ্য লাগবে না।",
+  copyDone:"✓ কপি হয়েছে", phonePrefix:"ফোন: ", reasonNone:"(কারণ বেছে নেওয়া হয়নি)",
+  nameNone:"(নাম উল্লেখ নেই)", urlNone:"(লিংক উল্লেখ নেই)", generalSubject:"সাধারণ মতামত"
+},
+en:{
+  docTitle:"Sob Seba — Demo", brand:"Sob Seba", demoBadge:"Demo", demoVersion:"Demo version",
+  creditHtml:"Made by <b>Abdul Ahad</b>",
+  heroTitleHtml:"All of Bangladesh's essential websites,<br>in one place",
+  heroText:"Government services alone number over 1,000 — ministries and directorates, 64 districts, 495 upazilas, courts and municipalities — each with a Bengali explanation. Technology & AI tools also number over 1,000 — for images, video, music, design, coding and more. Plus jobs, freelancing, education, banking and much more. Search in Bengali or English and go straight to the real official site.",
+  searchPh:"What are you looking for? e.g. passport, image maker, ChatGPT", searchAria:"Search services", clearAria:"Clear search",
+  chipsLabel:"Popular searches:", chipPassport:"Passport", chipNid:"NID correction", chipJobs:"Government jobs",
+  chipResults:"Results", chipFreelance:"Freelancing", chipBkash:"bKash", chipDaraz:"Daraz",
+  chipHajj:"Hajj", chipBlood:"Blood", chipTrain:"Train tickets", chipChhagalnaiya:"Chhagalnaiya Upazila",
+  chipMinistry:"Ministries", chipAiImage:"AI image maker", chipAiSong:"AI song maker", chipAiVideo:"AI video",
+  heroStatsHtml:"<b>{total} services</b> · <b>{sectors} sectors</b> · the real official address and a Bengali explanation for each",
+  heroReportText:"Found a fake or broken website? Tell me — I will verify it and fix the listing.",
+  reportBtn:"⚠️ Report a problem",
+  langNote:"Note: You can search in English too — site names and links work as usual. The short descriptions are currently in Bengali.",
+  sectorAria:"Sectors", sectorTitle:"Choose a sector", sectorSub:"Tap a sector to see only those services",
+  topAria:"Most essential", topTitle:"Most essential", topSub:"The ones people need most every day",
+  listAria:"Service list", favToggle:"★ My favourites", subChipsAria:"Filter by category",
+  emptyTitle:"Nothing found", emptyText:"Try another word — for example “passport”, “পাসপোর্ট”, “job” or “money”.",
+  resetBtn:"Show all services", favNote:"★ Your favourites list lasts while this page stays open.",
+  emgAria:"Emergency numbers", emgTitle:"Emergency numbers", emgSub:"Tap to call",
+  tipsAria:"How to spot a fake site", tipsTitle:"How to spot a fake site",
+  tip1Title:"Check the address carefully",
+  tip1Html:"Government sites usually end in <b>.gov.bd</b>. Even one different letter can mean the site is fake.",
+  tip2Title:"Never share your OTP or PIN",
+  tip2Text:"Banks, bKash and government offices never ask for an OTP, PIN or password by phone. Anyone who asks is a fraudster.",
+  tip3Title:"Stop if asked for money first",
+  tip3Text:"Do not pay a personal number to “speed up” a job, visa or passport. Pay fees only through the official process.",
+  tip4Title:"Do not enter through ads",
+  tip4Text:"The top ad on Google can be a fake site too. Use the links here, or type the address yourself.",
+  feedbackAria:"Report a problem", feedbackTitle:"Found a problem with a website?",
+  feedbackText:"If a site looks fake, does not work, or has wrong information or a wrong link, let me know. Every service card and detail page has a “⚠️ Report a problem” button — or report directly from here.",
+  promiseHtml:"I will check your report: if it is wrong or fake I will remove it, and if I find the real one I will add it. — <b>Abdul Ahad</b>",
+  feedbackBtn:"⚠️ Report a problem / Feedback",
+  footerText:"“Sob Seba” is an independent directory — it is not a government website. No applications are taken here and no money is taken here. Do all applications, fees and paperwork only on the relevant official site; fees and rules can change, so check the official site before applying.",
+  closeAria:"Close",
+  reportNameLabelHtml:'Which website is it about? <span class="opt">(optional)</span>', reportNamePh:"Website name",
+  reportUrlLabelHtml:'Website link <span class="opt">(optional)</span>', reportUrlPh:"e.g. example.gov.bd",
+  reasonLabel:"What kind of problem is it?", reasonFake:"Looks fake / fraudulent", reasonBroken:"Website does not work",
+  reasonWrong:"Wrong information / link", reasonReal:"The real website is a different one", reasonOther:"Another problem",
+  reasonFeedback:"Feedback / suggestion", reasonHint:"Please choose a reason first.",
+  reportNoteLabelHtml:'Write what you know <span class="opt">(optional)</span>',
+  reportNotePh:"e.g. this site opens a different page, or I know the real site...",
+  reportRealLabelHtml:'Real / correct link, if you know it <span class="opt">(optional)</span>',
+  reportSend:"✉️ Send by email", reportCopy:"Copy the report",
+  reportCopied:"✓ Copied — now you can paste it into Messenger or WhatsApp and send it.",
+  reportNoteText:"Tap “Send by email” and your email app will open with the report ready — press Send there and it will reach me. If you do not use email, tap “Copy the report” and paste it into Messenger or WhatsApp.",
+  tileCount:"{n} services", allGov:"All government", allTools:"All tools",
+  listAll:"All services", listFav:"My favourites", searchResults:"“{q}” — search results",
+  found:"{n} services found", moreBtn:"Show more ({n} remaining)",
+  cardDetailsAria:"{name} — view details", reportAria:"Report a problem — {name}",
+  starAddAria:"Add to favourites — {name}", starRemoveAria:"Remove from favourites — {name}",
+  govTag:"Government site (.gov.bd)", callCta:"☎ Call: {n}", visitCta:"Visit the official site ↗",
+  favIn:"★ In favourites", favAdd:"☆ Save to favourites", guideTitle:"How to use it",
+  docsTitle:"What you may need", feeLabel:"Fee", warnLabel:"Warning",
+  feeFree:"This is a free tool — terms can still change, so check the official site.",
+  feeFreemium:"Free features are available; a paid plan may be needed for more — check prices on the official site.",
+  feePaid:"This is a paid tool — check prices and trials on the official site.",
+  feeDefault:"Check the fee on the official site — verify there before applying or buying.",
+  warnGov:"Check that the address is {domain} and ends with .gov.bd. Fake sites may use a similar name; never pay money through an ad.",
+  warnDefault:"Check that the address is spelled exactly {domain}. Never share your OTP, PIN or password with anyone.",
+  sheetReportBtn:"⚠️ Report a problem with this website",
+  reportTitleSpecific:"Report a problem", reportTitleGeneral:"Report a problem / Feedback",
+  reportIntroSpecific:"Tell me about any problem with this website — no login or personal information needed.",
+  reportIntroGeneral:"If a website looks fake, does not work or has wrong information — or if you have any feedback — let me know. No login or personal information needed.",
+  copyDone:"✓ Copied", phonePrefix:"Phone: ", reasonNone:"(no reason selected)",
+  nameNone:"(no name given)", urlNone:"(no link given)", generalSubject:"General feedback"
+}};
+function t(key, vars){
+  var str = (STRINGS[LANG] && STRINGS[LANG][key]) || STRINGS.bn[key] || key;
+  if(vars) Object.keys(vars).forEach(function(k){ str = str.split("{"+k+"}").join(vars[k]); });
+  return str;
+}
+function numFmt(n){ return LANG === "bn" ? bnNum(n) : String(n); }
+function sectorName(id){
+  return LANG === "en" ? (SECTOR_NAME_EN[id] || SECTOR_NAME[id] || id) : (SECTOR_NAME[id] || id);
+}
+function subcatName(id){
+  return LANG === "en" ? (SUBCAT_NAME_EN[id] || SUBCAT_NAME[id] || id) : (SUBCAT_NAME[id] || id);
+}
+function priceName(pr){ return LANG === "en" ? (PRICE_NAME_EN[pr] || pr) : pr; }
+function applyLang(lang, save){
+  LANG = (lang === "en") ? "en" : "bn";
+  document.documentElement.lang = LANG;
+  document.title = t("docTitle");
+  var btns = document.querySelectorAll("[data-lang]");
+  for(var i=0;i<btns.length;i++)
+    btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-lang") === LANG));
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+  $("langNote").hidden = LANG !== "en";
+  $("heroStats").innerHTML = t("heroStatsHtml",
+    {total:numFmt(SERVICES.length), sectors:numFmt(SECTORS.length)});
+  $("reportTitle").textContent = reportState.general ? t("reportTitleGeneral") : t("reportTitleSpecific");
+  $("reportIntro").textContent = reportState.general ? t("reportIntroGeneral") : t("reportIntroSpecific");
+  if(!$("reportCopied").classList.contains("show")) $("reportCopy").textContent = t("reportCopy");
+  updateReportLinks();
+  renderEmergency();
+  renderAll();
+  if(currentSheetId && $("sheet").classList.contains("open")) openSheet(currentSheetId);
+  if(save){ try{ localStorage.setItem("sob-seba-lang", LANG); }catch(e){} }
+}
+function initialLang(){
+  try{ return localStorage.getItem("sob-seba-lang") === "en" ? "en" : "bn"; }
+  catch(e){ return "bn"; }
+}
+document.querySelectorAll("[data-lang]").forEach(function(btn){
+  btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang"), true); });
+});
+
+
 var state = { q:"", sector:null, subcat:null, favOnly:false, shown:24 };
 var favorites = {}; /* page-state only */
 
@@ -1117,7 +1362,8 @@ function matches(svc, q){
   if(!q) return true;
   if(!svc._hay){
     svc._hay = normText(svc.name+" "+svc.desc+" "+svc.domain+" "+svc.kw+" "
-      +SECTOR_NAME[svc.sector]+" "+(svc.subcat?(SUBCAT_NAME[svc.subcat]||""):""));
+      +SECTOR_NAME[svc.sector]+" "+(SECTOR_NAME_EN[svc.sector]||"")+" "
+      +(svc.subcat?((SUBCAT_NAME[svc.subcat]||"")+" "+(SUBCAT_NAME_EN[svc.subcat]||"")):""));
   }
   var tokens = normText(q).split(/\s+/).filter(Boolean);
   return tokens.every(function(t){ return svc._hay.indexOf(t) !== -1; });
@@ -1144,15 +1390,16 @@ function filtered(){
 function svcCard(s){
   var fav = !!favorites[s.id];
   var initial = s.name.replace(/^[^ঀ-৿A-Za-z0-9]+/,"").charAt(0) || "স";
-  return '<div class="svc" role="button" tabindex="0" data-open="'+s.id+'" aria-label="'+esc(s.name)+' — বিস্তারিত দেখুন">'
+  var tag = (s.subcat && SUBCAT_NAME[s.subcat]) ? subcatName(s.subcat) : sectorName(s.sector);
+  return '<div class="svc" role="button" tabindex="0" data-open="'+s.id+'" aria-label="'+esc(t("cardDetailsAria",{name:s.name}))+'">'
     + '<div class="ava" aria-hidden="true">'+esc(initial)+'</div>'
     + '<div class="body"><div class="name">'+esc(s.name)+'</div>'
     + '<div class="desc">'+esc(s.desc)+'</div>'
-    + '<div class="meta"><span class="tag">'+esc(s.subcat&&SUBCAT_NAME[s.subcat]?SUBCAT_NAME[s.subcat]:SECTOR_NAME[s.sector])+'</span>'
-    + (s.price ? '<span class="tag price">'+esc(s.price)+'</span>' : '')
-    + '<span class="domain">'+esc(s.phone ? "☎ "+s.phone : s.domain)+'</span>'
-    + '<button class="report-btn" data-report="'+s.id+'" aria-label="সমস্যা জানান — '+esc(s.name)+'">⚠️ সমস্যা জানান</button></div></div>'
-    + '<button class="star" data-star="'+s.id+'" aria-pressed="'+fav+'" aria-label="পছন্দের তালিকায় '+(fav?"থেকে সরান":"যোগ করুন")+' — '+esc(s.name)+'">'+(fav?"★":"☆")+'</button>'
+    + '<div class="meta"><span class="tag">'+esc(tag)+'</span>'
+    + (s.price ? '<span class="tag price">'+esc(priceName(s.price))+'</span>' : '')
+    + '<span class="domain">'+esc(s.phone ? "☎ "+s.phone : s.domain)+'</span></div>'
+    + '<div class="card-report-row"><button class="report-btn" data-report="'+s.id+'" aria-label="'+esc(t("reportAria",{name:s.name}))+'">'+esc(t("reportBtn"))+'</button></div></div>'
+    + '<button class="star" data-star="'+s.id+'" aria-pressed="'+fav+'" aria-label="'+esc(t(fav?"starRemoveAria":"starAddAria",{name:s.name}))+'">'+(fav?"★":"☆")+'</button>'
     + '</div>';
 }
 
@@ -1162,8 +1409,8 @@ function renderTiles(){
     var pressed = state.sector===sec.id;
     return '<button class="tile" data-sector="'+sec.id+'" aria-pressed="'+pressed+'">'
       + '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[sec.id]+'</svg></span>'
-      + '<span class="tname">'+esc(sec.name)+'</span>'
-      + '<span class="tcount">'+bnNum(n)+'টি সেবা</span></button>';
+      + '<span class="tname">'+esc(sectorName(sec.id))+'</span>'
+      + '<span class="tcount">'+esc(t("tileCount",{n:numFmt(n)}))+'</span></button>';
   }).join("");
 }
 
@@ -1183,11 +1430,11 @@ function renderSubChips(){
   var cats = state.sector === "gov" ? GOV_SUBCATS : TECH_SUBCATS;
   var all = SERVICES.filter(function(s){return s.sector===state.sector;});
   var html = '<button class="subchip" data-subcat="" aria-pressed="'+(!state.subcat)+'">'
-    + (state.sector==="gov" ? "সব সরকারি" : "সব টুল") + ' <span class="n">'+bnNum(all.length)+'</span></button>';
+    + esc(t(state.sector==="gov" ? "allGov" : "allTools")) + ' <span class="n">'+numFmt(all.length)+'</span></button>';
   html += cats.map(function(sc){
     var n = all.filter(function(s){return s.subcat===sc.id;}).length;
     return '<button class="subchip" data-subcat="'+sc.id+'" aria-pressed="'+(state.subcat===sc.id)+'">'
-      + esc(sc.name)+' <span class="n">'+bnNum(n)+'</span></button>';
+      + esc(subcatName(sc.id))+' <span class="n">'+numFmt(n)+'</span></button>';
   }).join("");
   box.innerHTML = html;
 }
@@ -1195,40 +1442,40 @@ function renderSubChips(){
 function renderList(){
   renderSubChips();
   var list = filtered();
-  var title = "সব সেবা";
-  if(state.favOnly) title = "আমার পছন্দ";
-  else if(state.q) title = "“"+state.q+"” — খোঁজার ফল";
-  else if(state.sector) title = SECTOR_NAME[state.sector]
-    + (state.subcat && SUBCAT_NAME[state.subcat] ? " — "+SUBCAT_NAME[state.subcat] : "");
+  var title = t("listAll");
+  if(state.favOnly) title = t("listFav");
+  else if(state.q) title = t("searchResults",{q:state.q});
+  else if(state.sector) title = sectorName(state.sector)
+    + (state.subcat && SUBCAT_NAME[state.subcat] ? " — "+subcatName(state.subcat) : "");
   $("listTitle").textContent = title;
-  $("listSub").textContent = bnNum(list.length)+"টি সেবা পাওয়া গেছে";
+  $("listSub").textContent = t("found",{n:numFmt(list.length)});
   var slice = list.slice(0, state.shown);
   $("cards").innerHTML = slice.map(svcCard).join("");
   $("empty").hidden = list.length !== 0;
   var more = $("moreBtn");
   if(list.length > state.shown){
     more.hidden = false;
-    more.textContent = "আরো দেখুন ("+bnNum(list.length-state.shown)+"টি বাকি)";
+    more.textContent = t("moreBtn",{n:numFmt(list.length-state.shown)});
   } else more.hidden = true;
 }
 
 function renderEmergency(){
   var items = [
-    ["999","জাতীয় জরুরি সেবা","পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স — ২৪ ঘণ্টা ফ্রি",1],
-    ["102","ফায়ার সার্ভিস","আগুন ও উদ্ধারকাজ",0],
-    ["16263","স্বাস্থ্য বাতায়ন","ফোনে ডাক্তারের পরামর্শ",0],
-    ["333","সরকারি তথ্য ও সেবা","কোন সেবা কোথায় পাবেন জেনে নিন",0],
-    ["109","নারী ও শিশু নির্যাতন প্রতিরোধ","নির্যাতন ও বাল্যবিবাহের অভিযোগ",0],
-    ["106","দুদক হটলাইন","ঘুষ ও দুর্নীতির অভিযোগ",0],
-    ["1098","শিশু সহায়তা","শিশুর বিপদে সহায়তা",0],
-    ["16135","প্রবাসী হেল্পলাইন","প্রবাসী কর্মীদের তথ্য ও সাহায্য",0],
-    ["105","এনআইডি হেল্পলাইন","NID সংক্রান্ত সাহায্য",0],
-    ["16445","পাসপোর্ট হেল্পলাইন","ই-পাসপোর্ট সংক্রান্ত সাহায্য",0]
+    ["999","জাতীয় জরুরি সেবা","পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স — ২৪ ঘণ্টা ফ্রি","National Emergency Service","Police, fire service and ambulance — free, 24 hours",1],
+    ["102","ফায়ার সার্ভিস","আগুন ও উদ্ধারকাজ","Fire Service","Fire and rescue",0],
+    ["16263","স্বাস্থ্য বাতায়ন","ফোনে ডাক্তারের পরামর্শ","Shasthya Batayan (health line)","Doctor's advice by phone",0],
+    ["333","সরকারি তথ্য ও সেবা","কোন সেবা কোথায় পাবেন জেনে নিন","Government information & services","Find out where to get any service",0],
+    ["109","নারী ও শিশু নির্যাতন প্রতিরোধ","নির্যাতন ও বাল্যবিবাহের অভিযোগ","Women & children protection","Report abuse and child marriage",0],
+    ["106","দুদক হটলাইন","ঘুষ ও দুর্নীতির অভিযোগ","Anti-Corruption hotline","Report bribery and corruption",0],
+    ["1098","শিশু সহায়তা","শিশুর বিপদে সহায়তা","Child helpline","Help for a child in danger",0],
+    ["16135","প্রবাসী হেল্পলাইন","প্রবাসী কর্মীদের তথ্য ও সাহায্য","Expatriate helpline","Information and help for migrant workers",0],
+    ["105","এনআইডি হেল্পলাইন","NID সংক্রান্ত সাহায্য","NID helpline","Help with National ID",0],
+    ["16445","পাসপোর্ট হেল্পলাইন","ই-পাসপোর্ট সংক্রান্ত সাহায্য","Passport helpline","Help with e-passport",0]
   ];
   $("emgGrid").innerHTML = items.map(function(e){
-    return '<a class="emg'+(e[3]?" big":"")+'" href="tel:'+e[0]+'">'
-      + '<span class="num">'+bnNum(e[0])+'</span>'
-      + '<span><span class="ename">'+esc(e[1])+'</span><br><span class="edesc">'+esc(e[2])+'</span></span></a>';
+    return '<a class="emg'+(e[5]?" big":"")+'" href="tel:'+e[0]+'">'
+      + '<span class="num">'+numFmt(e[0])+'</span>'
+      + '<span><span class="ename">'+esc(LANG==="en"?e[3]:e[1])+'</span><br><span class="edesc">'+esc(LANG==="en"?e[4]:e[2])+'</span></span></a>';
   }).join("");
 }
 
@@ -1236,43 +1483,43 @@ function renderAll(){ renderTiles(); renderTop(); renderList(); }
 
 /* ---------- detail sheet ---------- */
 var lastFocus = null;
+var currentSheetId = null;
 function openSheet(id){
   var s = BY_ID[id]; if(!s) return;
+  currentSheetId = id;
   var g = GUIDES[id] || {};
   var steps = g.steps || (s.sector==="gov" && s.subcat && GOV_SUBCAT_STEPS[s.subcat]) || (s.sector==="tech" && s.subcat && TECH_SUBCAT_STEPS[s.subcat]) || SECTOR_STEPS[s.sector] || SECTOR_STEPS.gov;
   var fav = !!favorites[id];
   var isGov = /\.gov\.bd$/.test(s.domain) || s.domain.indexOf(".gov.bd")!==-1;
-  var warn = g.warn || (isGov
-    ? "ঠিকানা "+s.domain+" — .gov.bd দিয়ে শেষ হচ্ছে কিনা দেখুন। একই নামে ভুয়া সাইট থাকতে পারে; বিজ্ঞাপন দেখে টাকা দেবেন না।"
-    : "ঠিকানার বানান হুবহু "+s.domain+" কিনা মিলিয়ে দেখুন। OTP, PIN বা পাসওয়ার্ড কখনো কারো সঙ্গে শেয়ার করবেন না।");
-  var fee = g.fee || (s.price==="ফ্রি" ? "এটি ফ্রি টুল — তবু শর্ত বদলাতে পারে, অফিসিয়াল সাইটে দেখে নিন।" : s.price==="ফ্রিমিয়াম" ? "ফ্রি সুবিধা আছে; বেশি সুবিধার জন্য পেইড প্ল্যান লাগতে পারে — দাম অফিসিয়াল সাইটে দেখুন।" : s.price==="পেইড" ? "এটি পেইড টুল — দাম ও ট্রায়াল অফিসিয়াল সাইটে দেখুন।" : "ফি অফিসিয়াল সাইটে দেখুন — আবেদন/কেনার আগে সেখানেই যাচাই করুন।");
+  var warn = g.warn || t(isGov ? "warnGov" : "warnDefault", {domain:s.domain});
+  var fee = g.fee || t(s.price==="ফ্রি" ? "feeFree" : s.price==="ফ্রিমিয়াম" ? "feeFreemium" : s.price==="পেইড" ? "feePaid" : "feeDefault");
   var docsHtml = "";
   if(g.docs){
-    docsHtml = "<h4>যা যা লাগতে পারে</h4><ul class='docs'>"
+    docsHtml = "<h4>"+esc(t("docsTitle"))+"</h4><ul class='docs'>"
       + g.docs.map(function(d){return "<li>"+esc(d)+"</li>";}).join("") + "</ul>";
   }
   var cta = "";
   if(s.phone){
-    cta += '<a class="cta call" href="tel:'+s.phone+'">☎ কল করুন: '+bnNum(s.phone)+'</a>';
+    cta += '<a class="cta call" href="tel:'+s.phone+'">'+esc(t("callCta",{n:numFmt(s.phone)}))+'</a>';
   }
   if(!s.phone || /\./.test(s.domain)){
-    cta += '<a class="cta" href="https://'+esc(s.domain)+'" target="_blank" rel="noopener noreferrer">অফিসিয়াল সাইটে যান ↗</a>';
+    cta += '<a class="cta" href="https://'+esc(s.domain)+'" target="_blank" rel="noopener noreferrer">'+esc(t("visitCta"))+'</a>';
   }
   $("sheetBody").innerHTML =
-      '<span class="tag">'+esc(s.subcat&&SUBCAT_NAME[s.subcat]?SUBCAT_NAME[s.subcat]:SECTOR_NAME[s.sector])+'</span>'
-    + (s.price ? ' <span class="tag price">'+esc(s.price)+'</span>' : '')
+      '<span class="tag">'+esc(s.subcat&&SUBCAT_NAME[s.subcat]?subcatName(s.subcat):sectorName(s.sector))+'</span>'
+    + (s.price ? ' <span class="tag price">'+esc(priceName(s.price))+'</span>' : '')
     + '<h3 id="sheetTitle">'+esc(s.name)+'</h3>'
     + '<p class="sdesc">'+esc(s.desc)+'</p>'
     + '<div class="smeta"><span class="domain">'+esc(s.phone && !/\./.test(s.domain) ? "☎ "+s.phone : s.domain)+'</span>'
-    + (isGov ? '<span class="tag">সরকারি সাইট (.gov.bd)</span>' : '') + '</div>'
+    + (isGov ? '<span class="tag">'+esc(t("govTag"))+'</span>' : '') + '</div>'
     + '<div class="cta-row">'+cta
-    + '<button class="cta-fav" data-star="'+s.id+'" aria-pressed="'+fav+'">'+(fav?"★ পছন্দে আছে":"☆ পছন্দে রাখুন")+'</button></div>'
-    + '<h4>'+esc(g.title || "কীভাবে ব্যবহার করবেন")+'</h4>'
+    + '<button class="cta-fav" data-star="'+s.id+'" aria-pressed="'+fav+'">'+esc(t(fav?"favIn":"favAdd"))+'</button></div>'
+    + '<h4>'+esc(LANG==="en" ? t("guideTitle") : (g.title || t("guideTitle")))+'</h4>'
     + '<ol class="steps">'+steps.map(function(st){return "<li>"+esc(st)+"</li>";}).join("")+'</ol>'
     + docsHtml
-    + '<div class="note"><b>ফি:</b> '+esc(fee)+'</div>'
-    + '<div class="warn"><b>সতর্কতা:</b> '+esc(warn)+'</div>'
-    + '<button class="sheet-report" data-report="'+s.id+'">⚠️ এই ওয়েবসাইটে সমস্যা জানান</button>';
+    + '<div class="note"><b>'+esc(t("feeLabel"))+':</b> '+esc(fee)+'</div>'
+    + '<div class="warn"><b>'+esc(t("warnLabel"))+':</b> '+esc(warn)+'</div>'
+    + '<button class="sheet-report" data-report="'+s.id+'">'+esc(t("sheetReportBtn"))+'</button>';
   lastFocus = document.activeElement;
   $("backdrop").classList.add("open");
   $("sheet").classList.add("open");
@@ -1281,6 +1528,7 @@ function openSheet(id){
   $("sheetClose").focus();
 }
 function closeSheet(){
+  currentSheetId = null;
   $("backdrop").classList.remove("open");
   $("sheet").classList.remove("open");
   document.body.style.overflow = "";
@@ -1296,7 +1544,7 @@ function openReport(id){
   var s = id ? BY_ID[id] : null;
   reportState.general = !s;
   reportState.name = s ? s.name : "";
-  reportState.url = s ? (/\./.test(s.domain) ? "https://"+s.domain : "ফোন: "+(s.phone || s.domain)) : "";
+  reportState.url = s ? (/\./.test(s.domain) ? "https://"+s.domain : t("phonePrefix")+(s.phone || s.domain)) : "";
   reportState.reason = "";
   var chips = $("reasonChips").querySelectorAll("[data-reason]");
   for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed","false");
@@ -1306,11 +1554,9 @@ function openReport(id){
   $("reportRealUrl").value = "";
   $("reasonHint").classList.remove("show");
   $("reportCopied").classList.remove("show");
-  $("reportCopy").textContent = "রিপোর্ট কপি করুন";
-  $("reportTitle").textContent = s ? "সমস্যা জানান" : "সমস্যা / মতামত জানান";
-  $("reportIntro").textContent = s
-    ? "এই ওয়েবসাইটটা নিয়ে সমস্যা থাকলে জানান — লগইন বা ব্যক্তিগত তথ্য লাগবে না।"
-    : "কোনো ওয়েবসাইট নকল মনে হলে, কাজ না করলে, ভুল তথ্য থাকলে — বা যেকোনো মতামত থাকলে জানান। লগইন বা ব্যক্তিগত তথ্য লাগবে না।";
+  $("reportCopy").textContent = t("reportCopy");
+  $("reportTitle").textContent = s ? t("reportTitleSpecific") : t("reportTitleGeneral");
+  $("reportIntro").textContent = s ? t("reportIntroSpecific") : t("reportIntroGeneral");
   $("reportSiteBox").style.display = s ? "" : "none";
   if(s){
     $("reportSiteName").textContent = s.name;
@@ -1334,22 +1580,39 @@ function closeReport(){
 }
 function reportText(){
   var typedName = $("reportNameInput").value.trim();
-  var name = reportState.general ? (typedName || "(নাম উল্লেখ নেই)") : reportState.name;
-  var url = reportState.general ? ($("reportUrlInput").value.trim() || "(লিংক উল্লেখ নেই)") : reportState.url;
+  var name = reportState.general ? (typedName || t("nameNone")) : reportState.name;
+  var url = reportState.general ? ($("reportUrlInput").value.trim() || t("urlNone")) : reportState.url;
   var note = $("reportNote").value.trim();
   var real = $("reportRealUrl").value.trim();
-  var subject = "সব সেবা রিপোর্ট: " + (reportState.general && !typedName ? "সাধারণ মতামত" : name);
-  var lines = [
-    "আসসালামু আলাইকুম Abdul Ahad,",
-    "“সব সেবা” ওয়েবসাইটে একটি সমস্যা জানাতে চাই।",
-    "",
-    "ওয়েবসাইটের নাম: " + name,
-    "লিংক: " + url,
-    "সমস্যার ধরন: " + (reportState.reason || "(কারণ বেছে নেওয়া হয়নি)")
-  ];
-  if(note) lines.push("আমি যা জানি: " + note);
-  if(real) lines.push("আসল/সঠিক লিংক: " + real);
-  lines.push("", "যাচাই করে ব্যবস্থা নিলে উপকৃত হব। ধন্যবাদ।");
+  var reason = reportState.reason ? t(REASON_STR[reportState.reason]) : t("reasonNone");
+  var subject, lines;
+  if(LANG === "en"){
+    subject = "Sob Seba report: " + (reportState.general && !typedName ? t("generalSubject") : name);
+    lines = [
+      "Assalamu alaikum Abdul Ahad,",
+      "I would like to report a problem on the “Sob Seba” website.",
+      "",
+      "Website name: " + name,
+      "Link: " + url,
+      "Type of problem: " + reason
+    ];
+    if(note) lines.push("What I know: " + note);
+    if(real) lines.push("Real/correct link: " + real);
+    lines.push("", "I would be grateful if you could check it and take action. Thank you.");
+  } else {
+    subject = "সব সেবা রিপোর্ট: " + (reportState.general && !typedName ? t("generalSubject") : name);
+    lines = [
+      "আসসালামু আলাইকুম Abdul Ahad,",
+      "“সব সেবা” ওয়েবসাইটে একটি সমস্যা জানাতে চাই।",
+      "",
+      "ওয়েবসাইটের নাম: " + name,
+      "লিংক: " + url,
+      "সমস্যার ধরন: " + reason
+    ];
+    if(note) lines.push("আমি যা জানি: " + note);
+    if(real) lines.push("আসল/সঠিক লিংক: " + real);
+    lines.push("", "যাচাই করে ব্যবস্থা নিলে উপকৃত হব। ধন্যবাদ।");
+  }
   return { subject: subject, body: lines.join("\n") };
 }
 function updateReportLinks(){
@@ -1385,11 +1648,11 @@ $("reportCopy").addEventListener("click", function(){
   var text = r.subject + "\n\n" + r.body;
   var btn = this;
   function done(){
-    btn.textContent = "✓ কপি হয়েছে";
+    btn.textContent = t("copyDone");
     $("reportCopied").classList.add("show");
     clearTimeout(copyTimer);
     copyTimer = setTimeout(function(){
-      btn.textContent = "রিপোর্ট কপি করুন";
+      btn.textContent = t("reportCopy");
       $("reportCopied").classList.remove("show");
     }, 4000);
   }
@@ -1493,9 +1756,7 @@ $("resetBtn").addEventListener("click", function(){
 });
 
 /* ---------- init ---------- */
-$("heroStats").innerHTML = "<b>"+bnNum(SERVICES.length)+"টি সেবা</b> · <b>"+bnNum(SECTORS.length)+"টি সেক্টর</b> · প্রতিটির আসল অফিসিয়াল ঠিকানা ও বাংলা ব্যাখ্যা";
-renderEmergency();
-renderAll();
+applyLang(initialLang(), false);
 </script>
 </body>
 </html>
