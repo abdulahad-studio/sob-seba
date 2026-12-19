@@ -70,6 +70,15 @@
   .searchbox .clear{flex:none;width:40px;height:40px;border-radius:12px;background:#eef4f0;color:#40604f;
     display:none;place-items:center;font-size:18px}
   .searchbox.has-q .clear{display:grid}
+  .search-hint{position:relative;z-index:1;margin-top:9px;color:#cfe9dc;font-size:14.5px;line-height:1.45}
+  [hidden]{display:none!important}
+  .searchbox input::-webkit-search-cancel-button,.searchbox input::-webkit-search-decoration{display:none;-webkit-appearance:none}
+  body.searching .search-hint,body.searching .chips,body.searching .hero-stats,
+  body.searching .hero-report,body.searching #sectorSection,body.searching #topSection,
+  body.searching .hero p{display:none!important}
+  body.searching .hero{padding-top:18px;padding-bottom:18px}
+  body.searching .hero h1{font-size:clamp(22px,5vw,32px);margin-bottom:12px}
+  body.searching #listSection{margin-top:18px}
   .chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chips span{color:#cfe9dc;font-size:14.5px;align-self:center}
   .chip{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
@@ -123,6 +132,11 @@
   .empty{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:30px 20px;text-align:center;color:var(--muted)}
   .empty button{margin-top:12px;background:var(--green);color:#fff;font-weight:700;
     padding:10px 22px;border-radius:12px}
+  .empty-suggest-label{margin-top:18px;font-weight:700;color:var(--ink)}
+  .empty-suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+  .empty .suggestion-chip{background:var(--green-soft);color:var(--green);
+    border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;
+    font-size:15px;font-weight:700;min-height:42px}
   .subchips{display:none;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
   .subchips.show{display:flex}
   .subchip{background:var(--card);border:1.5px solid var(--line);color:var(--ink);
@@ -287,9 +301,10 @@
     <p data-i18n="heroText">সরকারি সেবা একাই ১,০০০-এর বেশি — মন্ত্রণালয় ও অধিদপ্তর, ৬৪ জেলা, ৪৯৫ উপজেলা, আদালত ও পৌরসভা — প্রতিটার বাংলা ব্যাখ্যাসহ। প্রযুক্তি ও AI টুলও ১,০০০-এর বেশি — ছবি, ভিডিও, গান, ডিজাইন, কোডিংসহ সব কাজের টুল। সঙ্গে চাকরি, ফ্রিল্যান্সিং, শিক্ষা, ব্যাংকসহ আরো অনেক কিছু। খুঁজুন বাংলায়, যান সরাসরি আসল অফিসিয়াল সাইটে।</p>
     <div class="searchbox" id="searchbox">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#006a4e" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" autocomplete="off" placeholder="কী খুঁজছেন? যেমন: পাসপোর্ট, ছবি বানানো, ChatGPT" aria-label="সেবা খুঁজুন" data-i18n-ph="searchPh" data-i18n-aria="searchAria">
+      <input id="q" type="search" autocomplete="off" placeholder="কী খুঁজছেন? পাসপোর্ট, nid songshodhon, ছবি বানানো" aria-label="সেবা খুঁজুন" aria-describedby="searchHint" data-i18n-ph="searchPh" data-i18n-aria="searchAria">
       <button class="clear" id="clearQ" aria-label="সার্চ মুছুন" data-i18n-aria="clearAria">✕</button>
     </div>
+    <div class="search-hint" id="searchHint" data-i18n="searchHint">বাংলা, English বা Banglish-এ লিখুন — যেমন: nid songshodhon, টাকা পাঠানো, image maker</div>
     <div class="chips">
       <span data-i18n="chipsLabel">বেশি খোঁজা হয়:</span>
       <button class="chip" data-chip="পাসপোর্ট" data-i18n="chipPassport">পাসপোর্ট</button>
@@ -307,6 +322,10 @@
       <button class="chip" data-chip="ছবি বানানো" data-i18n="chipAiImage">AI ছবি বানানো</button>
       <button class="chip" data-chip="গান বানানো" data-i18n="chipAiSong">AI গান বানানো</button>
       <button class="chip" data-chip="ভিডিও বানানো" data-i18n="chipAiVideo">AI ভিডিও</button>
+      <button class="chip" data-chip="টাকা পাঠানো" data-i18n="chipSendMoney">টাকা পাঠানো</button>
+      <button class="chip" data-chip="জমি নামজারি" data-i18n="chipLandMutation">জমি নামজারি</button>
+      <button class="chip" data-chip="বিদ্যুৎ বিল" data-i18n="chipElectricityBill">বিদ্যুৎ বিল</button>
+      <button class="chip" data-chip="ফ্রি এআই টুল" data-i18n="chipFreeAi">ফ্রি AI টুল</button>
     </div>
     <div class="hero-stats" id="heroStats"></div>
     <div class="hero-report">
@@ -316,7 +335,7 @@
   </div>
   <p class="lang-note" id="langNote" data-i18n="langNote" hidden></p>
 
-  <section aria-label="সেক্টর" data-i18n-aria="sectorAria">
+  <section id="sectorSection" aria-label="সেক্টর" data-i18n-aria="sectorAria">
     <div class="sec-head">
       <h2 data-i18n="sectorTitle">সেক্টর বেছে নিন</h2>
       <span class="sub" data-i18n="sectorSub">একটা সেক্টরে চাপ দিলে শুধু সেই সেবাগুলো দেখাবে</span>
@@ -335,7 +354,7 @@
   <section id="listSection" aria-label="সেবার তালিকা" data-i18n-aria="listAria">
     <div class="sec-head">
       <h2 id="listTitle">সব সেবা</h2>
-      <span class="sub" id="listSub"></span>
+      <span class="sub" id="listSub" aria-live="polite"></span>
       <span class="spacer"></span>
       <button class="fav-toggle" id="favToggle" aria-pressed="false" data-i18n="favToggle">★ আমার পছন্দ</button>
     </div>
@@ -343,7 +362,9 @@
     <div class="cards" id="cards"></div>
     <div class="empty" id="empty" hidden>
       <div style="font-size:19px;color:var(--ink);font-weight:700" data-i18n="emptyTitle">কিছু পাওয়া যায়নি</div>
-      <p style="margin:6px 0 0" data-i18n="emptyText">অন্য শব্দে খুঁজে দেখুন — যেমন “পাসপোর্ট”, “passport”, “চাকরি”, “টাকা”।</p>
+      <p style="margin:6px 0 0" data-i18n="emptyText">বানান বদলে বা অন্য শব্দে খুঁজে দেখুন — বাংলা, English বা Banglish, যেমন “পাসপোর্ট”, “passport”, “taka pathano”।</p>
+      <div class="empty-suggest-label" data-i18n="emptySuggest">এগুলো খুঁজে দেখুন:</div>
+      <div class="empty-suggestions" id="emptySuggestions"></div>
       <button id="resetBtn" data-i18n="resetBtn">সব সেবা দেখুন</button>
     </div>
     <button class="more-btn" id="moreBtn" hidden>আরো দেখুন</button>
@@ -1174,18 +1195,22 @@ bn:{
   creditHtml:"তৈরি করেছেন <b>Abdul Ahad</b>",
   heroTitleHtml:"বাংলাদেশের সব দরকারি ওয়েবসাইট,<br>এক ঠিকানায়",
   heroText:"সরকারি সেবা একাই ১,০০০-এর বেশি — মন্ত্রণালয় ও অধিদপ্তর, ৬৪ জেলা, ৪৯৫ উপজেলা, আদালত ও পৌরসভা — প্রতিটার বাংলা ব্যাখ্যাসহ। প্রযুক্তি ও AI টুলও ১,০০০-এর বেশি — ছবি, ভিডিও, গান, ডিজাইন, কোডিংসহ সব কাজের টুল। সঙ্গে চাকরি, ফ্রিল্যান্সিং, শিক্ষা, ব্যাংকসহ আরো অনেক কিছু। খুঁজুন বাংলায়, যান সরাসরি আসল অফিসিয়াল সাইটে।",
-  searchPh:"কী খুঁজছেন? যেমন: পাসপোর্ট, ছবি বানানো, ChatGPT", searchAria:"সেবা খুঁজুন", clearAria:"সার্চ মুছুন",
+  searchPh:"কী খুঁজছেন? পাসপোর্ট, nid songshodhon, ছবি বানানো", searchAria:"সেবা খুঁজুন", clearAria:"সার্চ মুছুন",
+  searchHint:"বাংলা, English বা Banglish-এ লিখুন — যেমন: nid songshodhon, টাকা পাঠানো, image maker",
   chipsLabel:"বেশি খোঁজা হয়:", chipPassport:"পাসপোর্ট", chipNid:"NID সংশোধন", chipJobs:"সরকারি চাকরি",
   chipResults:"রেজাল্ট", chipFreelance:"ফ্রিল্যান্সিং", chipBkash:"বিকাশ", chipDaraz:"দারাজ",
   chipHajj:"হজ", chipBlood:"রক্ত", chipTrain:"ট্রেনের টিকিট", chipChhagalnaiya:"ছাগলনাইয়া উপজেলা",
   chipMinistry:"মন্ত্রণালয়", chipAiImage:"AI ছবি বানানো", chipAiSong:"AI গান বানানো", chipAiVideo:"AI ভিডিও",
-  heroStatsHtml:"<b>{total}টি সেবা</b> · <b>{sectors}টি সেক্টর</b> · প্রতিটির আসল অফিসিয়াল ঠিকানা ও বাংলা ব্যাখ্যা",
+  chipSendMoney:"টাকা পাঠানো", chipLandMutation:"জমি নামজারি",
+  chipElectricityBill:"বিদ্যুৎ বিল", chipFreeAi:"ফ্রি AI টুল",
+  heroStatsHtml:"<b>{total}টি সেবা</b> · <b>{sectors}টি সেক্টর</b> · <b>{keywords}টি খোঁজার শব্দ</b> — বাংলা, English ও Banglish-এ খুঁজুন",
   heroReportText:"কোনো ওয়েবসাইট নকল মনে হলে বা কাজ না করলে জানান — যাচাই করে ঠিক করে দেব।",
   reportBtn:"⚠️ সমস্যা জানান / Report", langNote:"",
   sectorAria:"সেক্টর", sectorTitle:"সেক্টর বেছে নিন", sectorSub:"একটা সেক্টরে চাপ দিলে শুধু সেই সেবাগুলো দেখাবে",
   topAria:"সবচেয়ে দরকারি", topTitle:"সবচেয়ে দরকারি", topSub:"প্রতিদিন সবচেয়ে বেশি কাজে লাগে যেগুলো",
   listAria:"সেবার তালিকা", favToggle:"★ আমার পছন্দ", subChipsAria:"ভাগ অনুযায়ী দেখুন",
-  emptyTitle:"কিছু পাওয়া যায়নি", emptyText:"অন্য শব্দে খুঁজে দেখুন — যেমন “পাসপোর্ট”, “passport”, “চাকরি”, “টাকা”।",
+  emptyTitle:"কিছু পাওয়া যায়নি", emptyText:"বানান বদলে বা অন্য শব্দে খুঁজে দেখুন — বাংলা, English বা Banglish, যেমন “পাসপোর্ট”, “passport”, “taka pathano”।",
+  emptySuggest:"এগুলো খুঁজে দেখুন:",
   resetBtn:"সব সেবা দেখুন", favNote:"★ পছন্দের তালিকা এই পেজ খোলা থাকা পর্যন্তই থাকে।",
   emgAria:"জরুরি নম্বর", emgTitle:"জরুরি নম্বর", emgSub:"চাপ দিলেই কল যাবে",
   tipsAria:"ভুয়া সাইট চেনার উপায়", tipsTitle:"ভুয়া সাইট চেনার উপায়",
@@ -1240,19 +1265,23 @@ en:{
   creditHtml:"Made by <b>Abdul Ahad</b>",
   heroTitleHtml:"All of Bangladesh's essential websites,<br>in one place",
   heroText:"Government services alone number over 1,000 — ministries and directorates, 64 districts, 495 upazilas, courts and municipalities — each with a Bengali explanation. Technology & AI tools also number over 1,000 — for images, video, music, design, coding and more. Plus jobs, freelancing, education, banking and much more. Search in Bengali or English and go straight to the real official site.",
-  searchPh:"What are you looking for? e.g. passport, image maker, ChatGPT", searchAria:"Search services", clearAria:"Clear search",
+  searchPh:"What are you looking for? passport, taka pathano, image maker", searchAria:"Search services", clearAria:"Clear search",
+  searchHint:"Search in Bangla, English or Banglish — e.g. nid songshodhon, taka pathano, image maker",
   chipsLabel:"Popular searches:", chipPassport:"Passport", chipNid:"NID correction", chipJobs:"Government jobs",
   chipResults:"Results", chipFreelance:"Freelancing", chipBkash:"bKash", chipDaraz:"Daraz",
   chipHajj:"Hajj", chipBlood:"Blood", chipTrain:"Train tickets", chipChhagalnaiya:"Chhagalnaiya Upazila",
   chipMinistry:"Ministries", chipAiImage:"AI image maker", chipAiSong:"AI song maker", chipAiVideo:"AI video",
-  heroStatsHtml:"<b>{total} services</b> · <b>{sectors} sectors</b> · the real official address and a Bengali explanation for each",
+  chipSendMoney:"Send money", chipLandMutation:"Land mutation",
+  chipElectricityBill:"Electricity bill", chipFreeAi:"Free AI tools",
+  heroStatsHtml:"<b>{total} services</b> · <b>{sectors} sectors</b> · <b>{keywords} search keywords</b> — search in Bangla, English or Banglish",
   heroReportText:"Found a fake or broken website? Tell me — I will verify it and fix the listing.",
   reportBtn:"⚠️ Report a problem",
   langNote:"Note: You can search in English too — site names and links work as usual. The short descriptions are currently in Bengali.",
   sectorAria:"Sectors", sectorTitle:"Choose a sector", sectorSub:"Tap a sector to see only those services",
   topAria:"Most essential", topTitle:"Most essential", topSub:"The ones people need most every day",
   listAria:"Service list", favToggle:"★ My favourites", subChipsAria:"Filter by category",
-  emptyTitle:"Nothing found", emptyText:"Try another word — for example “passport”, “পাসপোর্ট”, “job” or “money”.",
+  emptyTitle:"Nothing found", emptyText:"Try a different spelling or word — in Bangla, English or Banglish, for example “passport”, “পাসপোর্ট” or “taka pathano”.",
+  emptySuggest:"Try one of these:",
   resetBtn:"Show all services", favNote:"★ Your favourites list lasts while this page stays open.",
   emgAria:"Emergency numbers", emgTitle:"Emergency numbers", emgSub:"Tap to call",
   tipsAria:"How to spot a fake site", tipsTitle:"How to spot a fake site",
@@ -1332,7 +1361,8 @@ function applyLang(lang, save){
     el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
   $("langNote").hidden = LANG !== "en";
   $("heroStats").innerHTML = t("heroStatsHtml",
-    {total:numFmt(SERVICES.length), sectors:numFmt(SECTORS.length)});
+    {total:numFmt(SERVICES.length), sectors:numFmt(SECTORS.length),
+     keywords:numFmt(typeof SEARCH_KEYWORD_COUNT !== "undefined" ? SEARCH_KEYWORD_COUNT : 0)});
   $("reportTitle").textContent = reportState.general ? t("reportTitleGeneral") : t("reportTitleSpecific");
   $("reportIntro").textContent = reportState.general ? t("reportIntroGeneral") : t("reportIntroSpecific");
   if(!$("reportCopied").classList.contains("show")) $("reportCopy").textContent = t("reportCopy");
@@ -1354,36 +1384,865 @@ document.querySelectorAll("[data-lang]").forEach(function(btn){
 var state = { q:"", sector:null, subcat:null, favOnly:false, shown:24 };
 var favorites = {}; /* page-state only */
 
-function normText(t){
-  return String(t).normalize("NFC").toLowerCase()
-    .replace(/[\u200c\u200d]/g,"").replace(/\u09bc/g,"");
+/* ---------- smart search: Bangla / English / Banglish ----------
+   Every service is indexed by its name, description, domain, existing
+   keywords, sector/subcategory keyword packs and related-service concepts.
+   A query may be a brand, a place, a task or a natural sentence in Bangla,
+   English or Banglish; exact and direct matches rank before broad matches. */
+var SEARCH_SECTOR_KW = {
+  gov:"সরকার সরকারি গভর্নমেন্ট government govt gov public service সেবা অফিস দপ্তর অধিদপ্তর মন্ত্রণালয় বিভাগ প্রশাসন নোটিশ আবেদন ফরম ফি সনদ সার্টিফিকেট লাইসেন্স অভিযোগ তথ্য bangladesh বাংলাদেশ bd official অফিসিয়াল portal পোর্টাল ministry directorate department office notice application certificate licence license",
+  job:"চাকরি chakri job jobs career ক্যারিয়ার নিয়োগ recruitment vacancy শূন্যপদ circular সার্কুলার বিজ্ঞপ্তি আবেদন apply application exam পরীক্ষা result ফলাফল cv সিভি resume রিজিউমি interview ইন্টারভিউ salary বেতন government govt সরকারি private বেসরকারি",
+  freelance:"ফ্রিল্যান্সিং freelancing freelance online income অনলাইন আয় কাজ client ক্লায়েন্ট gig গিগ proposal প্রপোজাল dollar ডলার payment পেমেন্ট earn earning উপার্জন remote রিমোট marketplace মার্কেটপ্লেস skill দক্ষতা",
+  edu:"শিক্ষা education study পড়াশোনা porashona school স্কুল college কলেজ university বিশ্ববিদ্যালয় varsity admission ভর্তি result রেজাল্ট ফলাফল exam পরীক্ষা course কোর্স class ক্লাস training প্রশিক্ষণ certificate সার্টিফিকেট scholarship বৃত্তি student ছাত্র ছাত্রী শিক্ষার্থী",
+  bank:"ব্যাংক bank banking টাকা taka money account অ্যাকাউন্ট হিসাব card কার্ড loan লোন ঋণ interest মুনাফা সুদ payment পেমেন্ট transfer পাঠানো deposit জমা withdraw উত্তোলন mobile banking মোবাইল ব্যাংকিং dollar ডলার rate রেট",
+  health:"স্বাস্থ্য health doctor ডাক্তার daktar hospital হাসপাতাল treatment চিকিৎসা medicine ঔষধ osudh pharmacy ফার্মেসি vaccine টিকা blood রক্ত rokto disease রোগ patient রোগী clinic ক্লিনিক",
+  tech:"প্রযুক্তি technology tech ai এআই artificial intelligence কৃত্রিম বুদ্ধিমত্তা tool টুলস software সফটওয়্যার app অ্যাপ website ওয়েবসাইট online অনলাইন digital ডিজিটাল computer কম্পিউটার mobile মোবাইল internet ইন্টারনেট free ফ্রি",
+  business:"ব্যবসা business company কোম্পানি trade বাণিজ্য license লাইসেন্স registration নিবন্ধন investment বিনিয়োগ startup স্টার্টআপ entrepreneur উদ্যোক্তা import আমদানি export রপ্তানি factory কারখানা industry শিল্প tax কর vat ভ্যাট",
+  probashi:"প্রবাসী probashi expatriate migrant বিদেশ bidesh overseas visa ভিসা passport পাসপোর্ট embassy দূতাবাস consulate কনস্যুলেট work permit ওয়ার্ক পারমিট manpower ম্যানপাওয়ার remittance রেমিট্যান্স foreign বিদেশি",
+  agri:"কৃষি agriculture farming farmer কৃষক crop ফসল chash চাষ seed বীজ fertilizer সার irrigation সেচ livestock প্রাণিসম্পদ fish মাছ mach food খাদ্য environment পরিবেশ forest বন",
+  transport:"পরিবহন transport travel ভ্রমণ ticket টিকিট bus বাস train ট্রেন launch লঞ্চ flight ফ্লাইট বিমান ride রাইড car গাড়ি bike বাইক road রাস্তা hotel হোটেল tour পর্যটন",
+  shop:"কেনাকাটা shopping shop দোকান online অনলাইন buy কেনা sell বিক্রি product পণ্য price দাম offer অফার delivery ডেলিভারি grocery বাজার bazar food খাবার fashion পোশাক book বই",
+  news:"খবর news khobor newspaper পত্রিকা media মিডিয়া tv টিভি live লাইভ radio রেডিও journalist সাংবাদিক headline শিরোনাম bangla বাংলা english ইংরেজি",
+  sports:"খেলা sports khela cricket ক্রিকেট football ফুটবল live score লাইভ স্কোর match ম্যাচ tournament টুর্নামেন্ট league লিগ player খেলোয়াড় training প্রশিক্ষণ",
+  islamic:"ইসলামিক islamic islam ধর্ম religion hajj হজ prayer নামাজ namaz quran কুরআন kuran hadith হাদিস madrasa মাদ্রাসা halal হালাল mosque মসজিদ",
+  weather:"আবহাওয়া weather abohawa forecast পূর্বাভাস rain বৃষ্টি bristi cyclone ঘূর্ণিঝড় flood বন্যা bonna disaster দুর্যোগ relief ত্রাণ river নদী water পানি warning সতর্কতা",
+  emergency:"জরুরি emergency helpline হেল্পলাইন hotline হটলাইন police পুলিশ fire ফায়ার ambulance অ্যাম্বুলেন্স rescue উদ্ধার complaint অভিযোগ help সাহায্য danger বিপদ call কল number নম্বর"
+};
+var SEARCH_SUBCAT_KW = {
+  ministry:"মন্ত্রণালয় ministry বিভাগ division সরকার government policy নীতি notice নোটিশ minister মন্ত্রী secretary সচিব",
+  directorate:"অধিদপ্তর directorate সংস্থা agency authority কর্তৃপক্ষ board বোর্ড commission কমিশন office অফিস notice নোটিশ",
+  district:"জেলা district jela বিভাগ division dc ডিসি deputy commissioner প্রশাসন administration office অফিস notice নোটিশ zila parishad জেলা পরিষদ",
+  upazila:"উপজেলা upazila uno নির্বাহী অফিসার administration প্রশাসন union পরিষদ ইউনিয়ন office অফিস notice নোটিশ local স্থানীয়",
+  city:"সিটি কর্পোরেশন city corporation পৌরসভা pourashava municipality mayor মেয়র trade licence ট্রেড লাইসেন্স holding tax হোল্ডিং ট্যাক্স birth death certificate জন্ম মৃত্যু সনদ",
+  court:"আদালত court judiciary বিচারক judge মামলা case cause list কজ লিস্ট legal aid লিগ্যাল এইড lawyer আইনজীবী law আইন",
+  eservice:"ই সেবা e service online অনলাইন আবেদন application form ফরম fee ফি certificate সনদ download ডাউনলোড tracking ট্র্যাকিং",
+  chat:"ai chat assistant এআই চ্যাট সহকারী chatbot চ্যাটবট question প্রশ্ন answer উত্তর ask জিজ্ঞাসা research গবেষণা search খোঁজা agent এজেন্ট model মডেল",
+  image:"ai image photo picture ছবি chobi ফটো আর্ট art drawing ড্রয়িং generate বানানো create তৈরি edit এডিট background ব্যাকগ্রাউন্ড remove রিমুভ upscale বড় enhance পরিষ্কার logo লোগো poster পোস্টার",
+  video:"ai video ভিডিও clip ক্লিপ generate বানানো create তৈরি edit এডিট animation অ্যানিমেশন avatar অ্যাভাটার caption ক্যাপশন subtitle সাবটাইটেল reel রিল shorts শর্টস",
+  audio:"ai audio music song voice গান gan মিউজিক অডিও কণ্ঠ ভয়েস voiceover ভয়েসওভার speech কথা text to speech tts sound সাউন্ড podcast পডকাস্ট",
+  writing:"writing লেখা lekha blog ব্লগ article আর্টিকেল essay রচনা grammar ব্যাকরণ spelling বানান paraphrase ঘুরিয়ে লেখা translate অনুবাদ onubad dictionary অভিধান resume সিভি copywriting কপিরাইটিং",
+  design:"design ডিজাইন logo লোগো poster পোস্টার banner ব্যানার graphics গ্রাফিক্স ui ux website ওয়েবসাইট app অ্যাপ template টেমপ্লেট mockup মকআপ branding ব্র্যান্ডিং",
+  coding:"coding programming code কোড কোডিং প্রোগ্রামিং website ওয়েবসাইট app অ্যাপ developer ডেভেলপার software সফটওয়্যার html css javascript python java api database ডেটাবেস hosting হোস্টিং domain ডোমেইন",
+  marketing:"marketing মার্কেটিং seo এসইও ads বিজ্ঞাপন advertising sales বিক্রি social media সোশ্যাল মিডিয়া email ইমেইল analytics অ্যানালিটিক্স keyword কিওয়ার্ড traffic ভিজিটর",
+  social:"social media সোশ্যাল মিডিয়া facebook ফেসবুক youtube ইউটিউব instagram ইনস্টাগ্রাম tiktok টিকটক whatsapp হোয়াটসঅ্যাপ message মেসেজ post পোস্ট video ভিডিও channel চ্যানেল",
+  productivity:"office অফিস productivity কাজ note নোট document ডকুমেন্ট file ফাইল drive ড্রাইভ email ইমেইল calendar ক্যালেন্ডার task কাজ project প্রজেক্ট meeting মিটিং spreadsheet স্প্রেডশিট presentation প্রেজেন্টেশন",
+  education:"education শিক্ষা course কোর্স learn শেখা class ক্লাস lesson পাঠ training প্রশিক্ষণ certificate সার্টিফিকেট language ভাষা english ইংরেজি math গণিত science বিজ্ঞান",
+  business:"business ব্যবসা accounting হিসাব invoice ইনভয়েস crm customer কাস্টমার sales বিক্রি ecommerce ইকমার্স online shop অনলাইন দোকান inventory মজুত payroll বেতন",
+  data:"data ডেটা automation অটোমেশন api workflow ওয়ার্কফ্লো database ডেটাবেস analytics অ্যানালিটিক্স chart চার্ট report রিপোর্ট integration ইন্টিগ্রেশন scraping স্ক্র্যাপিং",
+  utilities:"free tool ফ্রি টুল converter কনভার্টার convert বদলানো pdf পিডিএফ image ছবি compress ছোট resize সাইজ qr code কিউআর কোড password পাসওয়ার্ড vpn browser ব্রাউজার map মানচিত্র calculator ক্যালকুলেটর"
+};
+/* [id, query aliases, identifying terms, exact-id boosts, category boosts] */
+var SEARCH_CONCEPTS = [
+["government","সরকার|সরকারি|government|govt|gov|sarkari|সরকারি সেবা|government service|govt service","সরকারি|government|govt","","sector:gov:48|sector:job:34|sector:bank:28"],
+["official","অফিসিয়াল|official|আসল সাইট|official website|official site","অফিসিয়াল|official","","sector:gov:42"],
+["bangladesh","বাংলাদেশ|bangladesh|bd|বাংলাদেশি|bangladeshi","বাংলাদেশ|bangladesh","","sector:gov:34"],
+["passport","পাসপোর্ট|passport|pasport|e-passport|e passport|epassport|ই-পাসপোর্ট|passport renewal|পাসপোর্ট নবায়ন|passport apply|পাসপোর্ট আবেদন|passport fee|পাসপোর্ট ফি|passport office|পাসপোর্ট অফিস","পাসপোর্ট|passport|epassport","epassport:135|e16445:108|dip:98|embabudhabi:62|embdubai:62|embjeddah:56",""],
+["nid","এনআইডি|nid|national id|জাতীয় পরিচয়পত্র|পরিচয়পত্র|ভোটার কার্ড|voter id|smart card|স্মার্ট কার্ড|nid correction|nid সংশোধন|এনআইডি সংশোধন|পরিচয়পত্র সংশোধন|পরিচয়পত্র ঠিক করা","এনআইডি|nid|পরিচয়পত্র|ভোটার কার্ড|স্মার্ট কার্ড","nid:140|e105:105|embabudhabi:58",""],
+["birth","জন্ম নিবন্ধন|জন্ম সনদ|জন্ম সার্টিফিকেট|birth registration|birth certificate|jonmo nibondhon|jonmo sonod|bdris|শিশুর জন্ম নিবন্ধন|birth certificate correction|জন্ম সনদ সংশোধন","জন্ম নিবন্ধন|জন্ম সনদ|birth|bdris","birth:140","subcat:city:46"],
+["death","মৃত্যু নিবন্ধন|মৃত্যু সনদ|death registration|death certificate|মৃত্যু সার্টিফিকেট","মৃত্যু নিবন্ধন|মৃত্যু সনদ|death","birth:125","subcat:city:50"],
+["voter","ভোটার|voter|ভোট|election|নির্বাচন|ভোটার তালিকা|voter list|নির্বাচন কমিশন|election commission","ভোটার|voter|নির্বাচন|election","ecs:130|nid:72",""],
+["policeclearance","পুলিশ ক্লিয়ারেন্স|police clearance|police clearance certificate|ক্লিয়ারেন্স সার্টিফিকেট|pcc","পুলিশ ক্লিয়ারেন্স|police clearance|pcc","pcc:140",""],
+["gd","জিডি|gd|general diary|অনলাইন জিডি|থানায় জিডি|হারানো জিডি|lost report|থানা|thana|police station","জিডি|general diary|থানা|thana","gd:140|police:82",""],
+["land","জমি|jomi|ভূমি|bhumi|land|জমির তথ্য|land service|ভূমি সেবা|জমি সংক্রান্ত","জমি|ভূমি|land|jomi","land:145|e16122:96",""],
+["mutation","নামজারি|namjari|mutation|ই-নামজারি|e mutation|জমি নামজারি|land mutation|মালিকানা বদল|জমির মালিকানা","নামজারি|mutation|namjari","mutation:165|land:125|e16122:92",""],
+["khatian","খতিয়ান|khatian|পর্চা|porcha|ই-পর্চা|e porcha|মৌজা|mouja|দাগ নম্বর|dag number|জমির রেকর্ড|land record","খতিয়ান|পর্চা|khatian|porcha|মৌজা","eporcha:140|land:108",""],
+["landtax","খাজনা|khajna|ভূমি কর|land tax|ভূমি উন্নয়ন কর|জমির খাজনা|জমির কর","খাজনা|ভূমি কর|land tax|khajna","ldtax:140|land:92",""],
+["driving","ড্রাইভিং লাইসেন্স|driving licence|driving license|লাইসেন্স|licence|license|brta|বিআরটিএ|গাড়ির রেজিস্ট্রেশন|vehicle registration|গাড়ির ফিটনেস|fitness|মোটরসাইকেল লাইসেন্স|bike licence","ড্রাইভিং|driving|brta|ফিটনেস|গাড়ির রেজিস্ট্রেশন","brta:140",""],
+["taxreturn","আয়কর|income tax|tax return|ট্যাক্স রিটার্ন|ই-ট্যাক্স|etax|আয়কর রিটার্ন|tax|কর রিটার্ন","আয়কর|tax return|etax|ই-ট্যাক্স","etax:140|etin:92|nbr:76",""],
+["tin","টিন|tin|e-tin|etin|ই-টিন|tin certificate|টিন সার্টিফিকেট|ট্যাক্স আইডি|tax id","টিন|tin|etin|ই-টিন","etin:140|etax:88",""],
+["vat","ভ্যাট|vat|bin|বিন|মুসক|mushak|vat return|ভ্যাট রিটার্ন|ভ্যাট নিবন্ধন","ভ্যাট|vat|bin|মুসক","vat:140|nbr:82",""],
+["challan","চালান|challan|a-challan|achallan|এ-চালান|সরকারি ফি|government fee|ফি পরিশোধ|fee payment","চালান|challan|achallan|সরকারি ফি","achallan:135|ekpay:92",""],
+["tender","টেন্ডার|tender|e-gp|egp|ই-জিপি|দরপত্র|সরকারি টেন্ডার|government tender|procurement|ক্রয়","টেন্ডার|tender|দরপত্র|e-gp|egp","eprocure:135",""],
+["complaint","অভিযোগ|ovijog|complaint|grs|অভিযোগ প্রতিকার|সেবা না পেলে|ঘুষ|bribe|দুর্নীতি|corruption|প্রতারণা|scam|fraud","অভিযোগ|complaint|grs|ঘুষ|দুর্নীতি|প্রতারণা","grs:135|acc:92|e106:92|cirt:78",""],
+["information","তথ্য অধিকার|right to information|rti|তথ্য পাওয়া|সরকারি তথ্য|government information|তথ্য বাতায়ন|portal|পোর্টাল","তথ্য অধিকার|তথ্য বাতায়ন|সরকারি তথ্য|portal","portal:125|infocom:105|e333:92|mygov:82",""],
+["law","আইন|law|বাংলাদেশের আইন|laws of bangladesh|গেজেট|gazette|প্রজ্ঞাপন|আইনি সহায়তা|legal aid|উকিল|lawyer|আইনজীবী","আইন|law|গেজেট|gazette|আইনি সহায়তা|legal aid","supremecourt:82","subcat:court:58"],
+["court","আদালত|court|মামলা|case|কজ লিস্ট|cause list|বিচারক|judge|জজ|judiciary|রায়|verdict|মামলার তারিখ|case date","আদালত|court|মামলা|কজ লিস্ট|cause list|judiciary","supremecourt:120","subcat:court:76"],
+["ministry","মন্ত্রণালয়|ministry|মন্ত্রী|minister|বিভাগ|division|সচিব|secretary","মন্ত্রণালয়|ministry|বিভাগ|division","probashi:72|mha:72","subcat:ministry:78"],
+["directorate","অধিদপ্তর|directorate|সংস্থা|agency|কর্তৃপক্ষ|authority|কমিশন|commission|বোর্ড|board","অধিদপ্তর|directorate|সংস্থা|কর্তৃপক্ষ|কমিশন","","subcat:directorate:72"],
+["district","জেলা|district|jela|ডিসি অফিস|dc office|জেলা প্রশাসন|district administration|জেলা পরিষদ|zila parishad","district|জেলা প্রশাসন|district administration|ডিসি অফিস|dc office","","subcat:district:78"],
+["upazila","উপজেলা|upazila|uno|ইউএনও|উপজেলা প্রশাসন|upazila office|ইউনিয়ন পরিষদ|union parishad|ইউনিয়ন|union","উপজেলা|upazila|uno|ইউনিয়ন পরিষদ","","subcat:upazila:82"],
+["municipality","পৌরসভা|pourashava|municipality|সিটি কর্পোরেশন|city corporation|মেয়র|mayor|নাগরিক সেবা|citizen service|হোল্ডিং ট্যাক্স|holding tax","পৌরসভা|pourashava|municipality|সিটি কর্পোরেশন|city corporation|হোল্ডিং ট্যাক্স","dncc:88|dscc:88","subcat:city:82"],
+["utilitybill","বিল|bill|বিদ্যুৎ বিল|electricity bill|গ্যাস বিল|gas bill|পানির বিল|water bill|বিল পরিশোধ|bill payment|প্রিপেইড মিটার|prepaid meter|নতুন সংযোগ|new connection","বিল|bill|বিদ্যুৎ|গ্যাস|ওয়াসা|মিটার","ekpay:82|desco:88|dpdc:88|nesco:82|titas:82|dwasa:82|cwasa:82",""],
+["electricity","বিদ্যুৎ|biddut|electricity|electric|পাওয়ার|power|বিদ্যুৎ বিল|electricity bill|প্রিপেইড মিটার|prepaid meter|সোলার|solar|নবায়নযোগ্য জ্বালানি","বিদ্যুৎ|electricity|power|মিটার|সোলার","desco:105|dpdc:105|nesco:98",""],
+["gas","গ্যাস|gas|গ্যাস বিল|gas bill|গ্যাস সংযোগ|gas connection|তিতাস|titas|এলপিজি|lpg","গ্যাস|gas|তিতাস|titas","titas:125",""],
+["water","পানি|pani|water|ওয়াসা|wasa|পানির বিল|water bill|নদী|river|বাঁধ|dam|সেচ|irrigation","পানি|water|ওয়াসা|wasa|নদী|বাঁধ|সেচ","dwasa:105|cwasa:98|bwdb:82|mowr:76","sector:weather:34"],
+["allowance","ভাতা|vata|allowance|বয়স্ক ভাতা|old age allowance|বিধবা ভাতা|widow allowance|প্রতিবন্ধী ভাতা|disability allowance|সামাজিক সুরক্ষা|social safety|মুক্তিযোদ্ধা ভাতা|কল্যাণ ভাতা","ভাতা|allowance|সামাজিক সুরক্ষা|কল্যাণ","dss:130|nagad:72|wewb:66",""],
+["housing","বাসা|basa|বাড়ি|bari|house|home|ফ্ল্যাট|flat|প্লট|plot|আবাসন|housing|ভবন নকশা|building plan|নকশা অনুমোদন|building approval|রাজউক|rajuk|বাড়ি বানানো|house building","বাসা|বাড়ি|ফ্ল্যাট|প্লট|আবাসন|নকশা|rajuk","rajuk:105|nha:92|bproperty:88","sector:shop:30"],
+["postparcel","ডাক|post|পার্সেল|parcel|কুরিয়ার|courier|ডাক বিভাগ|postal|পোস্ট অফিস|post office|ট্র্যাকিং|tracking","ডাক|পার্সেল|parcel|postal|ট্র্যাকিং","bdpost:125|pathao:66",""],
+["sim","সিম|sim|মোবাইল রিচার্জ|mobile recharge|রিচার্জ|recharge|ইন্টারনেট প্যাক|internet pack|ডেটা প্যাক|data pack|মোবাইল অফার|mobile offer|গ্রামীণফোন|grameenphone|gp|বাংলালিংক|banglalink|রবি|robi|টেলিটক|teletalk|মোবাইল অপারেটর|mobile operator","সিম|sim|ইন্টারনেট প্যাক|রিচার্জ|grameenphone|banglalink|robi|teletalk","gp:188|banglalink:185|robi:182|teletalk:158|bkash:72","subcat:utilities:38"],
+["internet","ইন্টারনেট|internet|ব্রডব্যান্ড|broadband|ওয়াইফাই|wifi|মোবাইল ডেটা|mobile data|নেট|net|অনলাইন সেবা","ইন্টারনেট|internet|ব্রডব্যান্ড|broadband","btcl:125|btrc:105|gp:92|banglalink:92|robi:92|teletalk:92",""],
+["emergency","জরুরি|emergency|হেল্পলাইন|helpline|হটলাইন|hotline|999|অ্যাম্বুলেন্স|ambulance|বিপদ|danger|সাহায্য|help|উদ্ধার|rescue","জরুরি|emergency|হেল্পলাইন|helpline|অ্যাম্বুলেন্স|উদ্ধার","e999:140|e333:92","sector:emergency:76"],
+["fire","আগুন|fire|ফায়ার সার্ভিস|fire service|102|ফায়ার স্টেশন|fire station|উদ্ধার|rescue","আগুন|fire|ফায়ার","e102:140|fireservice:130|e999:105",""],
+["police","পুলিশ|police|থানা|thana|র‍্যাব|rab|ট্রাফিক|traffic|অপরাধ|crime|চুরি|theft|হারানো|lost","পুলিশ|police|থানা|rab|ট্রাফিক","police:130|dmp:105|rab:98|gd:88|e999:82",""],
+["military","সেনাবাহিনী|army|নৌবাহিনী|navy|বিমান বাহিনী|air force|সৈনিক|soldier|অফিসার|officer|বিজিবি|bgb|বর্ডার গার্ড|border guard|কোস্ট গার্ড|coast guard|আনসার|ansar","সেনাবাহিনী|army|নৌবাহিনী|navy|সৈনিক|bgb|আনসার","army:125|bgb:105|ansar:98",""],
+["cyber","সাইবার|cyber|হ্যাক|hack|hacked|অনলাইন প্রতারণা|online scam|ফেসবুক হ্যাক|facebook hacked|অ্যাকাউন্ট হ্যাক|account hacked|সাইবার নিরাপত্তা|cyber security|ভুয়া সাইট|fake site","সাইবার|cyber|হ্যাক|hack|প্রতারণা","cirt:135|btrc:76",""],
+["womenchildren","নারী|women|শিশু|child|children|নির্যাতন|abuse|বাল্যবিবাহ|child marriage|যৌতুক|dowry|109|1098|মহিলা|মা ও শিশু","নারী|শিশু|নির্যাতন|বাল্যবিবাহ|যৌতুক","e109:135|e1098:125|dss:76",""],
+["prison","কারাগার|prison|জেল|jail|বন্দি|prisoner|কারা অধিদপ্তর","কারাগার|prison|জেল|jail|বন্দি","prison:135",""],
+["drugs","মাদক|drug|drugs|narcotics|মাদকদ্রব্য|নেশা|addiction","মাদক|drug|narcotics","dnc:135",""]
+];
+SEARCH_CONCEPTS.push(
+["job","চাকরি|chakri|job|jobs|কাজ|kaj|কাজের খোঁজ|vacancy|শূন্যপদ|নিয়োগ|recruitment|career|ক্যারিয়ার|চাকরি খোঁজা|job search|চাকরির খবর|job news","চাকরি|নিয়োগ|job|recruitment|vacancy","bdjobs:112|alljobs:108|chakri:105|shomvob:92","sector:job:72|sector:probashi:34"],
+["govjob","সরকারি চাকরি|govt job|government job|sarkari chakri|সরকারি নিয়োগ|govt circular|সরকারি সার্কুলার","সরকারি চাকরি|govt job|সরকারি নিয়োগ","alljobs:145|smartjob:125|chakrirkhobor:118|bdgovtjob:118|bpsc:105|chakri:92","sector:job:58"],
+["privatejob","বেসরকারি চাকরি|private job|কোম্পানির চাকরি|company job|বেসরকারি নিয়োগ","বেসরকারি চাকরি|private job","bdjobs:140|jobcombd:125|chakri:105|careerjet:92","sector:job:54"],
+["circular","সার্কুলার|circular|বিজ্ঞপ্তি|job circular|chakrir circular|নিয়োগ বিজ্ঞপ্তি|চাকরির বিজ্ঞপ্তি|চাকরির সার্কুলার|notice","বিজ্ঞপ্তি|circular|সার্কুলার|নিয়োগ","alljobs:118|chakrirkhobor:112|bdjobstoday:105|chakri:98","sector:job:62"],
+["bcs","বিসিএস|bcs|ক্যাডার|cadre|নন-ক্যাডার|non cadre|বিপিএসসি|bpsc|বিসিএস পরীক্ষা|bcs exam","বিসিএস|bcs|ক্যাডার|bpsc","bpsc:145|bpsctele:135",""],
+["teacherjob","শিক্ষক চাকরি|teacher job|শিক্ষক নিয়োগ|teacher recruitment|শিক্ষক নিবন্ধন|ntrca|এনটিআরসিএ|স্কুল শিক্ষক|কলেজ শিক্ষক","শিক্ষক নিয়োগ|শিক্ষক নিবন্ধন|ntrca|teacher","ntrca:145","sector:job:48|sector:edu:36"],
+["bankjob","ব্যাংক চাকরি|bank job|ব্যাংকার্স|bankers|বাংলাদেশ ব্যাংক চাকরি|bank recruitment|ব্যাংক নিয়োগ","ব্যাংক চাকরি|bankers|বাংলাদেশ ব্যাংক চাকরি","bbjob:145|bdjobs:82","sector:job:48|sector:bank:30"],
+["policejob","পুলিশ চাকরি|police job|পুলিশ নিয়োগ|police recruitment|কনস্টেবল|constable|এসআই|si recruitment","পুলিশ নিয়োগ|police job|কনস্টেবল|constable","policejob:145|police:72","sector:job:48"],
+["armyjob","সেনাবাহিনী চাকরি|army job|সৈনিক নিয়োগ|soldier recruitment|সেনা নিয়োগ|army recruitment|অফিসার নিয়োগ","সৈনিক|অফিসার পদে নিয়োগ|army","army:145","sector:job:48"],
+["railjob","রেলওয়ে চাকরি|railway job|রেলের চাকরি|বাংলাদেশ রেলওয়ে নিয়োগ","রেলওয়ে|railway|নিয়োগ","","sector:job:42"],
+["garmentsjob","গার্মেন্টস চাকরি|garments job|গার্মেন্টস|garments|টেক্সটাইল চাকরি|textile job|কারখানার চাকরি|factory job","গার্মেন্টস|garments|টেক্সটাইল|textile|বস্ত্র","bdjobs:128|chakri:108|dot:84","sector:job:52"],
+["cv","সিভি|cv|resume|রিজিউমি|বায়োডাটা|biodata|জীবনবৃত্তান্ত|curriculum vitae|cv maker|cv banano|সিভি বানানো|সিভি তৈরি|resume তৈরি|cv তৈরি|resume maker|resume banano","সিভি|cv|resume|বায়োডাটা","canva:128|bdjobs:98|linkedin:88","subcat:writing:42|subcat:design:36"],
+["interview","ইন্টারভিউ|interview|ভাইভা|viva|মৌখিক পরীক্ষা|চাকরির পরীক্ষা|job exam|সিট প্ল্যান|seat plan|প্রবেশপত্র|admit card","ইন্টারভিউ|interview|ভাইভা|সিট প্ল্যান|প্রবেশপত্র","bpsc:88|alljobs:76","sector:job:48"],
+["salary","বেতন|salary|মজুরি|wage|বেতন ভাতা|pay scale|পে স্কেল|সরকারি বেতন","বেতন|salary|মজুরি|বেতন ভাতা","","sector:job:38|sector:bank:30"],
+["education","শিক্ষা|education|পড়াশোনা|porashona|study|স্কুল|school|কলেজ|college|বিশ্ববিদ্যালয়|university|varsity|ছাত্র|student|শিক্ষার্থী","শিক্ষা|education|স্কুল|কলেজ|বিশ্ববিদ্যালয়|university","10ms:88|nu:82","sector:edu:72|subcat:education:58"],
+["admission","ভর্তি|admission|vorti|ভর্তি আবেদন|admission apply|কলেজ ভর্তি|college admission|বিশ্ববিদ্যালয় ভর্তি|university admission|একাদশ ভর্তি|xi admission|গুচ্ছ ভর্তি|gst admission|মেডিকেল ভর্তি|medical admission|mbbs admission","ভর্তি|admission|vorti","xi:118|gst:112|nu:98|dgme:98","sector:edu:62"],
+["result","রেজাল্ট|result|ফলাফল|ফল|result dekhbo|রেজাল্ট দেখা|result check|পরীক্ষার ফল|exam result|ssc result|hsc result|এসএসসি রেজাল্ট|এইচএসসি রেজাল্ট","রেজাল্ট|ফলাফল|result|ফল","boardresult:140|nuresult:125","sector:edu:58|sector:job:34"],
+["ssc","এসএসসি|ssc|মাধ্যমিক|secondary|দাখিল|dakhil|ssc result|এসএসসি রেজাল্ট","এসএসসি|ssc|মাধ্যমিক|দাখিল","boardresult:135","sector:edu:48"],
+["hsc","এইচএসসি|hsc|উচ্চ মাধ্যমিক|higher secondary|আলিম|alim|hsc result|এইচএসসি রেজাল্ট|একাদশ|xi class","এইচএসসি|hsc|উচ্চ মাধ্যমিক|আলিম|একাদশ","boardresult:135|xi:105","sector:edu:48"],
+["board","শিক্ষা বোর্ড|education board|বোর্ড|board|ঢাকা বোর্ড|dhaka board|রাজশাহী বোর্ড|কুমিল্লা বোর্ড|সিলেট বোর্ড|বরিশাল বোর্ড|দিনাজপুর বোর্ড|চট্টগ্রাম বোর্ড|যশোর বোর্ড|মাদ্রাসা বোর্ড","শিক্ষা বোর্ড|education board|বোর্ড","boardresult:118|dhakaboard:105|bteb:88","sector:edu:52"],
+["university","বিশ্ববিদ্যালয়|university|varsity|জাতীয় বিশ্ববিদ্যালয়|national university|nu|অনার্স|honours|ডিগ্রি|degree|মাস্টার্স|masters|উন্মুক্ত বিশ্ববিদ্যালয়|open university|বুয়েট|buet","বিশ্ববিদ্যালয়|university|অনার্স|ডিগ্রি|মাস্টার্স","nu:125|nuresult:105|ugc:92|bou:88","sector:edu:58"],
+["diploma","ডিপ্লোমা|diploma|পলিটেকনিক|polytechnic|কারিগরি শিক্ষা|technical education|bteb|কারিগরি বোর্ড","ডিপ্লোমা|diploma|পলিটেকনিক|polytechnic|কারিগরি","bteb:140","sector:edu:48"],
+["madrasa","মাদ্রাসা|madrasa|madrasah|দাখিল|dakhil|আলিম|alim|মাদ্রাসা শিক্ষা|madrasa education","মাদ্রাসা|madrasa|দাখিল|আলিম","dme:125","sector:edu:48|sector:islamic:42"],
+["scholarship","বৃত্তি|scholarship|britti|উপবৃত্তি|stipend|শিক্ষা সহায়তা|student support|আর্থিক সহায়তা","বৃত্তি|scholarship|উপবৃত্তি|শিক্ষা সহায়তা","","sector:edu:52"],
+["textbook","পাঠ্যবই|textbook|বই|book|nctb|এনসিটিবি|কারিকুলাম|curriculum|স্কুলের বই|school book","পাঠ্যবই|textbook|nctb|কারিকুলাম","nctb:135|rokomari:82","sector:edu:42|sector:shop:30"],
+["course","কোর্স|course|অনলাইন কোর্স|online course|ক্লাস|class|অনলাইন ক্লাস|online class|প্রশিক্ষণ|training|শেখা|learn|learning|স্কিল|course certificate|সার্টিফিকেট কোর্স","কোর্স|course|ক্লাস|class|প্রশিক্ষণ|training","10ms:118|coursera:105","sector:edu:54|subcat:education:66"],
+["englishlearn","ইংরেজি শেখা|english sikha|learn english|english learning|ইংরেজি কোর্স|english course|spoken english|স্পোকেন ইংরেজি|ইংরেজি বলা|english speaking|ভাষা শেখা|language learning","ইংরেজি|english|ইংরেজি শেখা|english learning|spoken english|ইংরেজি বলা","10ms:135|coursera:72","subcat:education:66|subcat:writing:34"],
+["freelance","ফ্রিল্যান্সিং|freelancing|freelance|ফ্রিল্যান্স কাজ|freelance work|অনলাইন কাজ|online work|ক্লায়েন্ট|client|গিগ|gig|প্রপোজাল|proposal|বিড|bid|ফাইভার|fiverr|আপওয়ার্ক|upwork","ফ্রিল্যান্সিং|freelance|গিগ|gig|ক্লায়েন্ট|client|প্রপোজাল|proposal","fiverr:135|upwork:135|freelancer:118|pph:105|guru:98","sector:freelance:76"],
+["onlineincome","অনলাইন আয়|online income|অনলাইনে আয়|online earning|ইনকাম|income|আয়|earning|টাকা আয়|earn money|ঘরে বসে আয়|work from home|রিমোট কাজ|remote work","অনলাইন আয়|online income|আয়|earning|ফ্রিল্যান্সিং","fiverr:118|upwork:118|youtube:82|freelancer:105","sector:freelance:72|subcat:social:34"],
+["dollar","ডলার|dollar|usd|বিদেশি টাকা|foreign currency|মুদ্রা|currency|ডলারের রেট|dollar rate|exchange rate|কারেন্সি রেট","ডলার|dollar|usd|মুদ্রা|currency|রেট","bb:118|wise:105|payoneer:98|paypal:88","sector:bank:48|subcat:utilities:38"],
+["sendmoney","টাকা পাঠানো|taka pathano|send money|money transfer|রেমিট্যান্স|remittance|বিদেশ থেকে টাকা|টাকা পাঠাতে|টাকা আনা|টাকা তোলা|withdraw money|payment|পেমেন্ট|ডলার পাঠানো","টাকা পাঠানো|send money|remittance|রেমিট্যান্স|পেমেন্ট","bkash:135|nagad:128|wise:135|payoneer:118|paypal:96","sector:bank:58"],
+["money","টাকা|taka|money|cash|ক্যাশ|অর্থ|finance|আর্থিক|financial","টাকা|money|অর্থ|আর্থিক","bkash:105|nagad:98|bb:88","sector:bank:66"],
+["mobilebanking","মোবাইল ব্যাংকিং|mobile banking|বিকাশ|bkash|bikash|নগদ|nagad|nogod|রকেট|rocket|মোবাইল টাকা|mobile money","মোবাইল ব্যাংকিং|mobile banking|বিকাশ|bkash|নগদ|nagad|রকেট|rocket","bkash:145|nagad:140|dbbl:105","sector:bank:58"],
+["bank","ব্যাংক|bank|banking|ব্যাংকিং|অ্যাকাউন্ট|account|ব্যাংক অ্যাকাউন্ট|bank account|অ্যাকাউন্ট খোলা|হিসাব খোলা|account opening|সেভিংস অ্যাকাউন্ট|savings account|কার্ড|card|এটিএম|atm","অ্যাকাউন্ট|account|ব্যাংকিং|banking","bb:112|sonali:92|bracbank:92|islami:92|city:88","sector:bank:76"],
+["card","কার্ড|card|ব্যাংক কার্ড|bank card|ডেবিট কার্ড|debit card|ক্রেডিট কার্ড|credit card|স্মার্ট কার্ড|smart card|এটিএম কার্ড|atm card","কার্ড|card|স্মার্ট কার্ড|smart card","nid:98|oep:82","sector:bank:52"],
+["loan","লোন|loan|ঋণ|rin|ধার|ব্যাংক লোন|bank loan|ব্যবসার লোন|business loan|কৃষি লোন|agriculture loan|বিদেশ যাওয়ার লোন|ক্ষুদ্রঋণ|microcredit","লোন|loan|ঋণ|ক্ষুদ্রঋণ|microcredit","bracbank:98|pkb:105|smef:98|mra:88","sector:bank:58|sector:business:42|sector:agri:34"],
+["insurance","বীমা|insurance|জীবন বীমা|life insurance|সাধারণ বীমা|general insurance|বীমা কোম্পানি|insurance company|idra","বীমা|insurance|idra","idra:135","sector:bank:48"],
+["sharemarket","শেয়ারবাজার|share market|stock market|শেয়ার কেনা|buy share|stock buy|শেয়ার|share|stock|বিনিয়োগ|investment|সিকিউরিটিজ|securities|bsec|ডিএসই|dse","শেয়ারবাজার|share|stock|সিকিউরিটিজ|securities|bsec","bsec:165","sector:bank:48|sector:business:36"],
+["savings","সঞ্চয়|savings|সঞ্চয়পত্র|sanchayapatra|savings certificate|মুনাফা|profit|interest|সুদের হার|interest rate|ফিক্সড ডিপোজিট|fixed deposit|fdr|dps","সঞ্চয়|savings|সঞ্চয়পত্র|মুনাফা|interest","bb:88","sector:bank:52"],
+["business","ব্যবসা|business|কোম্পানি|company|উদ্যোক্তা|entrepreneur|স্টার্টআপ|startup|বিনিয়োগ|investment|ব্যবসা শুরু|start business|ছোট ব্যবসা|small business|sme|এসএমই","ব্যবসা|business|কোম্পানি|company|উদ্যোক্তা|startup|বিনিয়োগ","rjsc:105|bida:105|smef:98|idea:92|bscic:88","sector:business:72|subcat:business:48"],
+["companyreg","কোম্পানি নিবন্ধন|company registration|কোম্পানি খোলা|কোম্পানি বানানো|ব্যবসা শুরু|ব্যবসা খোলা|start business|business start|new company|rjsc|আরজেএসসি|ফার্ম নিবন্ধন|firm registration|সোসাইটি নিবন্ধন|society registration|ব্যবসা নিবন্ধন|business registration","কোম্পানি নিবন্ধন|company registration|rjsc|ফার্ম|সোসাইটি","rjsc:145|bida:118","sector:business:58"],
+["tradelicence","ট্রেড লাইসেন্স|trade licence|trade license|ব্যবসার লাইসেন্স|business licence|business license|দোকানের লাইসেন্স|shop licence","ট্রেড লাইসেন্স|trade licence|trade license","dncc:125|dscc:125","subcat:city:66|sector:business:58"],
+["trademark","ট্রেডমার্ক|trademark|পেটেন্ট|patent|কপিরাইট|copyright|ব্র্যান্ড নিবন্ধন|brand registration|ডিজাইন নিবন্ধন","ট্রেডমার্ক|trademark|পেটেন্ট|patent|কপিরাইট|copyright","dpdt:140","sector:business:48"],
+["importexport","আমদানি|import|রপ্তানি|export|irc|erc|আমদানি রপ্তানি|import export|কাস্টমস|customs|শুল্ক|duty|বন্দর|port|ট্রেড পোর্টাল|trade portal","আমদানি|import|রপ্তানি|export|irc|erc|কাস্টমস|customs|শুল্ক","ccie:135|nbr:98|cpa:82|mpa:82","sector:business:58|sector:transport:34"],
+["factory","কারখানা|factory|শিল্প|industry|গার্মেন্টস|garments|বস্ত্র|textile|তাঁত|loom|পাট|jute|শ্রমিক|worker|labour|labor|কলকারখানা","কারখানা|factory|শিল্প|industry|গার্মেন্টস|garments|বস্ত্র|textile|পাট|jute|শ্রমিক","dife:118|dot:105|bscic:98|bepza:92","sector:business:58"],
+["foodbusiness","খাবারের ব্যবসা|food business|রেস্টুরেন্ট লাইসেন্স|restaurant licence|নিরাপদ খাদ্য|food safety|bfsa|খাদ্য নিবন্ধন|food registration","খাবার|food safety|bfsa|রেস্টুরেন্ট","bfsa:140|foodpanda:72","sector:business:48|sector:shop:30"],
+["ngo","এনজিও|ngo|ক্ষুদ্রঋণ|microcredit|সমবায়|cooperative|সমিতি|society|গ্রাম উন্নয়ন|rural development","এনজিও|ngo|ক্ষুদ্রঋণ|microcredit|সমবায়|cooperative","mra:118","sector:business:54"],
+["health","স্বাস্থ্য|health|চিকিৎসা|treatment|হাসপাতাল|hospital|ডাক্তার|doctor|daktar|রোগী|patient|ক্লিনিক|clinic|মেডিকেল|medical","স্বাস্থ্য|health|চিকিৎসা|হাসপাতাল|hospital|ডাক্তার|doctor","dghs:118|shastho:112|dmc:92|cmch:88","sector:health:76"],
+["doctor","ডাক্তার|doctor|daktar|ডাক্তার পরামর্শ|doctor advice|চিকিৎসক|physician|স্বাস্থ্য বাতায়ন|shastho batayan|16263|মেডিকেল পরামর্শ|medical advice","ডাক্তার|doctor|পরামর্শ|স্বাস্থ্য বাতায়ন","shastho:145|dghs:105|dmc:82","sector:health:62"],
+["hospital","হাসপাতাল|hospital|মেডিকেল কলেজ|medical college|ঢাকা মেডিকেল|dhaka medical|চট্টগ্রাম মেডিকেল|chittagong medical|ক্যান্সার হাসপাতাল|cancer hospital|পঙ্গু হাসপাতাল|orthopaedic hospital","হাসপাতাল|hospital|মেডিকেল কলেজ|medical college","dghs:118|dmc:118|cmch:112|nicrh:98|nitor:98","sector:health:62"],
+["vaccine","টিকা|tika|vaccine|vaccination|টিকা সার্টিফিকেট|vaccine certificate|সুরক্ষা|surokkha|টিকার নিবন্ধন|vaccine registration|কোভিড টিকা|covid vaccine","টিকা|vaccine|surokkha|সুরক্ষা","surokkha:145","sector:health:52"],
+["blood","রক্ত|rokto|blood|রক্তদান|blood donation|রক্তদাতা|blood donor|রক্ত লাগবে|blood needed|ব্লাড ব্যাংক|blood bank|বাঁধন|badhan|সন্ধানী|sandhani|রেড ক্রিসেন্ট|red crescent","রক্ত|blood|রক্তদান|রক্তদাতা|বাঁধন|সন্ধানী|রেড ক্রিসেন্ট","badhan:135|bdrcs:125|quantum:118|sandhani:118","sector:health:62"],
+["medicine","ঔষধ|osudh|medicine|drug|ফার্মেসি|pharmacy|ঔষধ প্রশাসন|drug administration|dgda|ঔষধের লাইসেন্স|medicine licence","ঔষধ|medicine|drug|ফার্মেসি|pharmacy|dgda","dgda:140","sector:health:52"],
+["disease","রোগ|disease|ডেঙ্গু|dengue|ডায়রিয়া|diarrhea|কলেরা|cholera|ক্যান্সার|cancer|মানসিক রোগ|mental health|স্নায়ু রোগ|মহামারি|pandemic|সংক্রামক|infectious","রোগ|disease|ডেঙ্গু|dengue|ডায়রিয়া|diarrhea|ক্যান্সার|cancer|মহামারি","iedcr:125|icddrb:118|nicrh:105","sector:health:58"],
+["nursing","নার্সিং|nursing|নার্স|nurse|মিডওয়াইফারি|midwifery|মিডওয়াইফ|midwife|bnmc","নার্সিং|nursing|নার্স|nurse|মিডওয়াইফারি|midwifery","bnmc:135|dgnm:125","sector:health:52"],
+["medicaladmission","মেডিকেল ভর্তি|medical admission|mbbs|বিএমবিএস|bds|ডেন্টাল|dental|ডাক্তারি পড়া|medical study|dgme","mbbs|bds|মেডিকেল ভর্তি|medical admission|dgme","dgme:145|dmc:92|cmch:88","sector:health:52|sector:edu:42"],
+["agriculture","কৃষি|agriculture|কৃষক|farmer|চাষ|chash|farming|ফসল|crop|ধান|rice|paddy|পাট|jute|চা|tea|তুলা|cotton|আখ|sugarcane|গম|wheat|ভুট্টা|maize","কৃষি|agriculture|কৃষক|farmer|চাষ|ফসল|crop|ধান|rice|পাট|jute","dae:125|moa:112|bari:105|brri:98","sector:agri:76"],
+["seedfertilizer","বীজ|seed|সার|fertilizer|সেচ|irrigation|মাটি পরীক্ষা|soil test|সার সুপারিশ|fertilizer recommendation|কীটনাশক|pesticide","বীজ|seed|সার|fertilizer|সেচ|irrigation|মাটি","badc:130|dae:105","sector:agri:58"],
+["livestock","গরু|cow|ছাগল|goat|হাঁস|duck|মুরগি|chicken|poultry|প্রাণিসম্পদ|livestock|পশুপালন|animal husbandry|গবাদিপশু|cattle|ভেটেরিনারি|veterinary","গরু|ছাগল|হাঁস|মুরগি|প্রাণিসম্পদ|livestock|পশুপালন","dls:140|blri:125","sector:agri:58"],
+["fish","মাছ|mach|fish|মৎস্য|fisheries|মাছ চাষ|fish farming|জেলে|fisherman|পুকুর|pond|চিংড়ি|shrimp","মাছ|fish|মৎস্য|fisheries|জেলে","fisheries:140|fri:125","sector:agri:58"],
+["marketprice","বাজারদর|market price|ফসলের দাম|crop price|দাম|price|বাজার|market|ন্যায্যমূল্য|fair price|টিসিবি|tcb|খাদ্য মজুত|food stock|চালের দাম|rice price","বাজারদর|market price|দাম|price|ন্যায্যমূল্য|tcb|খাদ্য মজুত","dam:130|tcb:125|dgfood:105","sector:agri:52|sector:shop:34"],
+["environment","পরিবেশ|environment|বন|forest|বন্যপ্রাণী|wildlife|পরিবেশ ছাড়পত্র|environment clearance|জলবায়ু|climate|দূষণ|pollution","পরিবেশ|environment|বন|forest|বন্যপ্রাণী|wildlife|জলবায়ু|climate","doe:125|moef:112|bforest:105","sector:agri:48|sector:business:38"],
+["probashi","প্রবাসী|probashi|expatriate|migrant|বিদেশ|bidesh|overseas|বিদেশে কাজ|work abroad|বিদেশগামী|foreign worker|ম্যানপাওয়ার|manpower|শ্রমিক|worker","প্রবাসী|probashi|বিদেশ|overseas|ম্যানপাওয়ার|manpower","bmet:130|probashi:125|oep:118|e16135:112","sector:probashi:76"],
+["overseasjob","বিদেশে চাকরি|overseas job|foreign job|বিদেশে কাজ|work abroad|সরকারিভাবে বিদেশ|boesl|বোয়েসেল|বিদেশ নিয়োগ|overseas recruitment|ম্যানপাওয়ার|manpower|bmet|বিএমইটি|ছাড়পত্র|clearance","বিদেশে চাকরি|overseas job|boesl|bmet|ছাড়পত্র|ম্যানপাওয়ার","boesl:145|bmet:135|oep:118","sector:probashi:66|sector:job:42"],
+["visa","ভিসা|visa|ওয়ার্ক পারমিট|work permit|রেসিডেন্সি|residency|ইমিগ্রেশন|immigration|uae visa|আমিরাত ভিসা|সৌদি ভিসা|saudi visa|কাতার ভিসা|qatar visa|মালয়েশিয়া ভিসা|malaysia visa|ভিসা চেক|visa check","ভিসা|visa|ওয়ার্ক পারমিট|work permit|রেসিডেন্সি|residency|ইমিগ্রেশন|immigration","uaevisa:118|saudivisa:118|qatarvisa:112|malaysiavisa:112|dip:88","sector:probashi:66"],
+["embassy","দূতাবাস|embassy|কনস্যুলেট|consulate|আবুধাবি দূতাবাস|abu dhabi embassy|দুবাই কনস্যুলেট|dubai consulate|জেদ্দা কনস্যুলেট|jeddah consulate|কনস্যুলার সেবা|consular service","দূতাবাস|embassy|কনস্যুলেট|consulate|কনস্যুলার","embabudhabi:140|embdubai:135|embjeddah:130|mofa:92","sector:probashi:62"],
+["transport","পরিবহন|transport|ভ্রমণ|travel|যাতায়াত|টিকিট|ticket|বাস|bus|ট্রেন|train|লঞ্চ|launch|ফ্লাইট|flight|রাইড|ride|গাড়ি|car|বাইক|bike","পরিবহন|transport|ভ্রমণ|travel|টিকিট|ticket|বাস|bus|ট্রেন|train|লঞ্চ|launch|ফ্লাইট|flight","shohoz:98|bdtickets:98|pathao:92","sector:transport:72"],
+["train","ট্রেন|train|রেল|rail|রেলওয়ে|railway|ট্রেনের টিকিট|train ticket|রেলের টিকিট|rail ticket|আসন|seat|স্টেশন|station","ট্রেন|train|রেল|rail|রেলওয়ে|railway","rail:145","sector:transport:58"],
+["bus","বাস|bus|বাসের টিকিট|bus ticket|বাস টিকিট বুকিং|bus ticket booking|টিকিট বুকিং|ticket booking|বাস রুট|bus route|সরকারি বাস|brtc|বিআরটিসি","বাস|bus|brtc","shohoz:142|bdtickets:132|busbd:150|jatri:128|brtc:118","sector:transport:58"],
+["launch","লঞ্চ|launch|ফেরি|ferry|নৌপথ|waterway|লঞ্চঘাট|launch ghat|লঞ্চের টিকিট|launch ticket|জাহাজ|ship|নৌযান|vessel|বন্দর|port","লঞ্চ|launch|ফেরি|ferry|নৌপথ|জাহাজ|ship|নৌযান|বন্দর|port","launchbd:125|shohoz:112|biwta:105|cpa:88|mpa:88","sector:transport:58"],
+["flight","বিমান|biman|flight|ফ্লাইট|বিমান টিকিট|flight ticket|air ticket|এয়ারলাইন্স|airlines|বিমানবন্দর|airport|ফ্লাইট বুকিং|flight booking|টিকিট বুকিং|ticket booking","বিমান|flight|ফ্লাইট|airlines|বিমানবন্দর|airport","biman:145|usbair:135|novoair:128|caab:92|bdtickets:92","sector:transport:62|sector:probashi:34"],
+["metro","মেট্রোরেল|metro rail|metrorail|ঢাকা মেট্রো|dhaka metro|মেট্রো ভাড়া|metro fare|মেট্রো রুট|metro route","মেট্রোরেল|metro rail|metrorail","dmtcl:145","sector:transport:48"],
+["ride","রাইড|ride|বাইক রাইড|bike ride|কার রাইড|car ride|পাঠাও|pathao|পার্সেল|parcel|ডেলিভারি|delivery","রাইড|ride|বাইক|কার|pathao|পাঠাও|পার্সেল","pathao:140","sector:transport:52|sector:shop:34"],
+["hotel","হোটেল|hotel|পর্যটন|tourism|ভ্রমণ|travel|tour|ট্যুর|পর্যটন স্থান|tourist place|রিসোর্ট|resort","হোটেল|hotel|পর্যটন|tourism|ভ্রমণ|travel","tourism:135","sector:transport:52"],
+["shopping","কেনাকাটা|shopping|online shopping|অনলাইন কেনাকাটা|দোকান|shop|পণ্য|product|কিনতে|buy|বিক্রি|sell|অফার|offer|দারাজ|daraz|daraj","কেনাকাটা|shopping|পণ্য|product|অফার|offer","daraz:130|othoba:105|ajkerdeal:98|pickaboo:92","sector:shop:76"],
+["grocery","বাজার|bazar|grocery|মুদি|মুদি বাজার|নিত্যপণ্য|daily goods|সুপারশপ|supershop|চালডাল|chaldal|স্বপ্ন|shwapno|আগোরা|agora|বাজার করা|grocery shopping","বাজার|grocery|মুদি|নিত্যপণ্য|সুপারশপ|supershop","chaldal:135|shwapno:118|agora:112|daraz:82","sector:shop:62"],
+["bookshop","বই|book|বই কেনা|buy book|রকমারি|rokomari|স্টেশনারি|stationery|উপন্যাস|novel|পাঠ্যবই|textbook","বই|book|রকমারি|rokomari|স্টেশনারি|stationery","rokomari:140|nctb:82","sector:shop:52|sector:edu:34"],
+["electronics","মোবাইল|mobile|phone|ফোন|ইলেকট্রনিক্স|electronics|গ্যাজেট|gadget|ল্যাপটপ|laptop|কম্পিউটার|computer|পিকাবু|pickaboo|বিডিশপ|bdshop","মোবাইল|mobile|ইলেকট্রনিক্স|electronics|গ্যাজেট|gadget","pickaboo:130|bdshop:118|kablewala:105|daraz:82","sector:shop:62"],
+["fashion","পোশাক|clothing|fashion|ফ্যাশন|শাড়ি|saree|পাঞ্জাবি|panjabi|প্রসাধনী|cosmetics|রূপচর্চা|beauty|সাজগোজ|shajgoj|আড়ং|aarong","পোশাক|clothing|fashion|প্রসাধনী|cosmetics|রূপচর্চা|beauty","aarong:125|shajgoj:125|daraz:82","sector:shop:58"],
+["usedbuy","পুরনো পণ্য|used product|সেকেন্ড হ্যান্ড|second hand|কেনাবেচা|buy sell|বিক্রয়|bikroy|পুরনো মোবাইল|used mobile|পুরনো গাড়ি|used car","পুরনো|used|কেনাবেচা|buy sell|বিক্রয়|bikroy","bikroy:145","sector:shop:52"],
+["rentproperty","ফ্ল্যাট|flat|বাসা ভাড়া|house rent|flat rent|ভাড়া|rent|জমি কেনাবেচা|land buy sell|প্রপার্টি|property|বিপ্রপার্টি|bproperty|বাসা খোঁজা|find house","ফ্ল্যাট|flat|বাসা ভাড়া|house rent|flat rent|প্রপার্টি|property","bproperty:145|nha:82","sector:shop:62"],
+["fooddelivery","খাবার|food|খাবার ডেলিভারি|food delivery|রেস্টুরেন্ট|restaurant|ফুডপান্ডা|foodpanda|খাবার অর্ডার|food order|বিরিয়ানি|biryani","খাবার|food|ডেলিভারি|delivery|রেস্টুরেন্ট|restaurant|foodpanda","foodpanda:145|pathao:82","sector:shop:58"],
+["homeservice","বাসার সার্ভিস|home service|মেরামত|repair|সার্ভিস বুকিং|service booking|প্লাম্বার|plumber|ইলেকট্রিশিয়ান|electrician|এসি সার্ভিস|ac service|sheba|সেবা এক্সওয়াইজেড","মেরামত|repair|সার্ভিস বুকিং|service booking|sheba","sheba:145","sector:shop:52"],
+["news","খবর|khobor|news|পত্রিকা|newspaper|সংবাদ|সংবাদমাধ্যম|media|মিডিয়া|আজকের খবর|today news|বাংলা খবর|bangla news|ইংরেজি খবর|english news|প্রথম আলো|prothom alo|বিবিসি বাংলা|bbc bangla","খবর|news|পত্রিকা|newspaper|সংবাদ|media|মিডিয়া","prothomalo:125|bdnews24:112|bbcbangla:112|somoy:98|jamunatv:98","sector:news:76"],
+["tvradio","টিভি|tv|television|টেলিভিশন|লাইভ টিভি|live tv|রেডিও|radio|বেতার|betar|বিটিভি|btv|সময় টিভি|somoy tv|যমুনা টিভি|jamuna tv|চ্যানেল ২৪|channel 24","টিভি|tv|television|টেলিভিশন|রেডিও|radio|বেতার|btv","somoy:118|jamunatv:118|channel24:112|btv:105|betar:98","sector:news:62"],
+["cricket","ক্রিকেট|cricket|ক্রিকেট খেলা|cricket match|বিসিবি|bcb|টাইগার|tiger|আইসিসি|icc|বিশ্বকাপ|world cup|ক্রিকবাজ|cricbuzz|ক্রিকইনফো|cricinfo","ক্রিকেট|cricket|bcb|icc|বিশ্বকাপ|world cup","cricbuzz:135|cricinfo:135|bcb:130|icc:112","sector:sports:66"],
+["football","ফুটবল|football|soccer|লিগ|league|বাফুফে|bff|ফুটবল খেলা|football match|আর্জেন্টিনা|argentina|মেসি|messi","ফুটবল|football|soccer|লিগ|league|bff","bff:140","sector:sports:58"],
+["sports","খেলা|khela|sports|sport|ম্যাচ|match|টুর্নামেন্ট|tournament|খেলোয়াড়|player|বিকেএসপি|bksp|স্কাউট|scout","খেলা|sports|ম্যাচ|match|টুর্নামেন্ট|tournament","bcb:105|bff:98|cricbuzz:105|cricinfo:105","sector:sports:72"],
+["hajj","হজ|hajj|haj|হজ নিবন্ধন|hajj registration|প্রাক নিবন্ধন|pre registration|ই-হজ|e hajj|হজ পোর্টাল|hajj portal|ওমরাহ|umrah","হজ|hajj|প্রাক নিবন্ধন|pre registration","hajj:145|ehaj:130","sector:islamic:62"],
+["prayer","নামাজ|namaz|prayer|নামাজের সময়|prayer time|সালাত|salat|আজান|azan|রোজা|roja|fasting|ইফতার|iftar|সেহরি|sehri","নামাজ|namaz|prayer|নামাজের সময়|prayer time","islamicfoundation:140","sector:islamic:58"],
+["quran","কুরআন|quran|kuran|কোরআন|তাফসির|tafsir|তেলাওয়াত|recitation|কুরআন অনুবাদ|quran translation|আয়াত|ayat|সূরা|surah","কুরআন|quran|তাফসির|tafsir|তেলাওয়াত|recitation","qurancom:145","sector:islamic:58"],
+["hadith","হাদিস|hadith|hadis|সুন্নাহ|sunnah|বুখারি|bukhari|মুসলিম হাদিস|muslim hadith","হাদিস|hadith|সুন্নাহ|sunnah|বুখারি|bukhari","sunnahcom:145","sector:islamic:58"],
+["islamic","ইসলামিক|islamic|ইসলাম|islam|ধর্ম|religion|হালাল|halal|ওয়াকফ|waqf|মসজিদ|mosque|ইসলামিক ফাউন্ডেশন|islamic foundation","ইসলামিক|islamic|ইসলাম|islam|হালাল|halal|ওয়াকফ|waqf","islamicfoundation:130|hajj:92|qurancom:88|sunnahcom:88","sector:islamic:72"],
+["weather","আবহাওয়া|abohawa|weather|আবহাওয়ার খবর|weather news|পূর্বাভাস|forecast|বৃষ্টি|bristi|rain|ঘূর্ণিঝড়|cyclone|ঝড়|storm|তাপমাত্রা|temperature|আবহাওয়া অধিদপ্তর|bmd","আবহাওয়া|weather|পূর্বাভাস|forecast|বৃষ্টি|rain|ঘূর্ণিঝড়|cyclone","bmd:145","sector:weather:72"],
+["flood","বন্যা|bonna|flood|বন্যার খবর|flood news|বন্যা পূর্বাভাস|flood forecast|নদীর পানি|river water|পানি বাড়ছে|ffwc","বন্যা|flood|নদীর পানি|ffwc","ffwc:145|bwdb:105|bmd:88","sector:weather:62"],
+["disaster","দুর্যোগ|disaster|ত্রাণ|relief|ঘূর্ণিঝড়|cyclone|বন্যা|flood|ভূমিকম্প|earthquake|সতর্কতা|warning|প্রস্তুতি|preparedness|দুর্যোগ ব্যবস্থাপনা|disaster management","দুর্যোগ|disaster|ত্রাণ|relief|ঘূর্ণিঝড়|cyclone|বন্যা|flood|সতর্কতা|warning","ddm:130|bmd:105|ffwc:98","sector:weather:66"]
+);
+SEARCH_CONCEPTS.push(
+["ai","এআই|ai|artificial intelligence|কৃত্রিম বুদ্ধিমত্তা|ai tool|এআই টুল|ai tools|এআই ওয়েবসাইট|ai website","এআই|ai|artificial intelligence|কৃত্রিম বুদ্ধিমত্তা","chatgpt:125|gemini:118|claude:112|perplexity:105|deepseek:105|copilot:105","sector:tech:62"],
+["aichat","এআই চ্যাট|ai chat|চ্যাটবট|chatbot|এআই সহকারী|ai assistant|প্রশ্ন উত্তর|question answer|ask ai|এআইকে জিজ্ঞাসা|chatgpt|চ্যাটজিপিটি|gemini|জেমিনি|claude|ক্লড|deepseek|ডিপসিক|copilot|কোপাইলট","চ্যাট|chat|সহকারী|assistant|চ্যাটবট|chatbot|প্রশ্ন|উত্তর","chatgpt:155|gemini:145|claude:140|deepseek:125|copilot:125|perplexity:118","subcat:chat:76"],
+["airesearch","এআই সার্চ|ai search|গবেষণা|research|তথ্য খোঁজা|search information|সূত্রসহ উত্তর|answer with sources|গবেষণাপত্র|research paper|perplexity|পারপ্লেক্সিটি|তথ্য যাচাই|fact check","গবেষণা|research|তথ্য খোঁজা|সূত্র|গবেষণাপত্র","perplexity:140|chatgpt:92|gemini:88","subcat:chat:66"],
+["aiagent","এআই এজেন্ট|ai agent|agent|এজেন্ট|চ্যাটবট বানানো|chatbot builder|নিজের চ্যাটবট|custom chatbot|অটোমেশন এজেন্ট|automation agent|কাজ করে দেওয়া এআই","এজেন্ট|agent|চ্যাটবট|chatbot|অটোমেশন|automation","","subcat:chat:62|subcat:data:48"],
+["image","ছবি|chobi|image|photo|picture|ফটো|আর্ট|art|ড্রয়িং|drawing|ছবি বানানো|chobi banano|image generator|image maker|photo maker|ai image|এআই ছবি|ছবি তৈরি|ছবি এডিট|image edit|photo edit","ছবি|image|photo|ফটো|আর্ট|art|ড্রয়িং|drawing","midjourney:140|firefly:132|ideogram:128|leonardoai:126|craiyon:124|playgroundai:118|nightcafe:114|canva:96","subcat:image:80|subcat:design:42"],
+["backgroundremove","ব্যাকগ্রাউন্ড রিমুভ|background remove|remove background|ছবির ব্যাকগ্রাউন্ড সরানো|background remover|bg remove|ছবির পেছনের অংশ সরানো","ব্যাকগ্রাউন্ড|background|সরানো|remove","","subcat:image:54"],
+["upscale","ছবি বড় করা|image upscale|upscale|ছবি পরিষ্কার করা|image enhance|photo enhance|ছবির মান বাড়ানো|hd photo|ছবি এইচডি|blur photo clear|ঝাপসা ছবি পরিষ্কার","বড় করা|মান বাড়ানো|upscale|enhance|পরিষ্কার","","subcat:image:54"],
+["logo","লোগো|logo|লোগো বানানো|logo banano|logo maker|logo design|লোগো ডিজাইন|আইকন|icon|ভেক্টর|vector|ব্র্যান্ড লোগো|brand logo","লোগো|logo|আইকন|icon|ভেক্টর|vector","canva:118|figma:82","subcat:design:66|subcat:image:50"],
+["design","ডিজাইন|design|গ্রাফিক্স|graphics|graphic design|পোস্টার|poster|ব্যানার|banner|ফ্লায়ার|flyer|সোশ্যাল মিডিয়া ডিজাইন|social media design|canva|ক্যানভা|figma|ফিগমা|ui design|ux design|অ্যাপ ডিজাইন|app design|ওয়েবসাইট ডিজাইন|website design","ডিজাইন|design|গ্রাফিক্স|graphics|পোস্টার|poster|ব্যানার|banner|ui|ux","canva:150|figma:140","subcat:design:80|subcat:image:38"],
+["poster","পোস্টার|poster|পোস্টার বানানো|poster banano|poster maker|poster design|ব্যানার বানানো|banner maker|ফ্লায়ার|flyer|বিজ্ঞাপন ডিজাইন|ad design","পোস্টার|poster|ব্যানার|banner|ফ্লায়ার|flyer","canva:130","subcat:design:66|subcat:image:42"],
+["video","ভিডিও|video|ভিডিও বানানো|video banano|video maker|ai video|এআই ভিডিও|ক্লিপ|clip|রিল|reel|শর্টস|shorts|capcut|ক্যাপকাট|runway|রানওয়ে","ভিডিও|video|ক্লিপ|clip|রিল|reel|শর্টস|shorts","capcut:145|runway:140|invideo:118|pika:112|luma:105|heygen:105","subcat:video:80|subcat:social:34"],
+["animation","অ্যানিমেশন|animation|কার্টুন|cartoon|কার্টুন ভিডিও|cartoon video|animated video|মোশন গ্রাফিক্স|motion graphics|থ্রিডি|3d|blender|ব্লেন্ডার","অ্যানিমেশন|animation|কার্টুন|cartoon|মোশন|motion|3d","","subcat:video:58|subcat:design:42"],
+["avatar","অবতার|avatar|টকিং ভিডিও|talking video|কথা বলা ভিডিও|ai avatar|এআই অবতার|heygen|হেইজেন|ডিজিটাল মানুষ|digital human","অবতার|avatar|টকিং|talking","heygen:140","subcat:video:58"],
+["subtitle","সাবটাইটেল|subtitle|ক্যাপশন|caption|ভিডিও ক্যাপশন|video caption|অটো ক্যাপশন|auto caption|সাবটাইটেল বানানো|subtitle maker","সাবটাইটেল|subtitle|ক্যাপশন|caption","capcut:118","subcat:video:58|subcat:audio:38"],
+["song","গান|gan|song|music|মিউজিক|গান বানানো|gan banano|song maker|music generator|ai song|এআই গান|ai music|suno|সুনো|udio|উডিও|সুর|tune|লিরিক্স|lyrics","গান|song|music|মিউজিক|সুর|লিরিক্স|lyrics","suno:165|udio:150","subcat:audio:80"],
+["voice","ভয়েস|voice|কণ্ঠ|কণ্ঠস্বর|ভয়েসওভার|voice over|voiceover|text to speech|tts|লেখা থেকে ভয়েস|ai voice|এআই ভয়েস|elevenlabs|ইলেভেনল্যাবস|কথা বানানো|speech maker","ভয়েস|voice|কণ্ঠ|ভয়েসওভার|voiceover|speech","elevenlabs:160","subcat:audio:76"],
+["transcription","কথা থেকে লেখা|speech to text|transcription|ট্রান্সক্রিপশন|অডিও থেকে লেখা|audio to text|ভয়েস টাইপিং|voice typing|মিটিং নোট|meeting notes|সাবটাইটেল লেখা","ট্রান্সক্রিপশন|transcription|অডিও|audio|মিটিং নোট|meeting notes","","subcat:audio:64"],
+["audioedit","অডিও এডিট|audio edit|গান এডিট|music edit|শব্দ পরিষ্কার|noise remove|background noise|পডকাস্ট|podcast|সাউন্ড|sound|অডিও বানানো|audio maker","অডিও|audio|সাউন্ড|sound|পডকাস্ট|podcast|শব্দ","","subcat:audio:66"],
+["writing","লেখা|lekha|writing|লেখালেখি|ব্লগ|blog|আর্টিকেল|article|রচনা|essay|কনটেন্ট|content|কপিরাইটিং|copywriting|গল্প|story|কবিতা|poem|চিঠি|letter|ইমেইল লেখা|email writing","লেখা|writing|ব্লগ|blog|আর্টিকেল|article|রচনা|essay|কনটেন্ট|content|কপিরাইটিং|copywriting","chatgpt:105|claude:105","subcat:writing:80|subcat:chat:42"],
+["grammar","ব্যাকরণ|grammar|বানান|spelling|লেখা ঠিক করা|grammar check|grammarly|গ্রামারলি|ইংরেজি ঠিক করা|english correction|proofreading|প্রুফরিডিং","ব্যাকরণ|grammar|বানান|spelling|proofreading","","subcat:writing:66"],
+["paraphrase","লেখা ঘুরিয়ে লেখা|paraphrase|rewriting|rewrite|quillbot|কুইলবট|একই লেখা অন্য ভাষায়|text rewriter|সারাংশ|summary|summarize","ঘুরিয়ে লেখা|paraphrase|rewrite|সারাংশ|summary","","subcat:writing:68"],
+["translate","অনুবাদ|onubad|translate|translation|বাংলা ইংরেজি অনুবাদ|bangla english translate|translate bangla english|translate english bangla|bangla to english|english to bangla|bangla english translation|english bangla translation|english bangla|ইংরেজি বাংলা|ইংরেজি অনুবাদ|বাংলা অনুবাদ|ভাষা অনুবাদ|language translate|অভিধান|dictionary|শব্দের অর্থ|word meaning|google translate|deepl","অনুবাদ|translate|translation|অভিধান|dictionary|শব্দের অর্থ|google translate|deepl","googletranslate:178|deepl:162|microsofttranslator:140|yandextranslate:132|reverso:120","subcat:writing:72|subcat:education:42"],
+["presentation","প্রেজেন্টেশন|presentation|স্লাইড|slide|slides|পাওয়ারপয়েন্ট|powerpoint|ppt|স্লাইড বানানো|slide maker|presentation maker|পিচ ডেক|pitch deck","প্রেজেন্টেশন|presentation|স্লাইড|slide|powerpoint|ppt","","subcat:productivity:62|subcat:design:50"],
+["coding","কোডিং|coding|প্রোগ্রামিং|programming|কোড|code|ডেভেলপার|developer|সফটওয়্যার|software|github|গিটহাব|cursor|কার্সর|html|css|javascript|python|পাইথন|java|জাভা|api|database|ডেটাবেস","কোডিং|coding|প্রোগ্রামিং|programming|কোড|code|developer|software|api|database","github:130|cursor:118|claude:92|deepseek:88","subcat:coding:80"],
+["website","ওয়েবসাইট|website|ওয়েবসাইট বানানো|ওয়েবসাইট তৈরি|website তৈরি|ওয়েবসাইট খোলা|website banano|website maker|website builder|ওয়েব ডিজাইন|web design|ওয়েব ডেভেলপমেন্ট|web development|wordpress|ওয়ার্ডপ্রেস|ল্যান্ডিং পেজ|landing page","ওয়েবসাইট বানানো|website builder|wordpress|ল্যান্ডিং পেজ|landing page","wix:138|renderforest:130|wordpresscom:124|wordpressorg:118|github:82|figma:76|canva:66","subcat:coding:72|subcat:design:42|subcat:business:34"],
+["appdev","অ্যাপ|app|অ্যাপ বানানো|app banano|app maker|app builder|মোবাইল অ্যাপ|mobile app|android app|অ্যান্ড্রয়েড অ্যাপ|iphone app|ios app|no code app|কোড ছাড়া অ্যাপ","অ্যাপ বানানো|app maker|mobile app|android|ios|no code","","subcat:coding:72"],
+["marketing","মার্কেটিং|marketing|ডিজিটাল মার্কেটিং|digital marketing|বিক্রি বাড়ানো|increase sales|কিওয়ার্ড|keyword|ট্রাফিক|traffic","মার্কেটিং|marketing|কিওয়ার্ড|keyword|ট্রাফিক|traffic","","subcat:marketing:80|sector:freelance:34"],
+["socialmedia","সোশ্যাল মিডিয়া|social media|ফেসবুক|facebook|fb|ইউটিউব|youtube|yt|ইনস্টাগ্রাম|instagram|টিকটক|tiktok|হোয়াটসঅ্যাপ|whatsapp|মেসেঞ্জার|messenger|টেলিগ্রাম|telegram|পোস্ট|post|চ্যানেল|channel|রিল|reel|মেসেজ|message|কল|call","সোশ্যাল মিডিয়া|social media|ফেসবুক|facebook|ইউটিউব|youtube|ইনস্টাগ্রাম|instagram|টিকটক|tiktok|হোয়াটসঅ্যাপ|whatsapp|মেসেজ|message","facebook:125|youtube:125|whatsapp:118|instagram:112|tiktok:112|messenger:105","subcat:social:80"],
+["productivity","অফিস|office|নোট|note|ডকুমেন্ট|document|ফাইল|file|ইমেইল|email|ক্যালেন্ডার|calendar|কাজের তালিকা|task list|প্রজেক্ট|project|মিটিং|meeting|google docs|google drive|ড্রাইভ|drive|ক্লাউড|cloud","নোট|note|ডকুমেন্ট|document|ফাইল|file|ইমেইল|email|ক্যালেন্ডার|calendar|প্রজেক্ট|project|মিটিং|meeting|drive|cloud","","subcat:productivity:80"],
+["email","ইমেইল|email|gmail|জিমেইল|মেইল|mail|ইমেইল পাঠানো|send email|ইমেইল মার্কেটিং|email marketing|নিউজলেটার|newsletter","ইমেইল|email|gmail|মেইল|mail|নিউজলেটার|newsletter","","subcat:productivity:58|subcat:marketing:48"],
+["spreadsheet","স্প্রেডশিট|spreadsheet|excel|এক্সেল|google sheets|হিসাবের টেবিল|table|ডেটা টেবিল|data table|চার্ট|chart|গ্রাফ|graph","স্প্রেডশিট|spreadsheet|excel|এক্সেল|টেবিল|table|চার্ট|chart|গ্রাফ|graph","","subcat:productivity:62|subcat:data:42"],
+["ecommerce","অনলাইন দোকান|online shop|online shop banano|অনলাইন দোকান বানানো|ecommerce|ইকমার্স|e commerce|shopify|শপিফাই|woocommerce|উকমার্স|দোকান বানানো|shop builder|পণ্য বিক্রি|sell product","অনলাইন দোকান|online shop|ecommerce|shopify|woocommerce|পণ্য বিক্রি","shopify:172|woocommerce:162|prestashop:140","subcat:business:68|sector:shop:38"],
+["accounting","হিসাব|accounting|অ্যাকাউন্টিং|ইনভয়েস|invoice|বিল বানানো|bill maker|crm|কাস্টমার|customer|ব্যবসার হিসাব|business accounting|বেতন|payroll|মজুত|inventory","হিসাব|accounting|ইনভয়েস|invoice|crm|কাস্টমার|customer|payroll|inventory","","subcat:business:72|sector:bank:30"],
+["dataautomation","ডেটা|data|অটোমেশন|automation|api|ওয়ার্কফ্লো|workflow|zapier|make|n8n|অ্যাপ যুক্ত করা|app integration|ডেটাবেস|database|অ্যানালিটিক্স|analytics|রিপোর্ট|report|স্ক্র্যাপিং|scraping","অটোমেশন|automation|api|ওয়ার্কফ্লো|workflow|database|analytics|রিপোর্ট|report|scraping","zapier:140|make:136|n8n:134|automationanywhere:126","subcat:data:82"],
+["pdf","pdf|পিডিএফ|pdf বানানো|pdf maker|make pdf|ছবি pdf|image to pdf|word pdf|pdf to word|pdf word|word to pdf|pdf convert|পিডিএফ বদলানো|pdf edit|পিডিএফ এডিট|pdf merge|pdf জোড়া|pdf split|pdf ভাগ|ilovepdf|smallpdf","pdf|পিডিএফ","ilovepdf:138|smallpdf:132|pdf24:126|sejda:120|pdfcandy:114|pdf2go:114","subcat:utilities:66|subcat:productivity:34"],
+["fileconvert","ফাইল বদলানো|file convert|converter|কনভার্টার|ফরম্যাট বদলানো|format convert|ছবি বদলানো|image convert|ভিডিও বদলানো|video convert|অডিও বদলানো|audio convert|convertio|cloudconvert","রূপান্তর|বদলানো|convert|converter|ফরম্যাট|format","convertio:138|cloudconvert:134|freeconvert:128|aspose:118","subcat:utilities:68"],
+["compress","ছবি ছোট করা|image compress|compress|কমপ্রেস|ফাইল ছোট করা|file compress|ছবির সাইজ কমানো|resize image|ভিডিও ছোট করা|video compress|tinypng","ছোট করা|compress","","subcat:utilities:62|subcat:image:34"],
+["qrcode","qr code|qr|কিউআর কোড|qr code banano|qr maker|qr generator|বারকোড|barcode","qr|কিউআর|বারকোড|barcode","","subcat:utilities:62"],
+["password","পাসওয়ার্ড|password|পাসওয়ার্ড ম্যানেজার|password manager|পাসওয়ার্ড বানানো|password generator|two factor|2fa|লগইন সুরক্ষা","পাসওয়ার্ড|password|পাসওয়ার্ড ম্যানেজার|password manager","","subcat:utilities:62|sector:emergency:28"],
+["vpn","vpn|ভিপিএন|প্রাইভেসি|privacy|গোপনীয়তা|নিরাপদ ইন্টারনেট|secure internet|nordvpn|proton vpn|surfshark","vpn|ভিপিএন|গোপনীয়|privacy","nordvpn:145|protonvpn:142|surfshark:136|mullvad:128|windscribe:126","subcat:utilities:62"],
+["browser","ব্রাউজার|browser|chrome|ক্রোম|firefox|ফায়ারফক্স|edge|এজ|brave|ব্রেভ|opera|অপেরা|সার্চ ইঞ্জিন|search engine|google search|গুগল সার্চ|duckduckgo|bing","ব্রাউজার|browser|chrome|firefox|edge|brave|opera","","subcat:utilities:66"],
+["maps","মানচিত্র|map|maps|google maps|গুগল ম্যাপ|রাস্তা|road|দিকনির্দেশনা|directions|জায়গা খোঁজা|find place|ট্রাফিক|traffic|লোকেশন|location","মানচিত্র|map|maps|রাস্তা|দিকনির্দেশনা|directions|লোকেশন|location","","subcat:utilities:62|sector:transport:34"],
+["calculator","ক্যালকুলেটর|calculator|গণিত|math|একক রূপান্তর|unit converter|মুদ্রা রূপান্তর|currency converter|সময়|time|তারিখ|date|ক্যালেন্ডার|calendar","ক্যালকুলেটর|calculator|গণিত|math|রূপান্তর|converter|সময়|তারিখ","","subcat:utilities:66"],
+["freetools","ফ্রি টুল|free tool|free tools|ফ্রি ওয়েবসাইট|free website|utility|ইউটিলিটি|কনভার্টার|converter","ফ্রি|free|টুল|tool|কনভার্টার|converter","","subcat:utilities:74"],
+["free","ফ্রি|free|বিনামূল্যে|freemium|ফ্রিমিয়াম|টাকা ছাড়া|no cost","ফ্রি|free|ফ্রিমিয়াম|freemium","",""],
+["apply","আবেদন|apply|application|আবেদন করা|apply online|অনলাইন আবেদন|online application|ফরম|form|আবেদন ফরম|application form","আবেদন|apply|application|ফরম|form","","subcat:eservice:42|sector:job:38|sector:edu:34"],
+["download","ডাউনলোড|download|নামানো|ডাউনলোড করা|download করা|সার্টিফিকেট ডাউনলোড|certificate download|কার্ড ডাউনলোড|card download","ডাউনলোড|download","nid:105|birth:100|surokkha:92|epassport:86|boardresult:82",""],
+["correction","সংশোধন|correction|songshodhon|ঠিক করা|সংশোধনী|তথ্য ঠিক করা|information correction|নাম সংশোধন|name correction|বয়স সংশোধন|age correction","সংশোধন|correction|সংশোধনী","nid:112|birth:105","subcat:eservice:42"],
+["renewal","নবায়ন|renewal|renew|নবায়ন করা|মেয়াদ বাড়ানো|expire|মেয়াদ শেষ|expired","নবায়ন|renewal|renew","epassport:118","subcat:eservice:38"],
+["registration","নিবন্ধন|registration|register|রেজিস্ট্রেশন|নিবন্ধন করা|অ্যাকাউন্ট খোলা|sign up|signup","নিবন্ধন|registration|register|রেজিস্ট্রেশন","","subcat:eservice:42|sector:business:34|sector:probashi:34"],
+["certificate","সনদ|sonod|certificate|সার্টিফিকেট|সনদপত্র|সার্টিফিকেট ডাউনলোড|certificate download|যাচাই|verification|verify","সনদ|certificate|সার্টিফিকেট|যাচাই|verification","birth:132|surokkha:126|bsti:112|boardresult:106","subcat:eservice:42|sector:edu:34|sector:health:30"],
+["licence","লাইসেন্স|licence|license|অনুমতি|permit|ছাড়পত্র|clearance|ট্রেড লাইসেন্স|ড্রাইভিং লাইসেন্স","লাইসেন্স|licence|license|অনুমতি|permit","brta:105","sector:business:42|subcat:city:42"],
+["fee","ফি|fee|চার্জ|charge|খরচ|cost|দাম|price|কত টাকা|how much|ফি কত|fee amount","ফি|fee|চার্জ|charge|খরচ|দাম|price","epassport:92|nid:86|birth:82|brta:82",""],
+["notice","নোটিশ|notice|বিজ্ঞপ্তি|প্রজ্ঞাপন|ঘোষণা|announcement|আপডেট|update","নোটিশ|notice","alljobs:108|bpsc:108|boardresult:92",""],
+["best","সেরা|best|ভালো|good|জনপ্রিয়|popular|top|টপ|সবচেয়ে ভালো|best website|সেরা ওয়েবসাইট","সেরা|best|জনপ্রিয়|popular","",""]
+);
+SEARCH_CONCEPTS.push(
+["seo","seo|এসইও|search engine optimization|গুগলে র‍্যাংক|google ranking|সার্চ র‍্যাংকিং|search ranking|কিওয়ার্ড রিসার্চ|keyword research","seo|এসইও|search engine optimization|কিওয়ার্ড|keyword","","subcat:marketing:72"],
+["ads","বিজ্ঞাপন|ads|advertising|ad campaign|বিজ্ঞাপন দেওয়া|run ads|ফেসবুক বিজ্ঞাপন|facebook ads|meta ads|গুগল বিজ্ঞাপন|google ads","বিজ্ঞাপন|ads|advertising","metabusinesssuite:150|googleads:128|tiktokads:122","subcat:marketing:72"],
+["videoedit","ভিডিও এডিট|video edit|video editor|ভিডিও এডিটর|ভিডিও কাটা|video trim|ক্যাপশন|caption|সাবটাইটেল|subtitle","এডিট|edit|ক্যাপশন|caption|সাবটাইটেল|subtitle","capcut:160","subcat:video:66"],
+["imageedit","ছবি এডিট|image edit|photo edit|ছবি এডিটর|photo editor|ছবি ঠিক করা|photo retouch","ছবি এডিট|image edit|photo edit|এডিট|edit","pixelcut:132|fotor:126|pixlr:122|photopea:120|canva:112","subcat:image:66|subcat:design:42"],
+["domainhosting","ডোমেইন|domain|হোস্টিং|hosting|ডোমেইন কেনা|buy domain|ওয়েব হোস্টিং|web hosting|ডোমেইন হোস্টিং|domain hosting","ডোমেইন|domain|হোস্টিং|hosting","","subcat:coding:64"]
+);
+SEARCH_CONCEPTS.push(
+["livescore","লাইভ স্কোর|live score|স্কোর|score|ম্যাচের স্কোর|match score|লাইভ ম্যাচ|live match","লাইভ স্কোর|live score|স্কোর|score","cricinfo:155|cricbuzz:155","sector:sports:58"]
+);
+var SEARCH_GENERIC_CONCEPTS = {government:1,official:1,bangladesh:1,fee:1,apply:1,download:1,notice:1,free:1,best:1,registration:1,certificate:1,licence:1,ai:1,electronics:1,information:1};
+var SEARCH_BRAND_ALIASES = {
+  fb:"facebook",fesbook:"facebook",facebok:"facebook","face book":"facebook",
+  yt:"youtube",yutube:"youtube",utube:"youtube","you tube":"youtube",
+  insta:"instagram","whats app":"whatsapp","whatsapp messenger":"whatsapp",
+  chatgipiti:"chatgpt","chat gpt":"chatgpt",gipiti:"chatgpt",gpt:"chatgpt",
+  claud:"claude",canba:"canva",capcat:"capcut",sunu:"suno",
+  daraj:"daraz",bikash:"bkash",nogod:"nagad",sohoj:"shohoz",
+  "grameen phone":"grameenphone","gp sim":"grameenphone",
+  chittagong:"চট্টগ্রাম",chattogram:"চট্টগ্রাম",comilla:"কুমিল্লা",cumilla:"কুমিল্লা",
+  barisal:"বরিশাল",barishal:"বরিশাল",jessore:"যশোর",jashore:"যশোর",
+  bogra:"বগুড়া",bogura:"বগুড়া",mymensingh:"ময়মনসিংহ",rajshahi:"রাজশাহী",
+  khulna:"খুলনা",sylhet:"সিলেট",rangpur:"রংপুর",dhaka:"ঢাকা",feni:"ফেনী",
+  chhagalnaiya:"ছাগলনাইয়া",chagalnaiya:"ছাগলনাইয়া",chhagolnaiya:"ছাগলনাইয়া",
+  "গুগল ড্রাইভ":"google drive","গুগল ম্যাপ":"google maps","গুগল ডকস":"google docs",
+  "গুগল শিটস":"google sheets","গুগল ট্রান্সলেট":"google translate","জিমেইল":"gmail"
+};
+var SEARCH_POPULAR_IDS = {nid:1,epassport:1,birth:1,land:1,brta:1,alljobs:1,bdjobs:1,fiverr:1,upwork:1,boardresult:1,bkash:1,nagad:1,daraz:1,chatgpt:1,gemini:1,claude:1,canva:1,capcut:1,suno:1,facebook:1,youtube:1,whatsapp:1,bmet:1,hajj:1,bmd:1,prothomalo:1,bcb:1,e999:1};
+var SEARCH_STOP = {};
+("কী কি কীভাবে কিভাবে কোথায় কোথায় কেন কবে কে কার আমার আমি আমাকে চাই দরকার লাগবে হবে হয় আছে ছিল একটা একটি ও এবং আর না নাকি থেকে জন্য দিয়ে সহ করে করা করতে করবো করুন দেখা দেখতে দেখবো খোঁজা খুঁজতে তৈরি ব্যবহার পাওয়া নেওয়া দেওয়া যাওয়া আসা বলুন জানতে জানা অনলাইন online " +
+ "how to where what which when why who can i me my the a an for of in on at please want need get find show tell make making create creating generate generating " +
+ "kivabe kibhabe kothay ki keno kobe ke amar ami amake chai dorkar lagbe korbo korte kora dekhbo dekbo ache hobe ekta ekti").split(/\s+/).forEach(function(w){ SEARCH_STOP[w]=1; });
+var SEARCH_FORM_MAP = {
+  "বানাতে":"বানানো","বানাবো":"বানানো",
+  "করতে":"করা","করবো":"করা","করুন":"করা","করার":"করা","করে":"করা","করলে":"করা",
+  "দেখতে":"দেখা","দেখবো":"দেখা","দেখুন":"দেখা","দেখলে":"দেখা",
+  "পাঠাতে":"পাঠানো","পাঠাবো":"পাঠানো","পাঠান":"পাঠানো","পাঠিয়ে":"পাঠানো","পাঠিয়ে":"পাঠানো",
+  "শিখতে":"শেখা","শিখবো":"শেখা","শিখা":"শেখা","শিখুন":"শেখা",
+  "পড়তে":"পড়া","পড়বো":"পড়া","পড়ুন":"পড়া","লিখতে":"লেখা","লিখবো":"লেখা","লিখুন":"লেখা",
+  "কিনতে":"কেনা","কিনবো":"কেনা","কিনুন":"কেনা","খুঁজতে":"খোঁজা","খুঁজবো":"খোঁজা","খুঁজুন":"খোঁজা",
+  "যেতে":"যাওয়া","যাবো":"যাওয়া","পেতে":"পাওয়া","পাবো":"পাওয়া","নিতে":"নেওয়া","নেবো":"নেওয়া",
+  "দিতে":"দেওয়া","দেবো":"দেওয়া","জানতে":"জানা","জানবো":"জানা","বলতে":"বলা","বলুন":"বলা",
+  "হজে":"হজ","ওমরাহে":"ওমরাহ","নামাজে":"নামাজ","মসজিদে":"মসজিদ","বাজারে":"বাজার",
+  "স্কুলে":"স্কুল","কলেজে":"কলেজ","অফিসে":"অফিস","হাসপাতালে":"হাসপাতাল",
+  "ব্যাংকে":"ব্যাংক","দোকানে":"দোকান","booking":"booking","booked":"booking",
+  "banate":"banano","banabo":"banano","pathate":"pathano","pathabo":"pathano",
+  "shikhte":"shikha","sikhte":"sikha","porte":"pora","likhte":"lekha","kinte":"kena"
+};
+function searchNorm(s){
+  return String(s == null ? "" : s).normalize("NFC").toLowerCase()
+    .replace(/[০-৯]/g,function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); })
+    .replace(/[\u200c\u200d\u09bc\u0981]/g,"")
+    .replace(/\u0982/g,"\u0999")
+    .replace(/[^a-z0-9\u0980-\u09ff+]+/g," ")
+    .replace(/\s+/g," ").trim();
 }
-function matches(svc, q){
-  if(!q) return true;
-  if(!svc._hay){
-    svc._hay = normText(svc.name+" "+svc.desc+" "+svc.domain+" "+svc.kw+" "
-      +SECTOR_NAME[svc.sector]+" "+(SECTOR_NAME_EN[svc.sector]||"")+" "
-      +(svc.subcat?((SUBCAT_NAME[svc.subcat]||"")+" "+(SUBCAT_NAME_EN[svc.subcat]||"")):""));
+function searchStemToken(tok){
+  if(SEARCH_FORM_MAP[tok]) return SEARCH_FORM_MAP[tok];
+  if(/^[a-z0-9+]+$/.test(tok)){
+    if(tok.length > 4 && /ies$/.test(tok)) tok = tok.slice(0,-3)+"y";
+    else if(tok.length > 6 && /ing$/.test(tok)){
+      tok = tok.slice(0,-3);
+      if(/(.)\1$/.test(tok) && !/[aeiou]/.test(tok.slice(-1))) tok = tok.slice(0,-1);
+    } else if(tok.length > 5 && /ed$/.test(tok)) tok = tok.slice(0,-2);
+    else if(tok.length > 6 && /(er|or)$/.test(tok)) tok = tok.slice(0,-2);
+    if(tok.length > 4 && /(ses|xes|ches|shes)$/.test(tok)) tok = tok.slice(0,-2);
+    else if(tok.length > 3 && /s$/.test(tok) && !/(ss|us|is)$/.test(tok)) tok = tok.slice(0,-1);
+    return tok;
   }
-  var tokens = normText(q).split(/\s+/).filter(Boolean);
-  return tokens.every(function(t){ return svc._hay.indexOf(t) !== -1; });
+  var suffixes = ["গুলোতে","গুলোর","গুলো","গুলা","দেরকে","দের","খানা","সমূহ","বৃন্দ"];
+  for(var i=0;i<suffixes.length;i++){
+    var suf = suffixes[i];
+    if(tok.length > suf.length + 2 && tok.slice(-suf.length) === suf) return tok.slice(0,-suf.length);
+  }
+  var articleSuffixes = ["টাতে","টিকে","টির","টার","টা","টি"];
+  for(var j=0;j<articleSuffixes.length;j++){
+    var asuf = articleSuffixes[j];
+    if(tok.length > asuf.length + 1 && tok.slice(-asuf.length) === asuf){
+      var stem = tok.slice(0,-asuf.length);
+      if(/[ািীেোইআএও]$/.test(stem)) return stem;
+    }
+  }
+  if(tok.length > 5 && tok.slice(-2) === "এর") return tok.slice(0,-2);
+  if(tok.length > 4 && tok.slice(-2) === "তে") return tok.slice(0,-2);
+  if(tok.length > 3 && tok.slice(-1) === "র" && /[ািীুূেো]/.test(tok.slice(-2,-1))) return tok.slice(0,-1);
+  if(tok.length > 4 && tok.slice(-1) === "য" && tok.slice(-2,-1) === "া") return tok.slice(0,-1);
+  if(tok.length > 4 && tok.slice(-1) === "এ") return tok.slice(0,-1);
+  return tok;
+}
+function searchTokens(s, keepStop){
+  var raw = searchNorm(s).split(/\s+/).filter(Boolean);
+  var out = [];
+  raw.forEach(function(tok){
+    tok = searchStemToken(tok);
+    if(!tok) return;
+    if(!keepStop && SEARCH_STOP[tok]) return;
+    out.push(tok);
+  });
+  return out;
+}
+function searchPhraseKey(s){ return searchTokens(s).join(" "); }
+function searchCanonToken(tok){
+  var c = tok;
+  if(/^[a-z0-9+]+$/.test(c)){
+    c = c.replace(/ph/g,"f").replace(/v/g,"b").replace(/z/g,"j").replace(/q/g,"k")
+      .replace(/x/g,"ks").replace(/chh/g,"ch").replace(/sh/g,"s")
+      .replace(/ee/g,"i").replace(/oo/g,"u").replace(/ou/g,"o")
+      .replace(/(.)\1+/g,"$1");
+    if(c.length > 3) c = c.replace(/y/g,"i");
+    if(c.length > 4 && c.slice(-1) === "h") c = c.slice(0,-1);
+  } else {
+    c = c.replace(/শ|ষ/g,"স").replace(/ণ/g,"ন").replace(/ঈ/g,"ই").replace(/ঊ/g,"উ")
+      .replace(/ী/g,"ি").replace(/ূ/g,"ু").replace(/ৈ/g,"ে").replace(/ৌ/g,"ো")
+      .replace(/ঐ/g,"এ").replace(/ঔ/g,"ও");
+  }
+  return c;
+}
+function searchAddToken(map, tok, weight, variants){
+  if(!tok || tok.length < 2 && !/[0-9]/.test(tok)) return;
+  if(!map[tok] || map[tok] < weight) map[tok] = weight;
+  if(variants){
+    var canon = searchCanonToken(tok);
+    if(canon !== tok && canon.length >= 4){
+      var w = Math.max(18, weight - 10);
+      if(!map[canon] || map[canon] < w) map[canon] = w;
+    }
+  }
+}
+function searchAddTokens(map, tokens, weight, joins, variants){
+  tokens.forEach(function(tok){ searchAddToken(map, tok, weight, variants); });
+  if(joins){
+    for(var i=0;i+1<tokens.length;i++){
+      var joined = tokens[i] + tokens[i+1];
+      if(joined.length >= 4 && joined.length <= 30)
+        searchAddToken(map, joined, Math.max(24, weight - 16), variants);
+    }
+  }
+}
+function searchSplitParts(text){
+  return String(text || "")
+    .replace(/([a-z])([A-Z])/g,"$1 $2")
+    .replace(/([A-Za-z])([0-9])/g,"$1 $2")
+    .replace(/([0-9])([A-Za-z])/g,"$1 $2");
+}
+function searchPackWeights(parts){
+  var map = {};
+  parts.forEach(function(part){
+    searchAddTokens(map, searchTokens(part[0]), part[1], false, true);
+  });
+  return map;
+}
+var SEARCH_SECTOR_TOKEN_WEIGHTS = {};
+SECTORS.forEach(function(sec){
+  SEARCH_SECTOR_TOKEN_WEIGHTS[sec.id] = searchPackWeights([
+    [sec.name + " " + (SECTOR_NAME_EN[sec.id] || ""), 42],
+    [SEARCH_SECTOR_KW[sec.id] || "", 30]
+  ]);
+});
+var SEARCH_SUBCAT_TOKEN_WEIGHTS = {};
+Object.keys(SUBCAT_NAME).forEach(function(id){
+  SEARCH_SUBCAT_TOKEN_WEIGHTS[id] = searchPackWeights([
+    [SUBCAT_NAME[id] + " " + (SUBCAT_NAME_EN[id] || ""), 46],
+    [SEARCH_SUBCAT_KW[id] || "", 38]
+  ]);
+});
+var SEARCH_ALIAS_TO_CONCEPTS = {};
+var SEARCH_PHRASE_TO_CONCEPTS = {};
+var SEARCH_ALIAS_DISPLAY = {};
+var SEARCH_ALIAS_KEYS = [];
+var SEARCH_CONCEPT_BY_ID = {};
+var SEARCH_HIT_TOKEN_TO_CONCEPTS = {};
+var SEARCH_HIT_PHRASE_BY_FIRST = {};
+var SEARCH_ID_BOOSTS = {};
+var SEARCH_SECTOR_BOOSTS = {};
+var SEARCH_SUBCAT_BOOSTS = {};
+var SEARCH_KEYWORD_SET = {};
+SEARCH_CONCEPTS.forEach(function(concept){
+  SEARCH_CONCEPT_BY_ID[concept[0]] = concept;
+  concept[1].split("|").forEach(function(alias){
+    var key = searchPhraseKey(alias);
+    if(!key) return;
+    SEARCH_KEYWORD_SET[key] = 1;
+    if(!SEARCH_ALIAS_DISPLAY[key]){
+      SEARCH_ALIAS_DISPLAY[key] = alias.trim();
+      SEARCH_ALIAS_KEYS.push(key);
+    }
+    var map = key.indexOf(" ") === -1 ? SEARCH_ALIAS_TO_CONCEPTS : SEARCH_PHRASE_TO_CONCEPTS;
+    if(!map[key]) map[key] = [];
+    if(map[key].indexOf(concept[0]) === -1) map[key].push(concept[0]);
+    key.split(/\s+/).forEach(function(tok){ SEARCH_KEYWORD_SET[tok] = 1; });
+  });
+  concept[2].split("|").forEach(function(hit){
+    var key = searchPhraseKey(hit);
+    if(!key) return;
+    if(key.indexOf(" ") === -1){
+      [key, searchCanonToken(key)].forEach(function(tok){
+        if(!SEARCH_HIT_TOKEN_TO_CONCEPTS[tok]) SEARCH_HIT_TOKEN_TO_CONCEPTS[tok] = [];
+        if(SEARCH_HIT_TOKEN_TO_CONCEPTS[tok].indexOf(concept[0]) === -1)
+          SEARCH_HIT_TOKEN_TO_CONCEPTS[tok].push(concept[0]);
+      });
+    } else {
+      var first = key.split(/\s+/)[0];
+      if(!SEARCH_HIT_PHRASE_BY_FIRST[first]) SEARCH_HIT_PHRASE_BY_FIRST[first] = [];
+      SEARCH_HIT_PHRASE_BY_FIRST[first].push({key:key, concept:concept[0]});
+    }
+  });
+  if(concept[3]){
+    concept[3].split("|").forEach(function(pair){
+      var bits = pair.split(":");
+      if(!SEARCH_ID_BOOSTS[bits[0]]) SEARCH_ID_BOOSTS[bits[0]] = [];
+      SEARCH_ID_BOOSTS[bits[0]].push([concept[0], parseInt(bits[1],10) || 100]);
+    });
+  }
+  if(concept[4]){
+    concept[4].split("|").forEach(function(target){
+      var bits = target.split(":");
+      var map = bits[0] === "sector" ? SEARCH_SECTOR_BOOSTS : SEARCH_SUBCAT_BOOSTS;
+      if(!map[bits[1]]) map[bits[1]] = [];
+      map[bits[1]].push([concept[0], parseInt(bits[2],10) || 45]);
+    });
+  }
+});
+Object.keys(SEARCH_BRAND_ALIASES).forEach(function(alias){
+  SEARCH_KEYWORD_SET[searchPhraseKey(alias)] = 1;
+});
+function searchConceptStrengthFromWeight(weight){
+  if(weight >= 88) return 118;
+  if(weight >= 75) return 105;
+  if(weight >= 60) return 92;
+  if(weight >= 45) return 72;
+  if(weight >= 35) return 55;
+  return 42;
+}
+var SEARCH_TOKEN_DF = {};
+var SEARCH_CONCEPT_DF = {};
+var SEARCH_VOCAB = [];
+var SEARCH_VOCAB_BY_FIRST = {};
+var SEARCH_KEYWORD_COUNT = 0;
+(function buildSearchIndex(){
+  var sectorCounts = {}, subcatCounts = {}, slugCounts = {};
+  SERVICES.forEach(function(svc){
+    var slug = svc.name.toLowerCase().replace(/[^a-z0-9]+/g,"");
+    if(slug) slugCounts[slug] = (slugCounts[slug] || 0) + 1;
+  });
+  SERVICES.forEach(function(svc, idx){
+    svc._searchIndex = idx;
+    svc._slug = svc.name.toLowerCase().replace(/[^a-z0-9]+/g,"");
+    if(slugCounts[svc._slug] > 1) svc._slug = "";
+    svc._tokens = {};
+    svc._concepts = {};
+    sectorCounts[svc.sector] = (sectorCounts[svc.sector] || 0) + 1;
+    if(svc.subcat) subcatCounts[svc.subcat] = (subcatCounts[svc.subcat] || 0) + 1;
+
+    var direct = {};
+    var nameTokens = searchTokens(searchSplitParts(svc.name));
+    var descTokens = searchTokens(svc.desc || "");
+    var kwTokens = searchTokens(svc.kw || "");
+    var domainTokens = searchTokens(searchSplitParts(svc.domain));
+    var idTokens = searchTokens(searchSplitParts(svc.id));
+    searchAddTokens(svc._tokens, nameTokens, 92, true, true);
+    searchAddTokens(direct, nameTokens, 92, true, true);
+    searchAddTokens(svc._tokens, descTokens, 48, false, false);
+    searchAddTokens(direct, descTokens, 48, false, false);
+    searchAddTokens(svc._tokens, kwTokens, 68, false, true);
+    searchAddTokens(svc._tokens, domainTokens, 86, true, true);
+    searchAddTokens(direct, domainTokens, 86, true, true);
+    searchAddTokens(svc._tokens, idTokens, 90, true, true);
+    searchAddTokens(direct, idTokens, 90, true, true);
+    if(svc.price){
+      var priceTokens = searchTokens(svc.price + " " + (PRICE_NAME_EN[svc.price] || ""));
+      searchAddTokens(svc._tokens, priceTokens, 58, false, false);
+      searchAddTokens(direct, priceTokens, 58, false, false);
+    }
+    svc._sectorTokens = SEARCH_SECTOR_TOKEN_WEIGHTS[svc.sector] || {};
+    svc._subcatTokens = svc.subcat ? (SEARCH_SUBCAT_TOKEN_WEIGHTS[svc.subcat] || {}) : {};
+    svc._nameKey = nameTokens.join(" ");
+    svc._descKey = descTokens.join(" ");
+    svc._nameCompact = nameTokens.join("");
+    svc._domainCompact = searchNorm(svc.domain).replace(/\s+/g,"");
+    svc._idCompact = searchNorm(svc.id).replace(/\s+/g,"");
+    [svc._nameCompact, svc._domainCompact, svc._idCompact].forEach(function(tok){
+      searchAddToken(svc._tokens, tok, 98, true);
+      searchAddToken(direct, tok, 98, true);
+    });
+    if(svc.phone){
+      searchAddToken(svc._tokens, searchNorm(svc.phone), 108, false);
+      searchAddToken(direct, searchNorm(svc.phone), 108, false);
+    }
+
+    function tag(conceptId, strength){
+      if(!svc._concepts[conceptId] || svc._concepts[conceptId] < strength)
+        svc._concepts[conceptId] = strength;
+    }
+    Object.keys(direct).forEach(function(tok){
+      var concepts = SEARCH_HIT_TOKEN_TO_CONCEPTS[tok];
+      if(concepts){
+        var strength = searchConceptStrengthFromWeight(direct[tok]);
+        concepts.forEach(function(conceptId){ tag(conceptId, strength); });
+      }
+      var phrases = SEARCH_HIT_PHRASE_BY_FIRST[tok];
+      if(phrases){
+        phrases.forEach(function(hit){
+          var padded = " " + hit.key + " ";
+          if((" " + svc._nameKey + " ").indexOf(padded) !== -1) tag(hit.concept, 126);
+          else if((" " + svc._descKey + " ").indexOf(padded) !== -1) tag(hit.concept, 96);
+        });
+      }
+    });
+    (SEARCH_ID_BOOSTS[svc.id] || []).forEach(function(boost){ tag(boost[0], boost[1]); });
+    if(svc._slug && svc._slug !== svc.id)
+      (SEARCH_ID_BOOSTS[svc._slug] || []).forEach(function(boost){ tag(boost[0], boost[1]); });
+    (SEARCH_SECTOR_BOOSTS[svc.sector] || []).forEach(function(boost){ tag(boost[0], boost[1]); });
+    if(svc.subcat) (SEARCH_SUBCAT_BOOSTS[svc.subcat] || []).forEach(function(boost){ tag(boost[0], boost[1]); });
+    if(svc.price === "ফ্রি") tag("free", 88);
+    else if(svc.price === "ফ্রিমিয়াম") tag("free", 70);
+    if(svc.domain.indexOf(".gov.bd") !== -1){
+      tag("official", 92); tag("government", 72); tag("bangladesh", 66);
+    }
+    if(svc.top) tag("best", 96);
+    if((SEARCH_POPULAR_IDS[svc.id] || SEARCH_POPULAR_IDS[svc._slug])) tag("best", 82);
+
+    Object.keys(svc._tokens).forEach(function(tok){
+      SEARCH_TOKEN_DF[tok] = (SEARCH_TOKEN_DF[tok] || 0) + 1;
+      SEARCH_KEYWORD_SET[tok] = 1;
+    });
+    Object.keys(svc._concepts).forEach(function(conceptId){
+      SEARCH_CONCEPT_DF[conceptId] = (SEARCH_CONCEPT_DF[conceptId] || 0) + 1;
+    });
+  });
+  Object.keys(SEARCH_SECTOR_TOKEN_WEIGHTS).forEach(function(sector){
+    Object.keys(SEARCH_SECTOR_TOKEN_WEIGHTS[sector]).forEach(function(tok){
+      SEARCH_TOKEN_DF[tok] = (SEARCH_TOKEN_DF[tok] || 0) + (sectorCounts[sector] || 0);
+      SEARCH_KEYWORD_SET[tok] = 1;
+    });
+  });
+  Object.keys(SEARCH_SUBCAT_TOKEN_WEIGHTS).forEach(function(subcat){
+    Object.keys(SEARCH_SUBCAT_TOKEN_WEIGHTS[subcat]).forEach(function(tok){
+      SEARCH_TOKEN_DF[tok] = (SEARCH_TOKEN_DF[tok] || 0) + (subcatCounts[subcat] || 0);
+      SEARCH_KEYWORD_SET[tok] = 1;
+    });
+  });
+  SEARCH_VOCAB = Object.keys(SEARCH_TOKEN_DF);
+  SEARCH_VOCAB.forEach(function(tok){
+    var first = Array.from(tok)[0];
+    if(!SEARCH_VOCAB_BY_FIRST[first]) SEARCH_VOCAB_BY_FIRST[first] = [];
+    SEARCH_VOCAB_BY_FIRST[first].push(tok);
+  });
+  SEARCH_KEYWORD_COUNT = Object.keys(SEARCH_KEYWORD_SET).length;
+})();
+function searchSpecificity(df){
+  if(!df) return 1.18;
+  if(df <= 3) return 1.36;
+  if(df <= 10) return 1.24;
+  if(df <= 30) return 1.13;
+  if(df <= 100) return 1;
+  if(df <= 300) return .88;
+  if(df <= 800) return .72;
+  return .58;
+}
+function searchEditDistance(a, b, limit){
+  var aa = Array.from(a), bb = Array.from(b);
+  if(Math.abs(aa.length - bb.length) > limit) return limit + 1;
+  var prev = [], cur = [], i, j;
+  for(j=0;j<=bb.length;j++) prev[j] = j;
+  for(i=1;i<=aa.length;i++){
+    cur[0] = i;
+    var rowMin = cur[0];
+    for(j=1;j<=bb.length;j++){
+      var cost = aa[i-1] === bb[j-1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + cost);
+      if(i > 1 && j > 1 && aa[i-1] === bb[j-2] && aa[i-2] === bb[j-1])
+        cur[j] = Math.min(cur[j], prev[j-2] + 1);
+      if(cur[j] < rowMin) rowMin = cur[j];
+    }
+    if(rowMin > limit) return limit + 1;
+    var tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[bb.length];
+}
+var SEARCH_CANDIDATE_CACHE = {};
+function searchLiteralCandidates(tok){
+  if(SEARCH_CANDIDATE_CACHE[tok]) return SEARCH_CANDIDATE_CACHE[tok];
+  var found = {};
+  found[tok] = 1;
+  var canon = searchCanonToken(tok);
+  if(canon !== tok) found[canon] = .94;
+  if(tok.length >= 3){
+    var first = Array.from(tok)[0], canonFirst = Array.from(canon)[0];
+    var fuzzyLimit = tok.length >= 7 ? 2 : 1;
+    var sameFirst = (SEARCH_VOCAB_BY_FIRST[first] || []).concat(
+      canonFirst !== first ? (SEARCH_VOCAB_BY_FIRST[canonFirst] || []) : []);
+    sameFirst.forEach(function(v){
+      if(v === tok || v === canon) return;
+      var factor = 0;
+      if(v.indexOf(tok) === 0 && v.length - tok.length <= 6)
+        factor = Math.max(.62, .8 - Math.min(.18, (v.length - tok.length) * .02));
+      else if(tok.length >= 5 && v.length >= 4 && tok.indexOf(v) === 0) factor = .68;
+      else if(tok.length >= 4 && Math.abs(Array.from(v).length - Array.from(tok).length) <= fuzzyLimit){
+        var dist = searchEditDistance(tok, v, fuzzyLimit);
+        if(dist <= fuzzyLimit) factor = dist === 1 ? .52 : .42;
+      }
+      if(factor && (!found[v] || found[v] < factor)) found[v] = factor;
+    });
+    if(tok.length >= 4){
+      for(var i=0;i<SEARCH_VOCAB.length;i++){
+        var v = SEARCH_VOCAB[i];
+        if(v.length > tok.length + 4 || v.indexOf(tok) === -1) continue;
+        if(!found[v] || found[v] < .58) found[v] = .58;
+      }
+    }
+  }
+  var entries = Object.keys(found).map(function(candidate){
+    return {token:candidate, factor:found[candidate], df:SEARCH_TOKEN_DF[candidate] || 0};
+  }).sort(function(a,b){
+    return (b.factor - a.factor) || (a.df - b.df) || (a.token.length - b.token.length);
+  }).slice(0,36);
+  var candidates = {};
+  entries.forEach(function(entry){ candidates[entry.token] = entry.factor; });
+  SEARCH_CANDIDATE_CACHE[tok] = candidates;
+  return candidates;
+}
+function searchParseQuery(q){
+  var tokens = searchTokens(q, true);
+  var replaced = [], i, len;
+  for(i=0;i<tokens.length;){
+    var matched = false;
+    for(len=Math.min(3, tokens.length-i); len>=1; len--){
+      var phrase = tokens.slice(i,i+len).join(" ");
+      if(SEARCH_BRAND_ALIASES[phrase]){
+        searchTokens(SEARCH_BRAND_ALIASES[phrase], true).forEach(function(tok){ replaced.push(tok); });
+        i += len; matched = true; break;
+      }
+    }
+    if(!matched){ replaced.push(tokens[i]); i++; }
+  }
+  tokens = replaced.filter(function(tok){ return !SEARCH_STOP[tok]; });
+  var units = [], seen = {};
+  for(i=0;i<tokens.length;){
+    var conceptIds = null, used = 1;
+    for(len=Math.min(4, tokens.length-i); len>=2; len--){
+      var key = tokens.slice(i,i+len).join(" ");
+      if(SEARCH_PHRASE_TO_CONCEPTS[key]){
+        conceptIds = SEARCH_PHRASE_TO_CONCEPTS[key]; used = len; break;
+      }
+    }
+    if(!conceptIds && SEARCH_ALIAS_TO_CONCEPTS[tokens[i]])
+      conceptIds = SEARCH_ALIAS_TO_CONCEPTS[tokens[i]];
+    if(conceptIds){
+      var unitKey = "c:" + conceptIds.slice().sort().join(",");
+      if(!seen[unitKey]){
+        seen[unitKey] = 1;
+        units.push({type:"concept", concepts:conceptIds.slice(), tokens:tokens.slice(i,i+used),
+          generic:conceptIds.every(function(id){ return SEARCH_GENERIC_CONCEPTS[id]; })});
+      }
+      i += used;
+    } else {
+      var tok = tokens[i];
+      if(!seen["t:" + tok]){
+        seen["t:" + tok] = 1;
+        units.push({type:"token", token:tok, candidates:searchLiteralCandidates(tok),
+          generic:(SEARCH_TOKEN_DF[tok] || 0) > 700});
+      }
+      i++;
+    }
+  }
+  return {tokens:tokens, units:units, key:tokens.join(" "), compact:tokens.join("")};
+}
+function searchScoreService(svc, parsed){
+  var score = 0, strengthTotal = 0, matched = 0, specificMatched = 0;
+  parsed.units.forEach(function(unit){
+    var unitScore = 0, unitStrength = 0;
+    if(unit.type === "concept"){
+      var strengths = unit.concepts.map(function(id){
+        return {id:id, strength:svc._concepts[id] || 0, df:SEARCH_CONCEPT_DF[id] || 0};
+      }).filter(function(x){ return x.strength > 0; })
+        .sort(function(a,b){ return b.strength - a.strength; });
+      if(strengths.length){
+        unitStrength = strengths[0].strength;
+        unitScore = strengths[0].strength * searchSpecificity(strengths[0].df);
+        for(var i=1;i<strengths.length;i++) unitScore += strengths[i].strength * .14;
+        if(unit.concepts.indexOf("free") !== -1){
+          if(svc.price === "ফ্রি") unitScore += 28;
+          else if(svc.price === "ফ্রিমিয়াম") unitScore += 18;
+          else if(svc.price === "পেইড") unitScore -= 20;
+          if(svc.top) unitScore += 30;
+          if((SEARCH_POPULAR_IDS[svc.id] || SEARCH_POPULAR_IDS[svc._slug])) unitScore += 22;
+        }
+        if(unit.concepts.indexOf("official") !== -1 && svc.domain.indexOf(".gov.bd") !== -1) unitScore += 42;
+        if(unit.tokens && unit.tokens.length){
+          var literalBonus = 0;
+          unit.tokens.forEach(function(tok){
+            var w = svc._tokens[tok] || 0;
+            if(unit.tokens.length > 1 || w >= 86) literalBonus += w * .65;
+          });
+          unitScore += Math.min(130, literalBonus);
+        }
+        if(unit.concepts.indexOf("best") !== -1){
+          if(svc.top) unitScore += 46;
+          if((SEARCH_POPULAR_IDS[svc.id] || SEARCH_POPULAR_IDS[svc._slug])) unitScore += 24;
+        }
+      }
+    } else {
+      var best = 0;
+      Object.keys(unit.candidates).forEach(function(candidate){
+        var weight = Math.max(svc._tokens[candidate] || 0,
+          svc._sectorTokens[candidate] || 0, svc._subcatTokens[candidate] || 0);
+        if(weight) best = Math.max(best, weight * unit.candidates[candidate]);
+      });
+      if(best){
+        unitStrength = best;
+        unitScore = best * searchSpecificity(SEARCH_TOKEN_DF[unit.token] || 0);
+      }
+    }
+    if(unitScore > 0){
+      matched++;
+      strengthTotal += unitStrength;
+      if(!unit.generic) specificMatched++;
+      score += unitScore;
+    }
+  });
+  if(!matched) return {score:0, strength:0, matched:0, specificMatched:0};
+  if(parsed.key && parsed.key.indexOf(" ") !== -1){
+    var padded = " " + parsed.key + " ";
+    if((" " + svc._nameKey + " ").indexOf(padded) !== -1) score += 170;
+    else if((" " + svc._descKey + " ").indexOf(padded) !== -1) score += 45;
+  }
+  if(parsed.compact && (parsed.compact === svc._nameCompact ||
+      parsed.compact === svc._domainCompact || parsed.compact === svc._idCompact)) score += 260;
+  score += matched * 28;
+  if(matched === parsed.units.length) score += 72;
+  if(svc.top) score += 12;
+  if((SEARCH_POPULAR_IDS[svc.id] || SEARCH_POPULAR_IDS[svc._slug])) score += 7;
+  return {score:score, strength:strengthTotal, matched:matched, specificMatched:specificMatched};
+}
+function searchServices(list, q){
+  var parsed = searchParseQuery(q);
+  if(!parsed.units.length){
+    var raw = searchNorm(q);
+    if(/(^|\s)(online|service|services|সেবা|ওয়েবসাইট|website|websites)(\s|$)/.test(raw)){
+      return list.slice().sort(function(a,b){
+        return (b.top - a.top) ||
+          (((SEARCH_POPULAR_IDS[b.id] || SEARCH_POPULAR_IDS[b._slug]) ? 1 : 0) - ((SEARCH_POPULAR_IDS[a.id] || SEARCH_POPULAR_IDS[a._slug]) ? 1 : 0)) ||
+          (a._searchIndex - b._searchIndex);
+      });
+    }
+    return [];
+  }
+  var hasSpecific = parsed.units.some(function(unit){ return !unit.generic; });
+  return list.map(function(svc){
+    var result = searchScoreService(svc, parsed);
+    return {svc:svc, score:result.score, strength:result.strength,
+      matched:result.matched, specificMatched:result.specificMatched};
+  }).filter(function(x){
+    if(!x.matched) return false;
+    if(parsed.units.length === 1){
+      var only = parsed.units[0];
+      if(only.generic && only.type === "concept" &&
+         only.concepts.some(function(id){
+           return id === "notice" || id === "official" || id === "information";
+         })) return x.strength >= 92;
+      return x.strength >= 36;
+    }
+    if(hasSpecific && !x.specificMatched && x.matched < parsed.units.length) return false;
+    return x.strength >= 58 || (x.matched === parsed.units.length && x.strength >= 48);
+  }).sort(function(a,b){
+    return (b.score - a.score) || (b.matched - a.matched) ||
+      (b.svc.top - a.svc.top) || (a.svc._searchIndex - b.svc._searchIndex);
+  }).map(function(x){ return x.svc; });
+}
+function searchSuggestions(q){
+  var tokens = searchTokens(q);
+  var found = [], seen = {};
+  function add(text){
+    text = String(text || "").trim();
+    var key = searchPhraseKey(text);
+    if(!text || !key || seen[key] || key === searchPhraseKey(q)) return;
+    seen[key] = 1; found.push(text);
+  }
+  tokens.forEach(function(tok){
+    SEARCH_ALIAS_KEYS.forEach(function(key){
+      if(key.length >= 3 && (key.indexOf(tok) !== -1 || tok.indexOf(key) !== -1))
+        add(SEARCH_ALIAS_DISPLAY[key]);
+    });
+    var close = [];
+    (SEARCH_VOCAB_BY_FIRST[Array.from(tok)[0]] || []).forEach(function(v){
+      if(v === tok) return;
+      if(v.length < 4 || (SEARCH_TOKEN_DF[v] || 0) < 2) return;
+      var dist = searchEditDistance(tok, v, 2);
+      if(dist <= (tok.length <= 5 ? 1 : 2) || v.indexOf(tok) === 0)
+        close.push({v:v, dist:dist, df:SEARCH_TOKEN_DF[v] || 0});
+    });
+    close.sort(function(a,b){ return a.dist - b.dist || b.df - a.df || a.v.length - b.v.length; });
+    close.slice(0,4).forEach(function(x){ add(x.v); });
+  });
+  var fallback = LANG === "en"
+    ? ["Passport","NID correction","Government jobs","AI image maker","Send money","Results"]
+    : ["পাসপোর্ট","NID সংশোধন","সরকারি চাকরি","ছবি বানানো","টাকা পাঠানো","রেজাল্ট"];
+  fallback.forEach(add);
+  return found.slice(0,6);
 }
 function filtered(){
   var list = SERVICES.filter(function(s){
     if(state.sector && s.sector !== state.sector) return false;
     if((state.sector === "gov" || state.sector === "tech") && state.subcat && s.subcat !== state.subcat) return false;
     if(state.favOnly && !favorites[s.id]) return false;
-    return matches(s, state.q);
+    return true;
   });
-  if(state.q){
-    var tokens = normText(state.q).split(/\s+/).filter(Boolean);
-    list = list.map(function(s,i){
-      var name = normText(s.name);
-      var score = tokens.reduce(function(a,t){ return a + (name.indexOf(t)!==-1?2:0); },0);
-      return {s:s,i:i,score:score};
-    }).sort(function(a,b){ return b.score-a.score || a.i-b.i; })
-      .map(function(x){ return x.s; });
-  }
+  if(state.q) return searchServices(list, state.q);
   return list;
 }
 
@@ -1440,18 +2299,28 @@ function renderSubChips(){
 }
 
 function renderList(){
+  document.body.classList.toggle("searching", !!state.q);
   renderSubChips();
   var list = filtered();
   var title = t("listAll");
-  if(state.favOnly) title = t("listFav");
-  else if(state.q) title = t("searchResults",{q:state.q});
+  if(state.q) title = t("searchResults",{q:state.q});
+  else if(state.favOnly) title = t("listFav");
   else if(state.sector) title = sectorName(state.sector)
     + (state.subcat && SUBCAT_NAME[state.subcat] ? " — "+subcatName(state.subcat) : "");
   $("listTitle").textContent = title;
-  $("listSub").textContent = t("found",{n:numFmt(list.length)});
+  var sub = t("found",{n:numFmt(list.length)});
+  if(state.q && state.sector) sub += " · " + sectorName(state.sector)
+    + (state.subcat && SUBCAT_NAME[state.subcat] ? " — "+subcatName(state.subcat) : "");
+  if(state.q && state.favOnly) sub += " · " + t("listFav");
+  $("listSub").textContent = sub;
   var slice = list.slice(0, state.shown);
   $("cards").innerHTML = slice.map(svcCard).join("");
   $("empty").hidden = list.length !== 0;
+  $("emptySuggestions").innerHTML = (list.length === 0 && state.q)
+    ? searchSuggestions(state.q).map(function(suggestion){
+        return '<button class="suggestion-chip" data-chip="'+esc(suggestion)+'">'+esc(suggestion)+'</button>';
+      }).join("")
+    : "";
   var more = $("moreBtn");
   if(list.length > state.shown){
     more.hidden = false;
@@ -1712,8 +2581,11 @@ document.addEventListener("click", function(e){
   }
   var chip = e.target.closest("[data-chip]");
   if(chip){
+    state.sector = null; state.subcat = null; state.favOnly = false;
+    $("favToggle").setAttribute("aria-pressed","false");
     $("q").value = chip.getAttribute("data-chip");
     $("q").dispatchEvent(new Event("input",{bubbles:true}));
+    renderTiles();
     $("listSection").scrollIntoView({behavior:"smooth",block:"start"});
     return;
   }
@@ -1734,6 +2606,13 @@ $("q").addEventListener("input", function(){
   state.q = this.value.trim();
   state.shown = 24;
   $("searchbox").classList.toggle("has-q", !!state.q);
+  if(state.q && (state.sector || state.subcat || state.favOnly)){
+    /* search always looks through every service, not just a sector
+       or the favourites list picked earlier */
+    state.sector = null; state.subcat = null; state.favOnly = false;
+    $("favToggle").setAttribute("aria-pressed","false");
+    renderTiles();
+  }
   renderTop(); renderList();
 });
 $("clearQ").addEventListener("click", function(){
