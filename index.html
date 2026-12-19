@@ -192,6 +192,50 @@
   .note{background:var(--green-soft);border-radius:14px;padding:13px 16px;font-size:15px;margin-top:14px}
   .warn{background:var(--red-soft);border-radius:14px;padding:13px 16px;font-size:15px;margin-top:12px}
   .warn b{color:var(--red)}
+
+  /* report / feedback */
+  .report-btn{font-size:13px;font-weight:600;color:var(--red);padding:4px 8px;border-radius:999px;min-height:36px}
+  .report-btn:active{background:var(--red-soft)}
+  .sheet-report{width:100%;margin-top:16px;border:1.5px solid var(--red);color:var(--red);
+    background:var(--red-soft);font-weight:700;padding:13px 18px;border-radius:15px;font-size:16px}
+  .feedback-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .feedback-card h2{margin:0 0 6px;font-size:22px}
+  .feedback-card p{margin:0 0 6px;color:var(--muted)}
+  .feedback-card .promise{color:var(--ink);font-weight:600}
+  .feedback-btn{margin-top:12px;background:var(--red);color:#fff;font-weight:700;
+    padding:13px 24px;border-radius:14px;font-size:16.5px}
+  footer .footer-report{color:var(--red);font-weight:700;padding:6px 4px;min-height:40px;font-size:15px}
+  #reportBackdrop{z-index:60}
+  #reportSheet{z-index:61}
+  .report-site{background:var(--green-soft);border-radius:14px;padding:12px 16px;margin-bottom:6px}
+  .report-site .rname{font-weight:700;font-size:17px;line-height:1.35}
+  .report-site .rurl{color:var(--muted);font-size:13.5px;direction:ltr;unicode-bidi:embed;word-break:break-all}
+  .rlabel{display:block;font-weight:700;margin:16px 0 8px;font-size:16px}
+  .rlabel .opt{color:var(--muted);font-weight:500;font-size:13.5px}
+  .reason-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .reason-chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+    padding:9px 16px;font-size:15px;font-weight:600;min-height:42px}
+  .reason-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  @media (prefers-color-scheme: dark){
+    .reason-chip[aria-pressed="true"]{color:#2a0d10}
+    .feedback-btn{color:#2a0d10}
+  }
+  .rinput,.rtext{width:100%;border:1.5px solid var(--line);border-radius:13px;background:var(--card);
+    color:var(--ink);font:inherit;font-size:16px;padding:11px 14px;outline:none}
+  .rinput:focus,.rtext:focus{border-color:var(--green)}
+  .rtext{min-height:84px;resize:vertical}
+  .rhint{display:none;color:var(--red);font-weight:600;font-size:14.5px;margin-top:8px}
+  .rhint.show{display:block}
+  .rpromise{background:var(--green-soft);border-radius:14px;padding:13px 16px;font-size:15px;margin-top:18px}
+  .r-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .r-send{flex:1;min-width:190px;background:var(--green);color:#fff;font-weight:700;font-size:17px;
+    text-align:center;text-decoration:none;padding:14px 18px;border-radius:15px;
+    display:flex;align-items:center;justify-content:center;min-height:52px}
+  .r-copy{border:1.5px solid var(--green);color:var(--green);background:var(--card);
+    font-weight:700;padding:12px 20px;border-radius:15px;font-size:16px}
+  .r-note{color:var(--muted);font-size:13.5px;margin-top:12px}
+  .r-copied{display:none;color:var(--green);font-weight:700;margin-top:10px}
+  .r-copied.show{display:block}
 </style>
 </head>
 <body>
@@ -286,9 +330,19 @@
     </div>
   </section>
 
+  <section aria-label="সমস্যা জানান">
+    <div class="feedback-card">
+      <h2>কোনো ওয়েবসাইটে সমস্যা পেয়েছেন?</h2>
+      <p>কোনো সাইট নকল মনে হলে, কাজ না করলে বা ভুল তথ্য/লিংক থাকলে আমাকে জানান। প্রতিটি সেবার কার্ডে ও বিস্তারিত পেজে “⚠️ সমস্যা জানান” বোতাম আছে — অথবা এখান থেকে সরাসরি জানান।</p>
+      <p class="promise">আপনার রিপোর্ট পেয়ে যাচাই করে ভুল/নকল হলে সরিয়ে দেব, আসলটা পেলে যোগ করে দেব। — Abdul Ahad</p>
+      <button class="feedback-btn" data-report-general>⚠️ সমস্যা / মতামত জানান</button>
+    </div>
+  </section>
+
   <footer>
     <div class="fcredit">তৈরি করেছেন <b>Abdul Ahad</b> <span class="demo-badge">ডেমো সংস্করণ</span></div>
     <p>“সব সেবা” একটি স্বাধীন ডিরেক্টরি — এটি সরকারি ওয়েবসাইট নয়। এখানে কোনো আবেদন নেওয়া হয় না, কোনো টাকাও নেওয়া হয় না। আবেদন, ফি আর কাগজপত্রের সব কাজ শুধু সংশ্লিষ্ট অফিসিয়াল সাইটেই করুন; ফি ও নিয়ম বদলাতে পারে, তাই আবেদনের আগে অফিসিয়াল সাইটে যাচাই করে নিন।</p>
+    <p><button class="footer-report" data-report-general>⚠️ সমস্যা / মতামত জানান</button></p>
   </footer>
 </main>
 
@@ -297,6 +351,45 @@
   <div class="grab"></div>
   <button class="close" id="sheetClose" aria-label="বন্ধ করুন">✕</button>
   <div id="sheetBody"></div>
+</div>
+
+<div class="backdrop" id="reportBackdrop"></div>
+<div class="sheet" id="reportSheet" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="grab"></div>
+  <button class="close" id="reportClose" aria-label="বন্ধ করুন">✕</button>
+  <h3 id="reportTitle">সমস্যা জানান</h3>
+  <p class="sdesc" id="reportIntro">এই ওয়েবসাইটটা নিয়ে সমস্যা থাকলে জানান — লগইন বা ব্যক্তিগত তথ্য লাগবে না।</p>
+  <div class="report-site" id="reportSiteBox">
+    <div class="rname" id="reportSiteName"></div>
+    <div class="rurl" id="reportSiteUrl"></div>
+  </div>
+  <div id="reportGeneralFields" hidden>
+    <label class="rlabel" for="reportNameInput">কোন ওয়েবসাইট সম্পর্কে? <span class="opt">(ঐচ্ছিক)</span></label>
+    <input class="rinput" id="reportNameInput" type="text" placeholder="ওয়েবসাইটের নাম">
+    <label class="rlabel" for="reportUrlInput">ওয়েবসাইটের লিংক <span class="opt">(ঐচ্ছিক)</span></label>
+    <input class="rinput" id="reportUrlInput" type="url" inputmode="url" placeholder="যেমন: example.gov.bd" dir="ltr" style="text-align:left">
+  </div>
+  <span class="rlabel" id="reasonLabel">সমস্যাটা কী ধরনের?</span>
+  <div class="reason-chips" id="reasonChips" role="group" aria-labelledby="reasonLabel">
+    <button class="reason-chip" data-reason="নকল/ভুয়া মনে হচ্ছে" aria-pressed="false">নকল/ভুয়া মনে হচ্ছে</button>
+    <button class="reason-chip" data-reason="ওয়েবসাইট কাজ করছে না" aria-pressed="false">ওয়েবসাইট কাজ করছে না</button>
+    <button class="reason-chip" data-reason="ভুল তথ্য/লিংক" aria-pressed="false">ভুল তথ্য/লিংক</button>
+    <button class="reason-chip" data-reason="আসল ওয়েবসাইট অন্য এটা" aria-pressed="false">আসল ওয়েবসাইট অন্য এটা</button>
+    <button class="reason-chip" data-reason="অন্য সমস্যা" aria-pressed="false">অন্য সমস্যা</button>
+    <button class="reason-chip" data-reason="মতামত/পরামর্শ" id="reasonFeedback" aria-pressed="false" hidden>মতামত/পরামর্শ</button>
+  </div>
+  <div class="rhint" id="reasonHint">আগে একটি কারণ বেছে নিন।</div>
+  <label class="rlabel" for="reportNote">আপনি কী জানেন লিখুন <span class="opt">(ঐচ্ছিক)</span></label>
+  <textarea class="rtext" id="reportNote" placeholder="যেমন: এই সাইটে ঢুকলে অন্য পেজ আসে, বা আসল সাইটটা আমি জানি..."></textarea>
+  <label class="rlabel" for="reportRealUrl">আসল/সঠিক লিংক জানা থাকলে দিন <span class="opt">(ঐচ্ছিক)</span></label>
+  <input class="rinput" id="reportRealUrl" type="url" inputmode="url" placeholder="যেমন: example.gov.bd" dir="ltr" style="text-align:left">
+  <div class="rpromise">আপনার রিপোর্ট পেয়ে যাচাই করে ভুল/নকল হলে সরিয়ে দেব, আসলটা পেলে যোগ করে দেব। — <b>Abdul Ahad</b></div>
+  <div class="r-actions">
+    <a class="r-send" id="reportSend" href="#">✉️ ইমেইলে পাঠান</a>
+    <button class="r-copy" id="reportCopy" type="button">রিপোর্ট কপি করুন</button>
+  </div>
+  <div class="r-copied" id="reportCopied" role="status">✓ কপি হয়েছে — এখন Messenger বা WhatsApp-এ পেস্ট করে পাঠাতে পারবেন।</div>
+  <p class="r-note">“ইমেইলে পাঠান” চাপলে আপনার ইমেইল অ্যাপ খুলবে, রিপোর্টটা তৈরি থাকবে — সেখানে Send চাপলেই আমার কাছে পৌঁছাবে। ইমেইল ব্যবহার না করলে “রিপোর্ট কপি করুন” চেপে Messenger/WhatsApp-এ পেস্ট করে পাঠান।</p>
 </div>
 
 <script>
@@ -1057,7 +1150,8 @@ function svcCard(s){
     + '<div class="desc">'+esc(s.desc)+'</div>'
     + '<div class="meta"><span class="tag">'+esc(s.subcat&&SUBCAT_NAME[s.subcat]?SUBCAT_NAME[s.subcat]:SECTOR_NAME[s.sector])+'</span>'
     + (s.price ? '<span class="tag price">'+esc(s.price)+'</span>' : '')
-    + '<span class="domain">'+esc(s.phone ? "☎ "+s.phone : s.domain)+'</span></div></div>'
+    + '<span class="domain">'+esc(s.phone ? "☎ "+s.phone : s.domain)+'</span>'
+    + '<button class="report-btn" data-report="'+s.id+'" aria-label="সমস্যা জানান — '+esc(s.name)+'">⚠️ সমস্যা জানান</button></div></div>'
     + '<button class="star" data-star="'+s.id+'" aria-pressed="'+fav+'" aria-label="পছন্দের তালিকায় '+(fav?"থেকে সরান":"যোগ করুন")+' — '+esc(s.name)+'">'+(fav?"★":"☆")+'</button>'
     + '</div>';
 }
@@ -1177,7 +1271,8 @@ function openSheet(id){
     + '<ol class="steps">'+steps.map(function(st){return "<li>"+esc(st)+"</li>";}).join("")+'</ol>'
     + docsHtml
     + '<div class="note"><b>ফি:</b> '+esc(fee)+'</div>'
-    + '<div class="warn"><b>সতর্কতা:</b> '+esc(warn)+'</div>';
+    + '<div class="warn"><b>সতর্কতা:</b> '+esc(warn)+'</div>'
+    + '<button class="sheet-report" data-report="'+s.id+'">⚠️ এই ওয়েবসাইটে সমস্যা জানান</button>';
   lastFocus = document.activeElement;
   $("backdrop").classList.add("open");
   $("sheet").classList.add("open");
@@ -1192,8 +1287,138 @@ function closeSheet(){
   if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
+/* ---------- report / feedback ---------- */
+var REPORT_EMAIL = "abdulahadshamim45@gmail.com";
+var reportState = { name:"", url:"", general:false, reason:"" };
+var lastFocusReport = null;
+var copyTimer = null;
+function openReport(id){
+  var s = id ? BY_ID[id] : null;
+  reportState.general = !s;
+  reportState.name = s ? s.name : "";
+  reportState.url = s ? (/\./.test(s.domain) ? "https://"+s.domain : "ফোন: "+(s.phone || s.domain)) : "";
+  reportState.reason = "";
+  var chips = $("reasonChips").querySelectorAll("[data-reason]");
+  for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed","false");
+  $("reportNameInput").value = "";
+  $("reportUrlInput").value = "";
+  $("reportNote").value = "";
+  $("reportRealUrl").value = "";
+  $("reasonHint").classList.remove("show");
+  $("reportCopied").classList.remove("show");
+  $("reportCopy").textContent = "রিপোর্ট কপি করুন";
+  $("reportTitle").textContent = s ? "সমস্যা জানান" : "সমস্যা / মতামত জানান";
+  $("reportIntro").textContent = s
+    ? "এই ওয়েবসাইটটা নিয়ে সমস্যা থাকলে জানান — লগইন বা ব্যক্তিগত তথ্য লাগবে না।"
+    : "কোনো ওয়েবসাইট নকল মনে হলে, কাজ না করলে, ভুল তথ্য থাকলে — বা যেকোনো মতামত থাকলে জানান। লগইন বা ব্যক্তিগত তথ্য লাগবে না।";
+  $("reportSiteBox").style.display = s ? "" : "none";
+  if(s){
+    $("reportSiteName").textContent = s.name;
+    $("reportSiteUrl").textContent = reportState.url;
+  }
+  $("reportGeneralFields").hidden = !!s;
+  $("reasonFeedback").hidden = !!s;
+  updateReportLinks();
+  lastFocusReport = document.activeElement;
+  $("reportBackdrop").classList.add("open");
+  $("reportSheet").classList.add("open");
+  $("reportSheet").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  $("reportClose").focus();
+}
+function closeReport(){
+  $("reportBackdrop").classList.remove("open");
+  $("reportSheet").classList.remove("open");
+  if(!$("sheet").classList.contains("open")) document.body.style.overflow = "";
+  if(lastFocusReport && lastFocusReport.focus) lastFocusReport.focus();
+}
+function reportText(){
+  var typedName = $("reportNameInput").value.trim();
+  var name = reportState.general ? (typedName || "(নাম উল্লেখ নেই)") : reportState.name;
+  var url = reportState.general ? ($("reportUrlInput").value.trim() || "(লিংক উল্লেখ নেই)") : reportState.url;
+  var note = $("reportNote").value.trim();
+  var real = $("reportRealUrl").value.trim();
+  var subject = "সব সেবা রিপোর্ট: " + (reportState.general && !typedName ? "সাধারণ মতামত" : name);
+  var lines = [
+    "আসসালামু আলাইকুম Abdul Ahad,",
+    "“সব সেবা” ওয়েবসাইটে একটি সমস্যা জানাতে চাই।",
+    "",
+    "ওয়েবসাইটের নাম: " + name,
+    "লিংক: " + url,
+    "সমস্যার ধরন: " + (reportState.reason || "(কারণ বেছে নেওয়া হয়নি)")
+  ];
+  if(note) lines.push("আমি যা জানি: " + note);
+  if(real) lines.push("আসল/সঠিক লিংক: " + real);
+  lines.push("", "যাচাই করে ব্যবস্থা নিলে উপকৃত হব। ধন্যবাদ।");
+  return { subject: subject, body: lines.join("\n") };
+}
+function updateReportLinks(){
+  var r = reportText();
+  $("reportSend").href = "mailto:" + REPORT_EMAIL
+    + "?subject=" + encodeURIComponent(r.subject)
+    + "&body=" + encodeURIComponent(r.body);
+}
+function requireReason(){
+  if(reportState.reason) return true;
+  $("reasonHint").classList.add("show");
+  $("reasonChips").scrollIntoView({behavior:"smooth", block:"center"});
+  return false;
+}
+$("reasonChips").addEventListener("click", function(e){
+  var chip = e.target.closest("[data-reason]");
+  if(!chip) return;
+  reportState.reason = chip.getAttribute("data-reason");
+  var chips = this.querySelectorAll("[data-reason]");
+  for(var i=0;i<chips.length;i++) chips[i].setAttribute("aria-pressed", String(chips[i] === chip));
+  $("reasonHint").classList.remove("show");
+  updateReportLinks();
+});
+["reportNameInput","reportUrlInput","reportNote","reportRealUrl"].forEach(function(id){
+  $(id).addEventListener("input", updateReportLinks);
+});
+$("reportSend").addEventListener("click", function(e){
+  if(!requireReason()) e.preventDefault();
+});
+$("reportCopy").addEventListener("click", function(){
+  if(!requireReason()) return;
+  var r = reportText();
+  var text = r.subject + "\n\n" + r.body;
+  var btn = this;
+  function done(){
+    btn.textContent = "✓ কপি হয়েছে";
+    $("reportCopied").classList.add("show");
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      btn.textContent = "রিপোর্ট কপি করুন";
+      $("reportCopied").classList.remove("show");
+    }, 4000);
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { document.execCommand("copy"); done(); } catch(err) {}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+});
+$("reportBackdrop").addEventListener("click", closeReport);
+$("reportClose").addEventListener("click", closeReport);
+
 /* ---------- events ---------- */
 document.addEventListener("click", function(e){
+  var rep = e.target.closest("[data-report]");
+  if(rep){
+    e.stopPropagation();
+    openReport(rep.getAttribute("data-report"));
+    return;
+  }
+  var repG = e.target.closest("[data-report-general]");
+  if(repG){ openReport(null); return; }
   var star = e.target.closest("[data-star]");
   if(star){
     e.stopPropagation();
@@ -1233,7 +1458,8 @@ document.addEventListener("click", function(e){
   if(card){ openSheet(card.getAttribute("data-open")); }
 });
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape" && $("sheet").classList.contains("open")) closeSheet();
+  if(e.key === "Escape" && $("reportSheet").classList.contains("open")) closeReport();
+  else if(e.key === "Escape" && $("sheet").classList.contains("open")) closeSheet();
   if((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-open]")){
     e.preventDefault(); openSheet(e.target.getAttribute("data-open"));
   }
