@@ -18,7 +18,7 @@ Open `index.html` in any browser. No build step needed.
 
 ## Status
 
-Demo version, actively expanding sector by sector.
+Live at https://abdulahad-studio.github.io/sob-seba/ — actively expanding sector by sector.
 
 ---
 
